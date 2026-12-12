@@ -1,0 +1,368 @@
+{
+  "project": "HORIZON BUSINESS CENTER",
+  "stage": 2,
+  "units": "m, m2, L/s, m/s",
+  "basis": {
+    "supply_rate_perimeter_ls_m2": 3.0,
+    "supply_rate_interior_ls_m2": 1.8,
+    "return_fraction": 0.9,
+    "velocity_limits_ms": {
+      "main >=1.5 m3/s": 10.0,
+      "main >=0.5 m3/s": 8.0,
+      "other": 6.0,
+      "risers": 9.0
+    },
+    "horizontal_duct_depth_m": 0.28,
+    "flange_joint_spacing_m": 1.5,
+    "hanger_spacing_m": 2.4
+  },
+  "airflow": {
+    "per_floor_per_wing_supply_ls": 2760.0,
+    "per_floor_per_wing_return_ls": 2484.0,
+    "supply_mains_ls": {
+      "WSM-S": 560.0,
+      "WSM-N": 930.0,
+      "ESM-S": 340.0,
+      "ESM-N": 680.0
+    },
+    "link_lobby_diffusers_ls_each": 125.0,
+    "return_per_wing_tip_per_floor_ls": {
+      "S": 1242.0,
+      "N": 1242.0
+    },
+    "return_grilles_per_floor_per_wing": 12,
+    "vav_zones_per_floor_per_wing": {
+      "WP": 8,
+      "WI": 8,
+      "EI": 6,
+      "EP": 6
+    },
+    "ahu_supply_ls": {
+      "AHU-W": 16560.0,
+      "AHU-E": 16560.0
+    },
+    "ahu_return_ls": {
+      "AHU-W": 14904.0,
+      "AHU-E": 14904.0
+    },
+    "building_supply_m3h": 119232
+  },
+  "duct_length_m": {
+    "total_straight_duct": 3419.6,
+    "by_system": {
+      "Return Air": 916.17,
+      "Supply Air": 2503.43
+    },
+    "by_system_shape_location": {
+      "Return Air | Rectangular | Floor": 726.0,
+      "Return Air | Rectangular | Riser": 60.92,
+      "Return Air | Rectangular | Roof": 129.25,
+      "Supply Air | Rectangular | Floor": 1414.34,
+      "Supply Air | Rectangular | Riser": 30.86,
+      "Supply Air | Rectangular | Roof": 9.19,
+      "Supply Air | Round | Floor": 1049.04
+    },
+    "fittings_and_accessories_centreline": {
+      "Return Air | Elbow 90": 48.356,
+      "Return Air | Fire Damper": 8.4,
+      "Return Air | Reducer": 53.6,
+      "Supply Air | Elbow 90": 5.028,
+      "Supply Air | Fire Damper": 4.2,
+      "Supply Air | Reducer": 38.8,
+      "Supply Air | Sound Attenuator": 3.0,
+      "Supply Air | Volume Control Damper": 110.88
+    },
+    "network_centreline_total_by_system": {
+      "Return Air": 1026.526,
+      "Supply Air": 2665.338
+    },
+    "by_size": {
+      "Return Air | 1050x800": 0.92,
+      "Return Air | 1250x600": 122.0,
+      "Return Air | 1500x1000": 7.25,
+      "Return Air | 200x280": 116.4,
+      "Return Air | 200x800": 12.0,
+      "Return Air | 250x280": 96.0,
+      "Return Air | 300x280": 45.6,
+      "Return Air | 350x280": 91.2,
+      "Return Air | 350x800": 12.0,
+      "Return Air | 400x280": 45.6,
+      "Return Air | 450x280": 45.6,
+      "Return Air | 500x280": 45.6,
+      "Return Air | 550x800": 12.0,
+      "Return Air | 600x280": 240.0,
+      "Return Air | 700x800": 12.0,
+      "Return Air | 900x800": 12.0,
+      "Supply Air | 1000x280": 141.74,
+      "Supply Air | 1050x900": 6.0,
+      "Supply Air | 1100x1100": 9.19,
+      "Supply Air | 1400x900": 6.0,
+      "Supply Air | 1750x900": 6.0,
+      "Supply Air | 200x280": 388.8,
+      "Supply Air | 2050x900": 0.86,
+      "Supply Air | 250x280": 652.2,
+      "Supply Air | 350x280": 100.8,
+      "Supply Air | 350x900": 6.0,
+      "Supply Air | 450x280": 28.2,
+      "Supply Air | 700x280": 102.6,
+      "Supply Air | 700x900": 6.0,
+      "Supply Air | D160": 820.32,
+      "Supply Air | D200": 135.96,
+      "Supply Air | D250": 92.76
+    },
+    "by_level": {
+      "L01 | Return Air": 133.0,
+      "L01 | Supply Air": 417.43,
+      "L02 | Return Air": 133.0,
+      "L02 | Supply Air": 417.08,
+      "L03 | Return Air": 133.0,
+      "L03 | Supply Air": 416.73,
+      "L04 | Return Air": 133.0,
+      "L04 | Supply Air": 416.38,
+      "L05 | Return Air": 133.0,
+      "L05 | Supply Air": 416.03,
+      "L06 | Return Air": 121.92,
+      "L06 | Supply Air": 410.59,
+      "RF | Return Air": 129.25,
+      "RF | Supply Air": 9.19
+    }
+  },
+  "sheet_metal_area_m2": {
+    "Return Air": 1835.1,
+    "Supply Air": 2612.1
+  },
+  "sheet_metal_area_note": "straight ducts + elbows + reducers (developed surface, no seams/waste)",
+  "element_counts": {
+    "Air Terminal | Ceiling Diffuser 4-Way 600x600": 696,
+    "Air Terminal | Return Air Grille 600x600": 144,
+    "Duct Accessory | Fire Damper": 36,
+    "Duct Accessory | Sound Attenuator": 2,
+    "Duct Accessory | Volume Control Damper": 336,
+    "Duct Fitting | Cross": 12,
+    "Duct Fitting | Elbow 90": 56,
+    "Duct Fitting | End Cap": 78,
+    "Duct Fitting | Reducer": 228,
+    "Duct Fitting | Riser Tee": 36,
+    "Duct Fitting | Tee": 14,
+    "Duct | Rectangular Duct": 468,
+    "Duct | Spiral Round Duct": 1008,
+    "Mechanical Equipment | Air Handling Unit": 2,
+    "Support | Riser Floor Brackets": 1,
+    "Support | Roof Duct Supports & AHU Dunnage": 1,
+    "Support | Trapeze Hangers M10 + 41x41 Channel": 12,
+    "Terminal Unit | VAV Box": 336
+  },
+  "element_counts_by_level": {
+    "L01": {
+      "Ceiling Diffuser 4-Way 600x600": 116,
+      "Cross": 2,
+      "Elbow 90": 8,
+      "End Cap": 18,
+      "Fire Damper": 6,
+      "Rectangular Duct": 76,
+      "Reducer": 32,
+      "Return Air Grille 600x600": 24,
+      "Riser Tee": 6,
+      "Spiral Round Duct": 168,
+      "Tee": 2,
+      "Trapeze Hangers M10 + 41x41 Channel": 2,
+      "VAV Box": 56,
+      "Volume Control Damper": 56
+    },
+    "L02": {
+      "Ceiling Diffuser 4-Way 600x600": 116,
+      "Cross": 2,
+      "Elbow 90": 8,
+      "End Cap": 12,
+      "Fire Damper": 6,
+      "Rectangular Duct": 76,
+      "Reducer": 38,
+      "Return Air Grille 600x600": 24,
+      "Riser Tee": 6,
+      "Spiral Round Duct": 168,
+      "Tee": 2,
+      "Trapeze Hangers M10 + 41x41 Channel": 2,
+      "VAV Box": 56,
+      "Volume Control Damper": 56
+    },
+    "L02-L06": {
+      "Riser Floor Brackets": 1
+    },
+    "L03": {
+      "Ceiling Diffuser 4-Way 600x600": 116,
+      "Cross": 2,
+      "Elbow 90": 8,
+      "End Cap": 12,
+      "Fire Damper": 6,
+      "Rectangular Duct": 76,
+      "Reducer": 38,
+      "Return Air Grille 600x600": 24,
+      "Riser Tee": 6,
+      "Spiral Round Duct": 168,
+      "Tee": 2,
+      "Trapeze Hangers M10 + 41x41 Channel": 2,
+      "VAV Box": 56,
+      "Volume Control Damper": 56
+    },
+    "L04": {
+      "Ceiling Diffuser 4-Way 600x600": 116,
+      "Cross": 2,
+      "Elbow 90": 8,
+      "End Cap": 12,
+      "Fire Damper": 6,
+      "Rectangular Duct": 76,
+      "Reducer": 38,
+      "Return Air Grille 600x600": 24,
+      "Riser Tee": 6,
+      "Spiral Round Duct": 168,
+      "Tee": 2,
+      "Trapeze Hangers M10 + 41x41 Channel": 2,
+      "VAV Box": 56,
+      "Volume Control Damper": 56
+    },
+    "L05": {
+      "Ceiling Diffuser 4-Way 600x600": 116,
+      "Cross": 2,
+      "Elbow 90": 8,
+      "End Cap": 12,
+      "Fire Damper": 6,
+      "Rectangular Duct": 76,
+      "Reducer": 38,
+      "Return Air Grille 600x600": 24,
+      "Riser Tee": 6,
+      "Spiral Round Duct": 168,
+      "Tee": 2,
+      "Trapeze Hangers M10 + 41x41 Channel": 2,
+      "VAV Box": 56,
+      "Volume Control Damper": 56
+    },
+    "L06": {
+      "Ceiling Diffuser 4-Way 600x600": 116,
+      "Cross": 2,
+      "Elbow 90": 8,
+      "End Cap": 12,
+      "Fire Damper": 6,
+      "Rectangular Duct": 76,
+      "Reducer": 38,
+      "Return Air Grille 600x600": 24,
+      "Riser Tee": 6,
+      "Spiral Round Duct": 168,
+      "Tee": 2,
+      "Trapeze Hangers M10 + 41x41 Channel": 2,
+      "VAV Box": 56,
+      "Volume Control Damper": 56
+    },
+    "RF": {
+      "Air Handling Unit": 2,
+      "Elbow 90": 8,
+      "Rectangular Duct": 12,
+      "Reducer": 6,
+      "Roof Duct Supports & AHU Dunnage": 1,
+      "Sound Attenuator": 2,
+      "Tee": 2
+    }
+  },
+  "supports": {
+    "trapeze_hangers": 1980,
+    "roof_supports": 58,
+    "riser_floor_brackets": 30,
+    "threaded_rod_total_m": 2568.8
+  },
+  "objects": {
+    "hvac_elements": 3466,
+    "registered_supports_objects": 14
+  },
+  "design_checks": {
+    "velocity_exceedances": [
+      {
+        "id": "SA-W-RF-00002",
+        "type": "Rectangular Duct",
+        "network": "SA-W-ROOF",
+        "size": "1100x1100",
+        "flow_ls": 16560.0,
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0
+      },
+      {
+        "id": "SA-W-RF-00004",
+        "type": "Rectangular Duct",
+        "network": "SA-W-ROOF",
+        "size": "1100x1100",
+        "flow_ls": 16560.0,
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0
+      },
+      {
+        "id": "SA-W-RF-00006",
+        "type": "Rectangular Duct",
+        "network": "SA-W-ROOF",
+        "size": "1100x1100",
+        "flow_ls": 16560.0,
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0
+      },
+      {
+        "id": "SA-E-RF-01728",
+        "type": "Rectangular Duct",
+        "network": "SA-E-ROOF",
+        "size": "1100x1100",
+        "flow_ls": 16560.0,
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0
+      },
+      {
+        "id": "SA-E-RF-01730",
+        "type": "Rectangular Duct",
+        "network": "SA-E-ROOF",
+        "size": "1100x1100",
+        "flow_ls": 16560.0,
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0
+      },
+      {
+        "id": "SA-E-RF-01732",
+        "type": "Rectangular Duct",
+        "network": "SA-E-ROOF",
+        "size": "1100x1100",
+        "flow_ls": 16560.0,
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0
+      }
+    ],
+    "coordination_notes": [
+      {
+        "item": "AHU-W supply connection 1100x1100 through the Stage-1 core-wall roof opening HVAC-W (1200x1200)",
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0,
+        "recommendation": "Stage-1 revision: raise the opening height to 1650 mm for a 1100x1550 duct (9.7 m/s)"
+      },
+      {
+        "item": "AHU-E supply connection 1100x1100 through the Stage-1 core-wall roof opening HVAC-E (1200x1200)",
+        "velocity_ms": 13.69,
+        "limit_ms": 10.0,
+        "recommendation": "Stage-1 revision: raise the opening height to 1650 mm for a 1100x1550 duct (9.7 m/s)"
+      }
+    ],
+    "connectivity": {
+      "elements_checked": 3452,
+      "gaps_over_2mm": 0,
+      "not_traced_to_ahu": 0,
+      "networks_root_units": [
+        "SA-E-RF-01727",
+        "SA-W-RF-00001"
+      ]
+    }
+  },
+  "clash_summary": {
+    "total": 0,
+    "by_kind": {}
+  },
+  "stage1_integrity": {
+    "stage1_objects_before": 1225,
+    "stage1_objects_after": 1225,
+    "modified": 0,
+    "missing": 0,
+    "added_to_stage1": 0,
+    "intact": true
+  }
+}
