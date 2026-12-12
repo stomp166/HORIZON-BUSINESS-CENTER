@@ -1,0 +1,860 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "04 Plumbing and Drainage",
+ "disclaimer": "AI-assisted conceptual visualization model - NOT for construction. Pipe sizes are nominal (not calculated); fixture layout, plant and openings are proposals.",
+ "generated": "2026-12-12 22:06:27",
+ "input": {
+  "file": "HORIZON_BC_STAGE_03_3.blend",
+  "md5": "ce3657e8fa7a079d4f640d418dda879e"
+ },
+ "output": "HORIZON_BC_STAGE_04.blend",
+ "objects_total": 2958,
+ "linked_instances": {
+  "objects": 2958,
+  "unique_meshes": 1258,
+  "vertices_total": 185320
+ },
+ "count_by_category": {
+  "Architectural Context": 12,
+  "Builder's Work (Proposed)": 18,
+  "Coordination Zone": 2,
+  "Mechanical Equipment": 8,
+  "Pipe": 1446,
+  "Pipe Accessory": 142,
+  "Pipe Fitting": 974,
+  "Pipe Support": 218,
+  "Plumbing Fixture": 138
+ },
+ "count_by_type": {
+  "Access Pipe (Rodding Eye)": 36,
+  "Air Admittance Valve (Stack Head)": 2,
+  "Bend": 90,
+  "Booster Set (Twin Vertical Multistage)": 2,
+  "Branch Tee (Swept)": 138,
+  "Capped Connection (incoming main by others)": 2,
+  "Chase Support Frame (Strut + Arm + Clips)": 48,
+  "Check Valve": 8,
+  "Circulation Balancing Valve": 12,
+  "Circulation Pump (Inline)": 2,
+  "Cleaner's Sink": 12,
+  "Cleaning Eye (End Cap)": 12,
+  "Cold Water Storage Tank (GRP Sectional)": 2,
+  "DHW Storage Calorifier (Electric)": 2,
+  "Drain Valve (Riser Base)": 6,
+  "Drop Bracket (Channel + Clamps)": 12,
+  "Duct Panel Assembly (IPS)": 12,
+  "Elbow": 436,
+  "End Cap": 16,
+  "End Cap (below-ground connection by others)": 6,
+  "Isolation Valve (Ball)": 98,
+  "Pipe": 1446,
+  "Pipe Hanger (Rod + Clip)": 4,
+  "Pipe Saddle Support": 72,
+  "Proposed Opening - Core Wall (Roof Level)": 2,
+  "Proposed Opening - Core Wall (Soil Branch)": 12,
+  "Proposed Opening - Roof Slab (Rainwater Outlet)": 4,
+  "Reducer": 12,
+  "Reserved Zone - Fire Protection (Stage 05)": 2,
+  "Riser Bracket (41x41 Channel + Clamps)": 50,
+  "Roof Outlet (Gravity, Leaf Guard)": 4,
+  "Roof Pipe Stand": 32,
+  "Tee": 226,
+  "Thermostatic Circulation Valve": 12,
+  "Urinal": 18,
+  "Vanity Counter": 12,
+  "WC Wall-Hung": 48,
+  "WC Wall-Hung Accessible": 6,
+  "Wash Basin (Accessible)": 6,
+  "Wash Basin (Vanity)": 36
+ },
+ "count_by_system": {
+  "MCW": 38,
+  "DCW": 1076,
+  "DHW": 480,
+  "DHWR": 274,
+  "SAN": 604,
+  "RW": 92,
+  "FIX": 138,
+  "EQ": 6,
+  "SUP": 218,
+  "IPS": 12,
+  "RSV": 2,
+  "BWO": 18
+ },
+ "count_by_level": {
+  "L01": 478,
+  "L01-RF": 2,
+  "L02": 442,
+  "L03": 444,
+  "L04": 442,
+  "L05": 442,
+  "L06": 474,
+  "RF": 234
+ },
+ "fixtures_by_level": {
+  "L01": {
+   "Cleaner's Sink": 2,
+   "Urinal": 3,
+   "WC Wall-Hung": 8,
+   "WC Wall-Hung Accessible": 1,
+   "Wash Basin (Accessible)": 1,
+   "Wash Basin (Vanity)": 6
+  },
+  "L02": {
+   "Cleaner's Sink": 2,
+   "Urinal": 3,
+   "WC Wall-Hung": 8,
+   "WC Wall-Hung Accessible": 1,
+   "Wash Basin (Accessible)": 1,
+   "Wash Basin (Vanity)": 6
+  },
+  "L03": {
+   "Cleaner's Sink": 2,
+   "Urinal": 3,
+   "WC Wall-Hung": 8,
+   "WC Wall-Hung Accessible": 1,
+   "Wash Basin (Accessible)": 1,
+   "Wash Basin (Vanity)": 6
+  },
+  "L04": {
+   "Cleaner's Sink": 2,
+   "Urinal": 3,
+   "WC Wall-Hung": 8,
+   "WC Wall-Hung Accessible": 1,
+   "Wash Basin (Accessible)": 1,
+   "Wash Basin (Vanity)": 6
+  },
+  "L05": {
+   "Cleaner's Sink": 2,
+   "Urinal": 3,
+   "WC Wall-Hung": 8,
+   "WC Wall-Hung Accessible": 1,
+   "Wash Basin (Accessible)": 1,
+   "Wash Basin (Vanity)": 6
+  },
+  "L06": {
+   "Cleaner's Sink": 2,
+   "Urinal": 3,
+   "WC Wall-Hung": 8,
+   "WC Wall-Hung Accessible": 1,
+   "Wash Basin (Accessible)": 1,
+   "Wash Basin (Vanity)": 6
+  }
+ },
+ "fixtures_total": {
+  "Cleaner's Sink": 12,
+  "Urinal": 18,
+  "WC Wall-Hung": 48,
+  "WC Wall-Hung Accessible": 6,
+  "Wash Basin (Accessible)": 6,
+  "Wash Basin (Vanity)": 36
+ },
+ "pipe_segments_by_system": {
+  "SAN": 364,
+  "MCW": 20,
+  "DCW": 606,
+  "DHW": 274,
+  "DHWR": 138,
+  "RW": 44
+ },
+ "pipe_length_m_by_system": {
+  "SAN": 153.7,
+  "MCW": 58.47,
+  "DCW": 189.65,
+  "DHW": 158.55,
+  "DHWR": 129.81,
+  "RW": 97.92
+ },
+ "pipe_length_m_by_system_dn": {
+  "DCW DN15": 46.07,
+  "DCW DN32": 91.68,
+  "DCW DN40": 1.08,
+  "DCW DN50": 50.82,
+  "DHW DN15": 35.83,
+  "DHW DN25": 72.25,
+  "DHW DN40": 50.48,
+  "DHWR DN15": 79.86,
+  "DHWR DN20": 49.95,
+  "MCW DN50": 58.47,
+  "RW DN100": 97.92,
+  "SAN DN100": 113.86,
+  "SAN DN40": 26.16,
+  "SAN DN50": 13.68
+ },
+ "pipe_length_note": "straight pipe segments only (bends counted as fittings)",
+ "fittings": {
+  "Access Pipe (Rodding Eye)": 36,
+  "Bend": 90,
+  "Branch Tee (Swept)": 138,
+  "Capped Connection (incoming main by others)": 2,
+  "Cleaning Eye (End Cap)": 12,
+  "Elbow": 436,
+  "End Cap": 16,
+  "End Cap (below-ground connection by others)": 6,
+  "Reducer": 12,
+  "Tee": 226
+ },
+ "valves_and_accessories": {
+  "Air Admittance Valve (Stack Head)": 2,
+  "Check Valve": 8,
+  "Circulation Balancing Valve": 12,
+  "Drain Valve (Riser Base)": 6,
+  "Isolation Valve (Ball)": 98,
+  "Roof Outlet (Gravity, Leaf Guard)": 4,
+  "Thermostatic Circulation Valve": 12
+ },
+ "supports": {
+  "Chase Support Frame (Strut + Arm + Clips)": 48,
+  "Drop Bracket (Channel + Clamps)": 12,
+  "Pipe Hanger (Rod + Clip)": 4,
+  "Pipe Saddle Support": 72,
+  "Riser Bracket (41x41 Channel + Clamps)": 50,
+  "Roof Pipe Stand": 32
+ },
+ "builders_work_proposed": [
+  {
+   "id": "BWO-W-RF-00199",
+   "type": "Proposed Opening - Core Wall (Roof Level)",
+   "level": "RF",
+   "zone": "W",
+   "box": [
+    25.03,
+    37.98,
+    24.78,
+    25.37,
+    38.7,
+    25.02
+   ],
+   "purpose": "MCW, DCW, DHW, DHWR between the PLB shaft and the roof plant",
+   "host": "RF_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-W-L01-00407",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L01",
+   "zone": "W",
+   "box": [
+    25.03,
+    38.55,
+    0.04,
+    25.37,
+    38.85,
+    0.3
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L01_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-W-L02-00615",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L02",
+   "zone": "W",
+   "box": [
+    25.03,
+    38.55,
+    4.54,
+    25.37,
+    38.85,
+    4.8
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L02_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-W-L03-00823",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L03",
+   "zone": "W",
+   "box": [
+    25.03,
+    38.55,
+    8.44,
+    25.37,
+    38.85,
+    8.7
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L03_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-W-L04-01031",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L04",
+   "zone": "W",
+   "box": [
+    25.03,
+    38.55,
+    12.34,
+    25.37,
+    38.85,
+    12.6
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L04_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-W-L05-01239",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L05",
+   "zone": "W",
+   "box": [
+    25.03,
+    38.55,
+    16.24,
+    25.37,
+    38.85,
+    16.5
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L05_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-W-L06-01447",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L06",
+   "zone": "W",
+   "box": [
+    25.03,
+    38.55,
+    20.14,
+    25.37,
+    38.85,
+    20.4
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L06_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-RF-01646",
+   "type": "Proposed Opening - Core Wall (Roof Level)",
+   "level": "RF",
+   "zone": "E",
+   "box": [
+    33.43,
+    37.98,
+    24.78,
+    33.77,
+    38.7,
+    25.02
+   ],
+   "purpose": "MCW, DCW, DHW, DHWR between the PLB shaft and the roof plant",
+   "host": "RF_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-L01-01844",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L01",
+   "zone": "E",
+   "box": [
+    33.43,
+    38.55,
+    0.04,
+    33.77,
+    38.85,
+    0.3
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L01_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-L02-02042",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L02",
+   "zone": "E",
+   "box": [
+    33.43,
+    38.55,
+    4.54,
+    33.77,
+    38.85,
+    4.8
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L02_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-L03-02240",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L03",
+   "zone": "E",
+   "box": [
+    33.43,
+    38.55,
+    8.44,
+    33.77,
+    38.85,
+    8.7
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L03_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-L04-02438",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L04",
+   "zone": "E",
+   "box": [
+    33.43,
+    38.55,
+    12.34,
+    33.77,
+    38.85,
+    12.6
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L04_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-L05-02636",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L05",
+   "zone": "E",
+   "box": [
+    33.43,
+    38.55,
+    16.24,
+    33.77,
+    38.85,
+    16.5
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L05_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-E-L06-02834",
+   "type": "Proposed Opening - Core Wall (Soil Branch)",
+   "level": "L06",
+   "zone": "E",
+   "box": [
+    33.43,
+    38.55,
+    20.14,
+    33.77,
+    38.85,
+    20.4
+   ],
+   "purpose": "SAN DN100 soil branch from the toilet chase to the stack",
+   "host": "L06_CORE_Walls",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-SW-RF-02865",
+   "type": "Proposed Opening - Roof Slab (Rainwater Outlet)",
+   "level": "RF",
+   "zone": "SW",
+   "box": [
+    12.65,
+    3.47,
+    23.7,
+    12.91,
+    3.73,
+    24.05
+   ],
+   "purpose": "roof outlet + DN100 tail through the roof slab",
+   "host": "RF_SLAB",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-NW-RF-02896",
+   "type": "Proposed Opening - Roof Slab (Rainwater Outlet)",
+   "level": "RF",
+   "zone": "NW",
+   "box": [
+    12.65,
+    63.47,
+    23.7,
+    12.91,
+    63.73,
+    24.05
+   ],
+   "purpose": "roof outlet + DN100 tail through the roof slab",
+   "host": "RF_SLAB",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-SE-RF-02927",
+   "type": "Proposed Opening - Roof Slab (Rainwater Outlet)",
+   "level": "RF",
+   "zone": "SE",
+   "box": [
+    45.89,
+    3.47,
+    23.7,
+    46.15,
+    3.73,
+    24.05
+   ],
+   "purpose": "roof outlet + DN100 tail through the roof slab",
+   "host": "RF_SLAB",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "BWO-NE-RF-02958",
+   "type": "Proposed Opening - Roof Slab (Rainwater Outlet)",
+   "level": "RF",
+   "zone": "NE",
+   "box": [
+    45.89,
+    63.47,
+    23.7,
+    46.15,
+    63.73,
+    24.05
+   ],
+   "purpose": "roof outlet + DN100 tail through the roof slab",
+   "host": "RF_SLAB",
+   "status": "proposed, awaiting approval"
+  }
+ ],
+ "builders_work_summary": {
+  "proposed_total": 18,
+  "penetrated_by_new_pipework": 18,
+  "status": "proposed, awaiting approval (not cut into Stage 1 objects)"
+ },
+ "clash_check": {
+  "scope": "Stage 04 geometry only: mesh intersection against active physical objects of Stages 01-03.3 and between Stage 04 systems; clearance zones not checked",
+  "stats": {
+   "elements_checked": 2938,
+   "obstacle_objects": 22387,
+   "obstacle_bvh_built": 69,
+   "aabb_pairs_tested": 3447,
+   "internal_pairs_tested": 37958,
+   "seconds": 23.2
+  },
+  "hard_clashes_existing": 0,
+  "hard_clashes_internal": 0,
+  "penetrations_in_proposed_openings": 38,
+  "existing": [],
+  "internal": [],
+  "penetrations": [
+   {
+    "element": "MCW-W-RF-00036",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "MCW-W-RF-00040",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "DCW-W-RF-00069",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "DCW-W-RF-00073",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "DHW-W-RF-00105",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "DHW-W-RF-00109",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "DHWR-W-RF-00135",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "DHWR-W-RF-00138",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-RF-00199"
+   },
+   {
+    "element": "SAN-W-L01-00393",
+    "type": "Pipe",
+    "level": "L01",
+    "obstacle": "L01_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-L01-00407"
+   },
+   {
+    "element": "SAN-W-L02-00601",
+    "type": "Pipe",
+    "level": "L02",
+    "obstacle": "L02_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-L02-00615"
+   },
+   {
+    "element": "SAN-W-L03-00809",
+    "type": "Pipe",
+    "level": "L03",
+    "obstacle": "L03_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-L03-00823"
+   },
+   {
+    "element": "SAN-W-L04-01017",
+    "type": "Pipe",
+    "level": "L04",
+    "obstacle": "L04_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-L04-01031"
+   },
+   {
+    "element": "SAN-W-L05-01225",
+    "type": "Pipe",
+    "level": "L05",
+    "obstacle": "L05_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-L05-01239"
+   },
+   {
+    "element": "SAN-W-L06-01433",
+    "type": "Pipe",
+    "level": "L06",
+    "obstacle": "L06_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-W-L06-01447"
+   },
+   {
+    "element": "MCW-E-RF-01483",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "MCW-E-RF-01487",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "DCW-E-RF-01516",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "DCW-E-RF-01520",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "DHW-E-RF-01552",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "DHW-E-RF-01556",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "DHWR-E-RF-01582",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "DHWR-E-RF-01585",
+    "type": "Pipe",
+    "level": "RF",
+    "obstacle": "RF_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-RF-01646"
+   },
+   {
+    "element": "SAN-E-L01-01830",
+    "type": "Pipe",
+    "level": "L01",
+    "obstacle": "L01_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-L01-01844"
+   },
+   {
+    "element": "SAN-E-L02-02028",
+    "type": "Pipe",
+    "level": "L02",
+    "obstacle": "L02_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-L02-02042"
+   },
+   {
+    "element": "SAN-E-L03-02226",
+    "type": "Pipe",
+    "level": "L03",
+    "obstacle": "L03_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-L03-02240"
+   },
+   {
+    "element": "SAN-E-L04-02424",
+    "type": "Pipe",
+    "level": "L04",
+    "obstacle": "L04_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-L04-02438"
+   },
+   {
+    "element": "SAN-E-L05-02622",
+    "type": "Pipe",
+    "level": "L05",
+    "obstacle": "L05_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-L05-02636"
+   },
+   {
+    "element": "SAN-E-L06-02820",
+    "type": "Pipe",
+    "level": "L06",
+    "obstacle": "L06_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "BWO-E-L06-02834"
+   },
+   {
+    "element": "RW-SW-L06-02839",
+    "type": "Pipe",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-SW-RF-02865"
+   },
+   {
+    "element": "RW-SW-L06-02857",
+    "type": "Roof Outlet (Gravity, Leaf Guard)",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-SW-RF-02865"
+   },
+   {
+    "element": "RW-NW-L06-02870",
+    "type": "Pipe",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-NW-RF-02896"
+   },
+   {
+    "element": "RW-NW-L06-02888",
+    "type": "Roof Outlet (Gravity, Leaf Guard)",
+    "level": "L06",
+    "obstacle": "HVAC_RoofDuctSupports&AHUDunnage_SUP-WE-RF-03466",
+    "discipline": "HVAC",
+    "bwo": "BWO-NW-RF-02896"
+   },
+   {
+    "element": "RW-NW-L06-02888",
+    "type": "Roof Outlet (Gravity, Leaf Guard)",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-NW-RF-02896"
+   },
+   {
+    "element": "RW-SE-L06-02901",
+    "type": "Pipe",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-SE-RF-02927"
+   },
+   {
+    "element": "RW-SE-L06-02919",
+    "type": "Roof Outlet (Gravity, Leaf Guard)",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-SE-RF-02927"
+   },
+   {
+    "element": "RW-NE-L06-02932",
+    "type": "Pipe",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-NE-RF-02958"
+   },
+   {
+    "element": "RW-NE-L06-02950",
+    "type": "Roof Outlet (Gravity, Leaf Guard)",
+    "level": "L06",
+    "obstacle": "HVAC_RoofDuctSupports&AHUDunnage_SUP-WE-RF-03466",
+    "discipline": "HVAC",
+    "bwo": "BWO-NE-RF-02958"
+   },
+   {
+    "element": "RW-NE-L06-02950",
+    "type": "Roof Outlet (Gravity, Leaf Guard)",
+    "level": "L06",
+    "obstacle": "RF_SLAB",
+    "discipline": "S1",
+    "bwo": "BWO-NE-RF-02958"
+   }
+  ]
+ },
+ "reserved_zones_used": {
+  "PLB-W / PLB-E shafts (Stage 1)": "water risers + soil stacks; fire-protection space kept free",
+  "Stage 1 high-level PLB openings": "floor water branches (no new opening)",
+  "RSV-PLB-RISER x4 (Stage 3)": "rainwater stacks DN100"
+ },
+ "sizing_basis": "nominal sizes for visualization; no hydraulic or drainage-capacity calculation",
+ "stage_03_3_open_items_carried": {
+  "hydraulic_trapeze_support_pairs_intersecting": 24,
+  "structural_openings_awaiting_approval": 28,
+  "anchor_details_awaiting_confirmation": 96
+ }
+}

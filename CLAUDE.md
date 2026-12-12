@@ -3,6 +3,17 @@
 ## Goal
 Create a professional 40-second BIM/MEP demonstration animation for X in Blender, inspired by a CAD/Revit/Navisworks presentation. This is a conceptual visualization, not construction documentation or a certified engineering design.
 
+## VISUAL QUALITY FIRST (applies to every stage; keep stage scope small)
+The project exists only for a beautiful, professional 40-second BIM/MEP animation for X. Maximum visible quality for minimum time, tokens and compute.
+- Do only work that improves the visible result or is needed to generate the model and animation correctly.
+- Detail only what is visible along the camera path; keep high detail only where the camera passes close.
+- Use repeated floor modules, shared mesh data / linked instances, existing functions, simplified equipment and the minimum necessary code.
+- Do not model equipment internals, small bolts, gaskets, individual wires or hidden components.
+- No detailed engineering calculations beyond what a demonstration model needs; no micro-clearance checks.
+- Do not rerun tests that passed; no extra revisions without a substantial visual reason.
+- Do not delete, rebuild or redo geometry already created. Keep systems plausible and statistics actual; document known limitations.
+- Never claim engineering certification. Keep reports short. No rendering through Claude.
+
 ## Working rules
 - Visual quality first: believable geometry, clean color-coded systems, useful detail at camera distance, smooth animation.
 - Reuse existing Python algorithms and geometry. Work incrementally from the latest accepted .blend; never rebuild previous stages or overwrite their files.
