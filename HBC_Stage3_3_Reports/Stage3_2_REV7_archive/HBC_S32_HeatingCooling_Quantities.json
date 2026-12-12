@@ -1,0 +1,2840 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": 3.2,
+ "title": "Heating and cooling (hydronic) quantities - Stage 3.2 (REV7)",
+ "revision": "REV6",
+ "units": "metres, L/s, kW, kPa",
+ "disclaimer": "AI-assisted engineering demonstration model - NOT for construction. Loads, sizes, pressure losses and support details are preliminary and must be verified by a qualified building services engineer; proposed openings require structural approval.",
+ "summary": {
+  "elements": 17920,
+  "pipes": 7116,
+  "pipe_length_m": 9961.06,
+  "heating_pipe_length_m": 5045.2,
+  "chilled_water_pipe_length_m": 4915.86,
+  "fittings": 4356,
+  "valves_and_accessories": 2342,
+  "fan_coil_units": 216,
+  "plant_equipment": 36,
+  "supports": 1990,
+  "hanger_rods": 3648,
+  "insulation_area_m2": 2772.52,
+  "reserved_zones": 56,
+  "proposed_openings": 28,
+  "support_packer_sets": 1820,
+  "support_packers": 7532,
+  "support_packer_steel_kg": 1639.45
+ },
+ "pipe_length_m": {
+  "by_system": {
+   "CHGF": 11.01,
+   "CHGR": 3.01,
+   "CHWF": 2476.02,
+   "CHWR": 2425.81,
+   "HWF": 2533.43,
+   "HWR": 2493.0,
+   "PHWF": 13.07,
+   "PHWR": 5.7
+  },
+  "by_family": {
+   "chilled water (CHW + glycol)": 4915.86,
+   "heating (LTHW + primary)": 5045.2
+  },
+  "by_dn": {
+   "DN15": 4145.4,
+   "DN20": 2379.32,
+   "DN25": 1154.58,
+   "DN32": 1368.81,
+   "DN40": 58.44,
+   "DN50": 299.83,
+   "DN65": 127.58,
+   "DN80": 349.37,
+   "DN100": 16.93,
+   "DN125": 37.74,
+   "DN200": 23.05
+  },
+  "by_level": {
+   "L01": 1491.9,
+   "L02": 1548.23,
+   "L03": 1548.91,
+   "L04": 1549.55,
+   "L05": 1548.19,
+   "L06": 1548.75,
+   "RF": 725.53
+  },
+  "by_location": {
+   "indoor": 9265.81,
+   "outdoor (roof)": 695.24
+  },
+  "by_system_and_dn": {
+   "CHGF": {
+    "DN200": 11.01
+   },
+   "CHGR": {
+    "DN25": 1.72,
+    "DN200": 1.29
+   },
+   "CHWF": {
+    "DN15": 397.5,
+    "DN20": 590.98,
+    "DN25": 564.91,
+    "DN32": 669.15,
+    "DN40": 14.39,
+    "DN50": 8.03,
+    "DN65": 44.87,
+    "DN80": 162.92,
+    "DN125": 17.95,
+    "DN200": 5.33
+   },
+   "CHWR": {
+    "DN15": 403.83,
+    "DN20": 568.76,
+    "DN25": 556.45,
+    "DN32": 637.94,
+    "DN40": 14.39,
+    "DN50": 8.03,
+    "DN65": 44.87,
+    "DN80": 166.33,
+    "DN125": 19.79,
+    "DN200": 5.42
+   },
+   "HWF": {
+    "DN15": 1687.48,
+    "DN20": 617.95,
+    "DN25": 14.83,
+    "DN32": 29.98,
+    "DN40": 14.83,
+    "DN50": 140.37,
+    "DN65": 18.03,
+    "DN80": 9.96
+   },
+   "HWR": {
+    "DN15": 1656.6,
+    "DN20": 601.63,
+    "DN25": 14.83,
+    "DN32": 31.75,
+    "DN40": 14.83,
+    "DN50": 143.4,
+    "DN65": 19.81,
+    "DN80": 10.17
+   },
+   "PHWF": {
+    "DN100": 13.07
+   },
+   "PHWR": {
+    "DN25": 1.85,
+    "DN100": 3.85
+   }
+  }
+ },
+ "fittings": {
+  "Elbow 90": {
+   "DN100": 10,
+   "DN125": 12,
+   "DN15": 1080,
+   "DN20": 1076,
+   "DN200": 20,
+   "DN25": 44,
+   "DN32": 680,
+   "DN50": 24,
+   "DN65": 12,
+   "DN80": 38
+  },
+  "End Cap": {
+   "DN15": 16
+  },
+  "Reducer": {
+   "DN20xDN15": 192,
+   "DN25xDN20": 108,
+   "DN32xDN25": 84,
+   "DN40xDN15": 4,
+   "DN40xDN25": 20,
+   "DN40xDN32": 32,
+   "DN50xDN15": 4,
+   "DN50xDN32": 4,
+   "DN50xDN40": 8,
+   "DN65xDN40": 4,
+   "DN65xDN50": 4,
+   "DN80xDN65": 8
+  },
+  "Tee": {
+   "DN100 / DN25": 2,
+   "DN15 / DN15": 288,
+   "DN20 / DN15": 48,
+   "DN20 / DN20": 144,
+   "DN200 / DN25": 2,
+   "DN200 / DN32": 2,
+   "DN25 / DN20": 172,
+   "DN32 / DN20": 96,
+   "DN32 / DN25": 4,
+   "DN40 / DN20": 8,
+   "DN40 / DN32": 44,
+   "DN40 / DN40": 4,
+   "DN50 / DN20": 8,
+   "DN50 / DN32": 4,
+   "DN50 / DN50": 4,
+   "DN65 / DN40": 24,
+   "DN80 / DN32": 2,
+   "DN80 / DN40": 16
+  }
+ },
+ "valves_and_accessories": {
+  "Air & Dirt Separator": {
+   "DN200": 2,
+   "DN80": 2
+  },
+  "Automatic Air Vent": {
+   "DN100": 2,
+   "DN125": 4,
+   "DN20": 96,
+   "DN200": 2,
+   "DN32": 96,
+   "DN65": 4,
+   "DN80": 2
+  },
+  "Balancing Valve (DRV)": {
+   "DN15": 48,
+   "DN20": 46,
+   "DN25": 12,
+   "DN32": 38,
+   "DN50": 4,
+   "DN80": 4
+  },
+  "Check Valve": {
+   "DN100": 2,
+   "DN200": 4,
+   "DN80": 2
+  },
+  "Control Valve (2-Port PICV)": {
+   "DN125": 2,
+   "DN15": 260,
+   "DN20": 172,
+   "DN65": 2
+  },
+  "Drain Valve": {
+   "DN15": 156,
+   "DN20": 52,
+   "DN25": 48,
+   "DN32": 48
+  },
+  "Flexible Connector": {
+   "DN125": 4,
+   "DN65": 4
+  },
+  "Isolation Valve (Ball)": {
+   "DN15": 616,
+   "DN20": 436,
+   "DN25": 24,
+   "DN32": 76,
+   "DN50": 8
+  },
+  "Isolation Valve (Butterfly)": {
+   "DN100": 4,
+   "DN125": 8,
+   "DN200": 10,
+   "DN65": 8,
+   "DN80": 14
+  },
+  "Pump (Twin-Head Inline)": {
+   "DN100": 2,
+   "DN200": 4,
+   "DN80": 2
+  },
+  "Strainer": {
+   "DN100": 2,
+   "DN125": 2,
+   "DN200": 4,
+   "DN65": 2,
+   "DN80": 2
+  }
+ },
+ "insulation": [
+  {
+   "family": "CHG",
+   "thickness_mm": 35,
+   "location": "outdoor",
+   "length_m": 1.72,
+   "outer_area_m2": 0.56
+  },
+  {
+   "family": "CHG",
+   "thickness_mm": 50,
+   "location": "outdoor",
+   "length_m": 17.3,
+   "outer_area_m2": 17.34
+  },
+  {
+   "family": "CHW",
+   "thickness_mm": 25,
+   "location": "indoor",
+   "length_m": 4625.97,
+   "outer_area_m2": 1198.97
+  },
+  {
+   "family": "CHW",
+   "thickness_mm": 32,
+   "location": "indoor",
+   "length_m": 140.6,
+   "outer_area_m2": 63.78
+  },
+  {
+   "family": "CHW",
+   "thickness_mm": 35,
+   "location": "outdoor",
+   "length_m": 1.62,
+   "outer_area_m2": 0.57
+  },
+  {
+   "family": "CHW",
+   "thickness_mm": 42,
+   "location": "outdoor",
+   "length_m": 288.91,
+   "outer_area_m2": 156.93
+  },
+  {
+   "family": "CHW",
+   "thickness_mm": 50,
+   "location": "outdoor",
+   "length_m": 57.03,
+   "outer_area_m2": 46.88
+  },
+  {
+   "family": "LTHW",
+   "thickness_mm": 25,
+   "location": "indoor",
+   "length_m": 4850.49,
+   "outer_area_m2": 1117.02
+  },
+  {
+   "family": "LTHW",
+   "thickness_mm": 30,
+   "location": "indoor",
+   "length_m": 18.91,
+   "outer_area_m2": 7.15
+  },
+  {
+   "family": "LTHW",
+   "thickness_mm": 35,
+   "location": "outdoor",
+   "length_m": 1.77,
+   "outer_area_m2": 0.63
+  },
+  {
+   "family": "LTHW",
+   "thickness_mm": 40,
+   "location": "outdoor",
+   "length_m": 331.51,
+   "outer_area_m2": 150.16
+  },
+  {
+   "family": "PHW",
+   "thickness_mm": 35,
+   "location": "outdoor",
+   "length_m": 1.85,
+   "outer_area_m2": 0.6
+  },
+  {
+   "family": "PHW",
+   "thickness_mm": 40,
+   "location": "outdoor",
+   "length_m": 19.56,
+   "outer_area_m2": 11.94
+  }
+ ],
+ "supports": {
+  "by_type": {
+   "Clevis Hanger Set (1 x M10 rod per pipe)": 72,
+   "Clevis Hanger Set, beam-mounted (1 x M10 rod per pipe)": 24,
+   "Header Stand (2 posts, 41x41 channel)": 8,
+   "Parapet Bracket (41x41 post and arm)": 12,
+   "Riser Bracket (41x41 channel, pipe clamps)": 24,
+   "Roof Pipe Stand (2 posts, 41x41 channel)": 56,
+   "Roof Pipe Stand (single post, arm)": 114,
+   "Trapeze Hanger (2 x M10 rod, 41x41 channel)": 1608,
+   "Trapeze Hanger, two-tier (2 x M10 rod, 2 x 41x41 channel)": 24,
+   "Wall Bracket (41x41 cantilever)": 48
+  },
+  "by_level": {
+   "L01": 296,
+   "L02": 300,
+   "L03": 300,
+   "L04": 300,
+   "L05": 300,
+   "L06": 300,
+   "RF": 194
+  },
+  "hanger_rods": 3648,
+  "spacing_rule": "code"
+ },
+ "equipment_schedule": [
+  {
+   "id": "CHGF-W-RF-00001",
+   "key": "W|EQ|CH",
+   "tag": "CH-W-01",
+   "type": "Air-Cooled Glycol Chiller",
+   "size": "750 kW",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "cooling_capacity_kW": 750.0,
+    "glycol_flow_ls": 31.522,
+    "glycol": "propylene glycol 30 %",
+    "temperatures": "6/12 C",
+    "evaporator_dp_kPa": 45.0,
+    "refrigerant": "low-GWP (to be selected)",
+    "design_load_kW": 740.8
+   }
+  },
+  {
+   "id": "PHWF-W-RF-00002",
+   "key": "W|EQ|BC",
+   "tag": "BC-W-01",
+   "type": "Condensing Boiler Cascade",
+   "size": "2 x 350 kW",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "modules": 2,
+    "module_kW": 350.0,
+    "heating_capacity_kW": 700.0,
+    "primary_flow_ls": 8.524,
+    "temperatures": "75/55 C",
+    "fuel": "natural gas (outdoor condensing modules)",
+    "design_load_kW": 631.3
+   }
+  },
+  {
+   "id": "CHWF-W-RF-00003",
+   "key": "W|EQ|PHE-CHW",
+   "tag": "PHE-CHW-W",
+   "type": "Plate Heat Exchanger",
+   "size": "750 kW",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "duty_kW": 750.0,
+    "primary": "glycol 6/12 C",
+    "secondary": "CHW 7/13 C",
+    "secondary_dp_kPa": 40.0
+   }
+  },
+  {
+   "id": "HWF-W-RF-00004",
+   "key": "W|EQ|PHE-HW",
+   "tag": "PHE-HW-W",
+   "type": "Plate Heat Exchanger",
+   "size": "700 kW",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "duty_kW": 700.0,
+    "primary": "75/55 C",
+    "secondary": "LTHW 60/40 C",
+    "secondary_dp_kPa": 40.0
+   }
+  },
+  {
+   "id": "CHWR-W-RF-00117",
+   "key": "W|EQ|HDR-CHWR",
+   "tag": "HDR-CHWR-W",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 31.19,
+    "velocity_ms": 0.931,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "CHWF-W-RF-00118",
+   "key": "W|EQ|HDR-CHWF",
+   "tag": "HDR-CHWF-W",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 31.19,
+    "velocity_ms": 0.931,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "HWR-W-RF-00119",
+   "key": "W|EQ|HDR-HWR",
+   "tag": "HDR-HWR-W",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 7.28,
+    "velocity_ms": 0.217,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "HWF-W-RF-00120",
+   "key": "W|EQ|HDR-HWF",
+   "tag": "HDR-HWF-W",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 7.28,
+    "velocity_ms": 0.217,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "CHGR-W-RF-00122",
+   "key": "W|EQ|EV-CHG",
+   "tag": "EV-CHG-W",
+   "type": "Expansion Vessel",
+   "size": "150 L",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 150,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "PHWR-W-RF-00124",
+   "key": "W|EQ|EV-PHW",
+   "tag": "EV-PHW-W",
+   "type": "Expansion Vessel",
+   "size": "150 L",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 150,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "CHWR-W-RF-00126",
+   "key": "W|EQ|EV-CHW",
+   "tag": "EV-CHW-W",
+   "type": "Expansion Vessel",
+   "size": "216 L",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 216,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "HWR-W-RF-00128",
+   "key": "W|EQ|EV-LTHW",
+   "tag": "EV-LTHW-W",
+   "type": "Expansion Vessel",
+   "size": "216 L",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 216,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "CHGF-E-RF-00129",
+   "key": "E|EQ|CH",
+   "tag": "CH-E-01",
+   "type": "Air-Cooled Glycol Chiller",
+   "size": "750 kW",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "cooling_capacity_kW": 750.0,
+    "glycol_flow_ls": 31.522,
+    "glycol": "propylene glycol 30 %",
+    "temperatures": "6/12 C",
+    "evaporator_dp_kPa": 45.0,
+    "refrigerant": "low-GWP (to be selected)",
+    "design_load_kW": 740.8
+   }
+  },
+  {
+   "id": "PHWF-E-RF-00130",
+   "key": "E|EQ|BC",
+   "tag": "BC-E-01",
+   "type": "Condensing Boiler Cascade",
+   "size": "2 x 350 kW",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "modules": 2,
+    "module_kW": 350.0,
+    "heating_capacity_kW": 700.0,
+    "primary_flow_ls": 8.524,
+    "temperatures": "75/55 C",
+    "fuel": "natural gas (outdoor condensing modules)",
+    "design_load_kW": 631.3
+   }
+  },
+  {
+   "id": "CHWF-E-RF-00131",
+   "key": "E|EQ|PHE-CHW",
+   "tag": "PHE-CHW-E",
+   "type": "Plate Heat Exchanger",
+   "size": "750 kW",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "duty_kW": 750.0,
+    "primary": "glycol 6/12 C",
+    "secondary": "CHW 7/13 C",
+    "secondary_dp_kPa": 40.0
+   }
+  },
+  {
+   "id": "HWF-E-RF-00132",
+   "key": "E|EQ|PHE-HW",
+   "tag": "PHE-HW-E",
+   "type": "Plate Heat Exchanger",
+   "size": "700 kW",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "duty_kW": 700.0,
+    "primary": "75/55 C",
+    "secondary": "LTHW 60/40 C",
+    "secondary_dp_kPa": 40.0
+   }
+  },
+  {
+   "id": "CHWR-E-RF-00245",
+   "key": "E|EQ|HDR-CHWR",
+   "tag": "HDR-CHWR-E",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 31.19,
+    "velocity_ms": 0.931,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "CHWF-E-RF-00246",
+   "key": "E|EQ|HDR-CHWF",
+   "tag": "HDR-CHWF-E",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 31.19,
+    "velocity_ms": 0.931,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "HWR-E-RF-00247",
+   "key": "E|EQ|HDR-HWR",
+   "tag": "HDR-HWR-E",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 7.28,
+    "velocity_ms": 0.217,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "HWF-E-RF-00248",
+   "key": "E|EQ|HDR-HWF",
+   "tag": "HDR-HWF-E",
+   "type": "Distribution Header (Manifold)",
+   "size": "DN200 x 8.0 m",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "dn": 200,
+    "design_flow_ls": 7.28,
+    "velocity_ms": 0.217,
+    "circuits": 3,
+    "fittings": "automatic air vent (top), drain valve (bottom)"
+   }
+  },
+  {
+   "id": "CHGR-E-RF-00250",
+   "key": "E|EQ|EV-CHG",
+   "tag": "EV-CHG-E",
+   "type": "Expansion Vessel",
+   "size": "150 L",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 150,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "PHWR-E-RF-00252",
+   "key": "E|EQ|EV-PHW",
+   "tag": "EV-PHW-E",
+   "type": "Expansion Vessel",
+   "size": "150 L",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 150,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "CHWR-E-RF-00254",
+   "key": "E|EQ|EV-CHW",
+   "tag": "EV-CHW-E",
+   "type": "Expansion Vessel",
+   "size": "216 L",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 216,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "HWR-E-RF-00256",
+   "key": "E|EQ|EV-LTHW",
+   "tag": "EV-LTHW-E",
+   "type": "Expansion Vessel",
+   "size": "216 L",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "nominal_volume_L": 216,
+    "type": "diaphragm, pre-charged",
+    "note": "volume indicative - to be calculated from system water content"
+   }
+  },
+  {
+   "id": "CHGR-W-RF-00023",
+   "key": "W|CHGR|PRI|V|PUMP",
+   "tag": "TP-CHG-W",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN200",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "flow_ls": 31.522,
+    "network": "W-CHG-PLANT",
+    "tag": "TP-CHG-W"
+   }
+  },
+  {
+   "id": "PHWR-W-RF-00049",
+   "key": "W|PHWR|PRI|V|PUMP",
+   "tag": "TP-PHW-W",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN100",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "flow_ls": 8.524,
+    "network": "W-PHW-PLANT",
+    "tag": "TP-PHW-W"
+   }
+  },
+  {
+   "id": "CHWF-W-RF-00062",
+   "key": "W|CHWF|PRI|V|PUMP",
+   "tag": "TP-CHW-W",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN200",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "flow_ls": 31.1899,
+    "network": "W-CHW-PLANT",
+    "tag": "TP-CHW-W"
+   }
+  },
+  {
+   "id": "CHWR-W-RF-00075",
+   "key": "W|CHWR|PRI|V|SEP",
+   "tag": "AS-CHW-W",
+   "type": "Air & Dirt Separator",
+   "size": "DN200",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "flow_ls": 31.1899,
+    "network": "W-CHW-PLANT",
+    "tag": "AS-CHW-W"
+   }
+  },
+  {
+   "id": "HWF-W-RF-00090",
+   "key": "W|HWF|PRI|V|PUMP",
+   "tag": "TP-HW-W",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN80",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "flow_ls": 7.2798,
+    "network": "W-LTHW-PLANT",
+    "tag": "TP-HW-W"
+   }
+  },
+  {
+   "id": "HWR-W-RF-00105",
+   "key": "W|HWR|PRI|V|SEP",
+   "tag": "AS-HW-W",
+   "type": "Air & Dirt Separator",
+   "size": "DN80",
+   "wing": "W",
+   "level": "RF",
+   "data": {
+    "flow_ls": 7.2798,
+    "network": "W-LTHW-PLANT",
+    "tag": "AS-HW-W"
+   }
+  },
+  {
+   "id": "CHGR-E-RF-00151",
+   "key": "E|CHGR|PRI|V|PUMP",
+   "tag": "TP-CHG-E",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN200",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "flow_ls": 31.522,
+    "network": "E-CHG-PLANT",
+    "tag": "TP-CHG-E"
+   }
+  },
+  {
+   "id": "PHWR-E-RF-00177",
+   "key": "E|PHWR|PRI|V|PUMP",
+   "tag": "TP-PHW-E",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN100",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "flow_ls": 8.524,
+    "network": "E-PHW-PLANT",
+    "tag": "TP-PHW-E"
+   }
+  },
+  {
+   "id": "CHWF-E-RF-00190",
+   "key": "E|CHWF|PRI|V|PUMP",
+   "tag": "TP-CHW-E",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN200",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "flow_ls": 31.1899,
+    "network": "E-CHW-PLANT",
+    "tag": "TP-CHW-E"
+   }
+  },
+  {
+   "id": "CHWR-E-RF-00203",
+   "key": "E|CHWR|PRI|V|SEP",
+   "tag": "AS-CHW-E",
+   "type": "Air & Dirt Separator",
+   "size": "DN200",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "flow_ls": 31.1899,
+    "network": "E-CHW-PLANT",
+    "tag": "AS-CHW-E"
+   }
+  },
+  {
+   "id": "HWF-E-RF-00218",
+   "key": "E|HWF|PRI|V|PUMP",
+   "tag": "TP-HW-E",
+   "type": "Pump (Twin-Head Inline)",
+   "size": "DN80",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "flow_ls": 7.2798,
+    "network": "E-LTHW-PLANT",
+    "tag": "TP-HW-E"
+   }
+  },
+  {
+   "id": "HWR-E-RF-00233",
+   "key": "E|HWR|PRI|V|SEP",
+   "tag": "AS-HW-E",
+   "type": "Air & Dirt Separator",
+   "size": "DN80",
+   "wing": "E",
+   "level": "RF",
+   "data": {
+    "flow_ls": 7.2798,
+    "network": "E-LTHW-PLANT",
+    "tag": "AS-HW-E"
+   }
+  }
+ ],
+ "fan_coil_units": {
+  "count": 216,
+  "by_model": {
+   "FCU-1": 24,
+   "FCU-3": 24,
+   "FCU-4": 168
+  },
+  "models": {
+   "FCU-1": {
+    "cooling_kW_max": 1.5,
+    "length_m": 0.9
+   },
+   "FCU-2": {
+    "cooling_kW_max": 2.5,
+    "length_m": 1.1
+   },
+   "FCU-3": {
+    "cooling_kW_max": 3.5,
+    "length_m": 1.3
+   },
+   "FCU-4": {
+    "cooling_kW_max": 5.0,
+    "length_m": 1.5
+   },
+   "FCU-5": {
+    "cooling_kW_max": 99,
+    "length_m": 1.7
+   }
+  },
+  "total_cooling_kW": 711.45,
+  "total_heating_kW": 483.48
+ },
+ "loads": {
+  "plant_by_wing": {
+   "W": {
+    "fcu_count": 108,
+    "fcu_cooling_kW": 355.7,
+    "fcu_heating_kW": 241.7,
+    "ahu_cooling_kW": 428.2,
+    "ahu_heating_kW": 359.5,
+    "connected_cooling_kW": 783.9,
+    "connected_heating_kW": 601.2,
+    "design_cooling_kW": 740.8,
+    "design_heating_kW": 631.3,
+    "chiller_nominal_kW": 750.0,
+    "boiler_modules": 2,
+    "boiler_module_kW": 350.0,
+    "q_glycol_ls": 31.522,
+    "q_primary_hw_ls": 8.524
+   },
+   "E": {
+    "fcu_count": 108,
+    "fcu_cooling_kW": 355.7,
+    "fcu_heating_kW": 241.7,
+    "ahu_cooling_kW": 428.2,
+    "ahu_heating_kW": 359.5,
+    "connected_cooling_kW": 783.9,
+    "connected_heating_kW": 601.2,
+    "design_cooling_kW": 740.8,
+    "design_heating_kW": 631.3,
+    "chiller_nominal_kW": 750.0,
+    "boiler_modules": 2,
+    "boiler_module_kW": 350.0,
+    "q_glycol_ls": 31.522,
+    "q_primary_hw_ls": 8.524
+   }
+  },
+  "ahu_coils": {
+   "W": {
+    "supply_air_ls": 16560.0,
+    "outdoor_air_ls": 8081.0,
+    "oa_fraction": 0.488,
+    "persons_served": 646.0,
+    "mixed_air_summer_C": 27.42,
+    "mixed_air_enthalpy_kJ_kg": 55.71,
+    "off_coil_enthalpy_kJ_kg": 34.17,
+    "mixed_air_winter_C": 0.02,
+    "cooling_coil_kW": 428.2,
+    "heating_coil_kW": 359.5,
+    "q_chw_ls": 17.036,
+    "q_lthw_ls": 4.352,
+    "note": "no heat recovery: mixed air below 0 C in winter - frost protection / heat recovery recommended (would reduce the heating coil duty substantially)"
+   },
+   "E": {
+    "supply_air_ls": 16560.0,
+    "outdoor_air_ls": 8081.0,
+    "oa_fraction": 0.488,
+    "persons_served": 646.0,
+    "mixed_air_summer_C": 27.42,
+    "mixed_air_enthalpy_kJ_kg": 55.71,
+    "off_coil_enthalpy_kJ_kg": 34.17,
+    "mixed_air_winter_C": 0.02,
+    "cooling_coil_kW": 428.2,
+    "heating_coil_kW": 359.5,
+    "q_chw_ls": 17.036,
+    "q_lthw_ls": 4.352,
+    "note": "no heat recovery: mixed air below 0 C in winter - frost protection / heat recovery recommended (would reduce the heating coil duty substantially)"
+   }
+  },
+  "fcu_by_level": {
+   "L01": {
+    "fcu_cooling_kW": 142.48,
+    "fcu_heating_kW": 94.92,
+    "fcus": 36
+   },
+   "L02": {
+    "fcu_cooling_kW": 113.79,
+    "fcu_heating_kW": 77.71,
+    "fcus": 36
+   },
+   "L03": {
+    "fcu_cooling_kW": 113.79,
+    "fcu_heating_kW": 77.71,
+    "fcus": 36
+   },
+   "L04": {
+    "fcu_cooling_kW": 113.79,
+    "fcu_heating_kW": 77.71,
+    "fcus": 36
+   },
+   "L05": {
+    "fcu_cooling_kW": 113.79,
+    "fcu_heating_kW": 77.71,
+    "fcus": 36
+   },
+   "L06": {
+    "fcu_cooling_kW": 113.79,
+    "fcu_heating_kW": 77.71,
+    "fcus": 36
+   }
+  }
+ },
+ "hydraulics": {
+  "secondary": [
+   {
+    "circuit": "CHW secondary W-wing",
+    "flow_ls": 31.19,
+    "index_terminal": "SW|L01|FCU-W4",
+    "index_route_length_m": 206.26,
+    "pipe_friction_kPa": 47.08,
+    "fittings_allowance_kPa": 16.48,
+    "terminal_and_picv_kPa": 40.0,
+    "plant_side_kPa": 53.0,
+    "pump_head_kPa": 156.55,
+    "pump_head_m": 15.96,
+    "hydraulic_power_kW": 4.88,
+    "pump_shaft_power_kW_at_eta_0.6": 8.14
+   },
+   {
+    "circuit": "LTHW secondary W-wing",
+    "flow_ls": 7.28,
+    "index_terminal": "NW|L01|FCU-L1",
+    "index_route_length_m": 186.84,
+    "pipe_friction_kPa": 32.35,
+    "fittings_allowance_kPa": 11.32,
+    "terminal_and_picv_kPa": 40.0,
+    "plant_side_kPa": 53.0,
+    "pump_head_kPa": 136.67,
+    "pump_head_m": 13.93,
+    "hydraulic_power_kW": 0.99,
+    "pump_shaft_power_kW_at_eta_0.6": 1.66
+   },
+   {
+    "circuit": "CHW secondary E-wing",
+    "flow_ls": 31.19,
+    "index_terminal": "SE|L01|FCU-W4",
+    "index_route_length_m": 206.26,
+    "pipe_friction_kPa": 47.08,
+    "fittings_allowance_kPa": 16.48,
+    "terminal_and_picv_kPa": 40.0,
+    "plant_side_kPa": 53.0,
+    "pump_head_kPa": 156.55,
+    "pump_head_m": 15.96,
+    "hydraulic_power_kW": 4.88,
+    "pump_shaft_power_kW_at_eta_0.6": 8.14
+   },
+   {
+    "circuit": "LTHW secondary E-wing",
+    "flow_ls": 7.28,
+    "index_terminal": "NE|L01|FCU-L1",
+    "index_route_length_m": 186.84,
+    "pipe_friction_kPa": 32.35,
+    "fittings_allowance_kPa": 11.32,
+    "terminal_and_picv_kPa": 40.0,
+    "plant_side_kPa": 53.0,
+    "pump_head_kPa": 136.67,
+    "pump_head_m": 13.93,
+    "hydraulic_power_kW": 0.99,
+    "pump_shaft_power_kW_at_eta_0.6": 1.66
+   }
+  ],
+  "primary": [
+   {
+    "circuit": "CHG primary W-wing",
+    "flow_ls": 31.52,
+    "pipe_friction_kPa": 0.29,
+    "component_kPa": 93.0,
+    "pump_head_kPa": 93.39,
+    "pump_head_m": 9.52,
+    "hydraulic_power_kW": 2.94
+   },
+   {
+    "circuit": "PHW primary W-wing",
+    "flow_ls": 8.52,
+    "pipe_friction_kPa": 0.69,
+    "component_kPa": 73.0,
+    "pump_head_kPa": 73.93,
+    "pump_head_m": 7.54,
+    "hydraulic_power_kW": 0.63
+   },
+   {
+    "circuit": "CHG primary E-wing",
+    "flow_ls": 31.52,
+    "pipe_friction_kPa": 0.29,
+    "component_kPa": 93.0,
+    "pump_head_kPa": 93.39,
+    "pump_head_m": 9.52,
+    "hydraulic_power_kW": 2.94
+   },
+   {
+    "circuit": "PHW primary E-wing",
+    "flow_ls": 8.52,
+    "pipe_friction_kPa": 0.69,
+    "component_kPa": 73.0,
+    "pump_head_kPa": 73.93,
+    "pump_head_m": 7.54,
+    "hydraulic_power_kW": 0.63
+   }
+  ],
+  "basis": "index circuit = largest pipe friction (flow + return) from the heat exchanger to a terminal x 1.35 (fittings and valves) + terminal coil + PICV + heat exchanger secondary + air/dirt separator + strainer",
+  "assumed_component_dp": {
+   "chiller_evaporator_kPa": 45.0,
+   "boiler_module_kPa": 25.0,
+   "phe_primary_kPa": 40.0,
+   "fcu_coil_water_L": 3.0,
+   "ahu_coil_water_L": 60.0,
+   "phe_water_L": 20.0
+  }
+ },
+ "velocity_by_dn": {
+  "DN15": {
+   "pipes": 2952,
+   "max_velocity_ms": 0.626,
+   "max_gradient_Pa_m": 385.5,
+   "limit_ms": 1.0
+  },
+  "DN20": {
+   "pipes": 2414,
+   "max_velocity_ms": 0.777,
+   "max_gradient_Pa_m": 393.1,
+   "limit_ms": 1.0
+  },
+  "DN25": {
+   "pipes": 300,
+   "max_velocity_ms": 0.893,
+   "max_gradient_Pa_m": 380.9,
+   "limit_ms": 1.0
+  },
+  "DN32": {
+   "pipes": 1038,
+   "max_velocity_ms": 0.976,
+   "max_gradient_Pa_m": 317.5,
+   "limit_ms": 1.0
+  },
+  "DN40": {
+   "pipes": 56,
+   "max_velocity_ms": 0.97,
+   "max_gradient_Pa_m": 294.4,
+   "limit_ms": 1.0
+  },
+  "DN50": {
+   "pipes": 52,
+   "max_velocity_ms": 0.676,
+   "max_gradient_Pa_m": 112.7,
+   "limit_ms": 1.0
+  },
+  "DN65": {
+   "pipes": 60,
+   "max_velocity_ms": 1.363,
+   "max_gradient_Pa_m": 296.5,
+   "limit_ms": 1.5
+  },
+  "DN80": {
+   "pipes": 88,
+   "max_velocity_ms": 1.454,
+   "max_gradient_Pa_m": 274.1,
+   "limit_ms": 1.5
+  },
+  "DN100": {
+   "pipes": 28,
+   "max_velocity_ms": 0.979,
+   "max_gradient_Pa_m": 81.5,
+   "limit_ms": 1.5
+  },
+  "DN125": {
+   "pipes": 36,
+   "max_velocity_ms": 1.289,
+   "max_gradient_Pa_m": 122.4,
+   "limit_ms": 1.5
+  },
+  "DN200": {
+   "pipes": 52,
+   "max_velocity_ms": 0.941,
+   "max_gradient_Pa_m": 46.6,
+   "limit_ms": 2.0
+  }
+ },
+ "water_content_and_expansion": [
+  {
+   "wing": "E",
+   "circuit": "CHG",
+   "pipe_content_L": 206.6,
+   "equipment_content_L": 40.0,
+   "system_content_L": 246.6,
+   "expansion_vessel_required_L": 8.1,
+   "expansion_vessel_modelled_L": 150,
+   "check": "OK"
+  },
+  {
+   "wing": "E",
+   "circuit": "CHW",
+   "pipe_content_L": 2769.9,
+   "equipment_content_L": 404.0,
+   "system_content_L": 3173.9,
+   "expansion_vessel_required_L": 41.9,
+   "expansion_vessel_modelled_L": 216,
+   "check": "OK"
+  },
+  {
+   "wing": "E",
+   "circuit": "LTHW",
+   "pipe_content_L": 1062.9,
+   "equipment_content_L": 404.0,
+   "system_content_L": 1466.9,
+   "expansion_vessel_required_L": 54.9,
+   "expansion_vessel_modelled_L": 216,
+   "check": "OK"
+  },
+  {
+   "wing": "E",
+   "circuit": "PHW",
+   "pipe_content_L": 74.2,
+   "equipment_content_L": 40.0,
+   "system_content_L": 114.2,
+   "expansion_vessel_required_L": 7.3,
+   "expansion_vessel_modelled_L": 150,
+   "check": "OK"
+  },
+  {
+   "wing": "W",
+   "circuit": "CHG",
+   "pipe_content_L": 206.5,
+   "equipment_content_L": 40.0,
+   "system_content_L": 246.5,
+   "expansion_vessel_required_L": 8.1,
+   "expansion_vessel_modelled_L": 150,
+   "check": "OK"
+  },
+  {
+   "wing": "W",
+   "circuit": "CHW",
+   "pipe_content_L": 2769.9,
+   "equipment_content_L": 404.0,
+   "system_content_L": 3173.9,
+   "expansion_vessel_required_L": 41.9,
+   "expansion_vessel_modelled_L": 216,
+   "check": "OK"
+  },
+  {
+   "wing": "W",
+   "circuit": "LTHW",
+   "pipe_content_L": 1062.9,
+   "equipment_content_L": 404.0,
+   "system_content_L": 1466.9,
+   "expansion_vessel_required_L": 54.9,
+   "expansion_vessel_modelled_L": 216,
+   "check": "OK"
+  },
+  {
+   "wing": "W",
+   "circuit": "PHW",
+   "pipe_content_L": 74.2,
+   "equipment_content_L": 40.0,
+   "system_content_L": 114.2,
+   "expansion_vessel_required_L": 7.3,
+   "expansion_vessel_modelled_L": 150,
+   "check": "OK"
+  }
+ ],
+ "builders_work": [
+  {
+   "object": "L01_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.911,
+     66.233,
+     3.421,
+     45.928,
+     66.65,
+     3.599
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L01_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.872,
+     66.233,
+     3.421,
+     13.889,
+     66.65,
+     3.599
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L01_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.911,
+     0.55,
+     3.421,
+     45.928,
+     0.967,
+     3.599
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L01_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.872,
+     0.55,
+     3.421,
+     13.889,
+     0.967,
+     3.599
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L02_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.911,
+     66.237,
+     7.321,
+     45.928,
+     66.65,
+     7.499
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L02_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.872,
+     66.237,
+     7.321,
+     13.889,
+     66.65,
+     7.499
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L02_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.911,
+     0.55,
+     7.321,
+     45.928,
+     0.963,
+     7.499
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L02_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.872,
+     0.55,
+     7.321,
+     13.889,
+     0.963,
+     7.499
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L03_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.911,
+     66.241,
+     11.221,
+     45.928,
+     66.65,
+     11.399
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L03_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.872,
+     66.241,
+     11.221,
+     13.889,
+     66.65,
+     11.399
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L03_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.911,
+     0.55,
+     11.221,
+     45.928,
+     0.959,
+     11.399
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L03_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.872,
+     0.55,
+     11.221,
+     13.889,
+     0.959,
+     11.399
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L04_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.911,
+     66.241,
+     15.121,
+     45.928,
+     66.65,
+     15.299
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L04_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.872,
+     66.241,
+     15.121,
+     13.889,
+     66.65,
+     15.299
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L04_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.911,
+     0.55,
+     15.121,
+     45.928,
+     0.959,
+     15.299
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L04_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.872,
+     0.55,
+     15.121,
+     13.889,
+     0.959,
+     15.299
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L05_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.911,
+     66.244,
+     19.021,
+     45.928,
+     66.65,
+     19.199
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L05_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.872,
+     66.244,
+     19.021,
+     13.889,
+     66.65,
+     19.199
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L05_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.911,
+     0.55,
+     19.021,
+     45.928,
+     0.956,
+     19.199
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L05_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.872,
+     0.55,
+     19.021,
+     13.889,
+     0.956,
+     19.199
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L06_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.911,
+     66.244,
+     22.921,
+     45.928,
+     66.65,
+     23.099
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L06_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.872,
+     66.244,
+     22.921,
+     13.889,
+     66.65,
+     23.099
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L06_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.911,
+     0.55,
+     22.921,
+     45.928,
+     0.956,
+     23.099
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "L06_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.872,
+     0.55,
+     22.921,
+     13.889,
+     0.956,
+     23.099
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "RF_WINGCORE_NE_Riser_MS-NE",
+   "openings": [
+    [
+     44.874,
+     66.226,
+     24.724,
+     45.939,
+     66.65,
+     24.976
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "RF_WINGCORE_NW_Riser_MS-NW",
+   "openings": [
+    [
+     12.861,
+     66.226,
+     24.724,
+     13.926,
+     66.65,
+     24.976
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "RF_WINGCORE_SE_Riser_MS-SE",
+   "openings": [
+    [
+     44.874,
+     0.55,
+     24.724,
+     45.939,
+     0.974,
+     24.976
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  },
+  {
+   "object": "RF_WINGCORE_SW_Riser_MS-SW",
+   "openings": [
+    [
+     12.861,
+     0.55,
+     24.724,
+     13.926,
+     0.974,
+     24.976
+    ]
+   ],
+   "status": "PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL",
+   "status_uk": "\u043f\u043e\u0442\u0440\u0435\u0431\u0443\u0454 \u043f\u043e\u0433\u043e\u0434\u0436\u0435\u043d\u043d\u044f \u043a\u043e\u043d\u0441\u0442\u0440\u0443\u043a\u0442\u043e\u0440\u0430",
+   "approved": false
+  }
+ ],
+ "reserved_zones": [
+  {
+   "id": "RSV-W-ALL-12383",
+   "zone": "RSV-PLB-RISER",
+   "discipline": "Plumbing (future)",
+   "level": "L01-RF",
+   "wing": "W",
+   "box": [
+    12.82,
+    2.26,
+    0.1,
+    13.24,
+    2.78,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-W-ALL-12384",
+   "zone": "RSV-FP-RISER",
+   "discipline": "Fire protection (future)",
+   "level": "L01-RF",
+   "wing": "W",
+   "box": [
+    13.96,
+    2.26,
+    0.1,
+    14.38,
+    2.78,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-W-L01-12385",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L01",
+   "wing": "W",
+   "box": [
+    10.0,
+    9.6,
+    3.42,
+    10.5,
+    27.9,
+    3.6
+   ]
+  },
+  {
+   "id": "RSV-W-L02-12386",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L02",
+   "wing": "W",
+   "box": [
+    10.0,
+    9.6,
+    7.32,
+    10.5,
+    27.9,
+    7.5
+   ]
+  },
+  {
+   "id": "RSV-W-L03-12387",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L03",
+   "wing": "W",
+   "box": [
+    10.0,
+    9.6,
+    11.22,
+    10.5,
+    27.9,
+    11.4
+   ]
+  },
+  {
+   "id": "RSV-W-L04-12388",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L04",
+   "wing": "W",
+   "box": [
+    10.0,
+    9.6,
+    15.12,
+    10.5,
+    27.9,
+    15.3
+   ]
+  },
+  {
+   "id": "RSV-W-L05-12389",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L05",
+   "wing": "W",
+   "box": [
+    10.0,
+    9.6,
+    19.02,
+    10.5,
+    27.9,
+    19.2
+   ]
+  },
+  {
+   "id": "RSV-W-L06-12390",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L06",
+   "wing": "W",
+   "box": [
+    10.0,
+    9.6,
+    22.92,
+    10.5,
+    27.9,
+    23.1
+   ]
+  },
+  {
+   "id": "RSV-W-L01-12391",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L01",
+   "wing": "W",
+   "box": [
+    7.5,
+    9.0,
+    3.48,
+    7.9,
+    27.9,
+    3.75
+   ]
+  },
+  {
+   "id": "RSV-W-L02-12392",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L02",
+   "wing": "W",
+   "box": [
+    7.5,
+    9.0,
+    7.38,
+    7.9,
+    27.9,
+    7.65
+   ]
+  },
+  {
+   "id": "RSV-W-L03-12393",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L03",
+   "wing": "W",
+   "box": [
+    7.5,
+    9.0,
+    11.28,
+    7.9,
+    27.9,
+    11.55
+   ]
+  },
+  {
+   "id": "RSV-W-L04-12394",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L04",
+   "wing": "W",
+   "box": [
+    7.5,
+    9.0,
+    15.18,
+    7.9,
+    27.9,
+    15.45
+   ]
+  },
+  {
+   "id": "RSV-W-L05-12395",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L05",
+   "wing": "W",
+   "box": [
+    7.5,
+    9.0,
+    19.08,
+    7.9,
+    27.9,
+    19.35
+   ]
+  },
+  {
+   "id": "RSV-W-L06-12396",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L06",
+   "wing": "W",
+   "box": [
+    7.5,
+    9.0,
+    22.98,
+    7.9,
+    27.9,
+    23.25
+   ]
+  },
+  {
+   "id": "RSV-W-ALL-12397",
+   "zone": "RSV-PLB-RISER",
+   "discipline": "Plumbing (future)",
+   "level": "L01-RF",
+   "wing": "W",
+   "box": [
+    12.82,
+    64.42,
+    0.1,
+    13.24,
+    64.94,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-W-ALL-12398",
+   "zone": "RSV-FP-RISER",
+   "discipline": "Fire protection (future)",
+   "level": "L01-RF",
+   "wing": "W",
+   "box": [
+    13.96,
+    64.42,
+    0.1,
+    14.38,
+    64.94,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-W-L01-12399",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L01",
+   "wing": "W",
+   "box": [
+    10.0,
+    39.3,
+    3.42,
+    10.5,
+    57.6,
+    3.6
+   ]
+  },
+  {
+   "id": "RSV-W-L02-12400",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L02",
+   "wing": "W",
+   "box": [
+    10.0,
+    39.3,
+    7.32,
+    10.5,
+    57.6,
+    7.5
+   ]
+  },
+  {
+   "id": "RSV-W-L03-12401",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L03",
+   "wing": "W",
+   "box": [
+    10.0,
+    39.3,
+    11.22,
+    10.5,
+    57.6,
+    11.4
+   ]
+  },
+  {
+   "id": "RSV-W-L04-12402",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L04",
+   "wing": "W",
+   "box": [
+    10.0,
+    39.3,
+    15.12,
+    10.5,
+    57.6,
+    15.3
+   ]
+  },
+  {
+   "id": "RSV-W-L05-12403",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L05",
+   "wing": "W",
+   "box": [
+    10.0,
+    39.3,
+    19.02,
+    10.5,
+    57.6,
+    19.2
+   ]
+  },
+  {
+   "id": "RSV-W-L06-12404",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L06",
+   "wing": "W",
+   "box": [
+    10.0,
+    39.3,
+    22.92,
+    10.5,
+    57.6,
+    23.1
+   ]
+  },
+  {
+   "id": "RSV-W-L01-12405",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L01",
+   "wing": "W",
+   "box": [
+    7.5,
+    39.3,
+    3.48,
+    7.9,
+    58.2,
+    3.75
+   ]
+  },
+  {
+   "id": "RSV-W-L02-12406",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L02",
+   "wing": "W",
+   "box": [
+    7.5,
+    39.3,
+    7.38,
+    7.9,
+    58.2,
+    7.65
+   ]
+  },
+  {
+   "id": "RSV-W-L03-12407",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L03",
+   "wing": "W",
+   "box": [
+    7.5,
+    39.3,
+    11.28,
+    7.9,
+    58.2,
+    11.55
+   ]
+  },
+  {
+   "id": "RSV-W-L04-12408",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L04",
+   "wing": "W",
+   "box": [
+    7.5,
+    39.3,
+    15.18,
+    7.9,
+    58.2,
+    15.45
+   ]
+  },
+  {
+   "id": "RSV-W-L05-12409",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L05",
+   "wing": "W",
+   "box": [
+    7.5,
+    39.3,
+    19.08,
+    7.9,
+    58.2,
+    19.35
+   ]
+  },
+  {
+   "id": "RSV-W-L06-12410",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L06",
+   "wing": "W",
+   "box": [
+    7.5,
+    39.3,
+    22.98,
+    7.9,
+    58.2,
+    23.25
+   ]
+  },
+  {
+   "id": "RSV-E-ALL-12411",
+   "zone": "RSV-PLB-RISER",
+   "discipline": "Plumbing (future)",
+   "level": "L01-RF",
+   "wing": "E",
+   "box": [
+    45.56,
+    2.26,
+    0.1,
+    45.98,
+    2.78,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-E-ALL-12412",
+   "zone": "RSV-FP-RISER",
+   "discipline": "Fire protection (future)",
+   "level": "L01-RF",
+   "wing": "E",
+   "box": [
+    44.42,
+    2.26,
+    0.1,
+    44.84,
+    2.78,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-E-L01-12413",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L01",
+   "wing": "E",
+   "box": [
+    48.3,
+    9.6,
+    3.42,
+    48.8,
+    27.9,
+    3.6
+   ]
+  },
+  {
+   "id": "RSV-E-L02-12414",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L02",
+   "wing": "E",
+   "box": [
+    48.3,
+    9.6,
+    7.32,
+    48.8,
+    27.9,
+    7.5
+   ]
+  },
+  {
+   "id": "RSV-E-L03-12415",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L03",
+   "wing": "E",
+   "box": [
+    48.3,
+    9.6,
+    11.22,
+    48.8,
+    27.9,
+    11.4
+   ]
+  },
+  {
+   "id": "RSV-E-L04-12416",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L04",
+   "wing": "E",
+   "box": [
+    48.3,
+    9.6,
+    15.12,
+    48.8,
+    27.9,
+    15.3
+   ]
+  },
+  {
+   "id": "RSV-E-L05-12417",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L05",
+   "wing": "E",
+   "box": [
+    48.3,
+    9.6,
+    19.02,
+    48.8,
+    27.9,
+    19.2
+   ]
+  },
+  {
+   "id": "RSV-E-L06-12418",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L06",
+   "wing": "E",
+   "box": [
+    48.3,
+    9.6,
+    22.92,
+    48.8,
+    27.9,
+    23.1
+   ]
+  },
+  {
+   "id": "RSV-E-L01-12419",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L01",
+   "wing": "E",
+   "box": [
+    50.9,
+    9.0,
+    3.48,
+    51.3,
+    27.9,
+    3.75
+   ]
+  },
+  {
+   "id": "RSV-E-L02-12420",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L02",
+   "wing": "E",
+   "box": [
+    50.9,
+    9.0,
+    7.38,
+    51.3,
+    27.9,
+    7.65
+   ]
+  },
+  {
+   "id": "RSV-E-L03-12421",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L03",
+   "wing": "E",
+   "box": [
+    50.9,
+    9.0,
+    11.28,
+    51.3,
+    27.9,
+    11.55
+   ]
+  },
+  {
+   "id": "RSV-E-L04-12422",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L04",
+   "wing": "E",
+   "box": [
+    50.9,
+    9.0,
+    15.18,
+    51.3,
+    27.9,
+    15.45
+   ]
+  },
+  {
+   "id": "RSV-E-L05-12423",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L05",
+   "wing": "E",
+   "box": [
+    50.9,
+    9.0,
+    19.08,
+    51.3,
+    27.9,
+    19.35
+   ]
+  },
+  {
+   "id": "RSV-E-L06-12424",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L06",
+   "wing": "E",
+   "box": [
+    50.9,
+    9.0,
+    22.98,
+    51.3,
+    27.9,
+    23.25
+   ]
+  },
+  {
+   "id": "RSV-E-ALL-12425",
+   "zone": "RSV-PLB-RISER",
+   "discipline": "Plumbing (future)",
+   "level": "L01-RF",
+   "wing": "E",
+   "box": [
+    45.56,
+    64.42,
+    0.1,
+    45.98,
+    64.94,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-E-ALL-12426",
+   "zone": "RSV-FP-RISER",
+   "discipline": "Fire protection (future)",
+   "level": "L01-RF",
+   "wing": "E",
+   "box": [
+    44.42,
+    64.42,
+    0.1,
+    44.84,
+    64.94,
+    25.25
+   ]
+  },
+  {
+   "id": "RSV-E-L01-12427",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L01",
+   "wing": "E",
+   "box": [
+    48.3,
+    39.3,
+    3.42,
+    48.8,
+    57.6,
+    3.6
+   ]
+  },
+  {
+   "id": "RSV-E-L02-12428",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L02",
+   "wing": "E",
+   "box": [
+    48.3,
+    39.3,
+    7.32,
+    48.8,
+    57.6,
+    7.5
+   ]
+  },
+  {
+   "id": "RSV-E-L03-12429",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L03",
+   "wing": "E",
+   "box": [
+    48.3,
+    39.3,
+    11.22,
+    48.8,
+    57.6,
+    11.4
+   ]
+  },
+  {
+   "id": "RSV-E-L04-12430",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L04",
+   "wing": "E",
+   "box": [
+    48.3,
+    39.3,
+    15.12,
+    48.8,
+    57.6,
+    15.3
+   ]
+  },
+  {
+   "id": "RSV-E-L05-12431",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L05",
+   "wing": "E",
+   "box": [
+    48.3,
+    39.3,
+    19.02,
+    48.8,
+    57.6,
+    19.2
+   ]
+  },
+  {
+   "id": "RSV-E-L06-12432",
+   "zone": "RSV-FP-MAIN",
+   "discipline": "Fire protection (future)",
+   "level": "L06",
+   "wing": "E",
+   "box": [
+    48.3,
+    39.3,
+    22.92,
+    48.8,
+    57.6,
+    23.1
+   ]
+  },
+  {
+   "id": "RSV-E-L01-12433",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L01",
+   "wing": "E",
+   "box": [
+    50.9,
+    39.3,
+    3.48,
+    51.3,
+    58.2,
+    3.75
+   ]
+  },
+  {
+   "id": "RSV-E-L02-12434",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L02",
+   "wing": "E",
+   "box": [
+    50.9,
+    39.3,
+    7.38,
+    51.3,
+    58.2,
+    7.65
+   ]
+  },
+  {
+   "id": "RSV-E-L03-12435",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L03",
+   "wing": "E",
+   "box": [
+    50.9,
+    39.3,
+    11.28,
+    51.3,
+    58.2,
+    11.55
+   ]
+  },
+  {
+   "id": "RSV-E-L04-12436",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L04",
+   "wing": "E",
+   "box": [
+    50.9,
+    39.3,
+    15.18,
+    51.3,
+    58.2,
+    15.45
+   ]
+  },
+  {
+   "id": "RSV-E-L05-12437",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L05",
+   "wing": "E",
+   "box": [
+    50.9,
+    39.3,
+    19.08,
+    51.3,
+    58.2,
+    19.35
+   ]
+  },
+  {
+   "id": "RSV-E-L06-12438",
+   "zone": "RSV-EL-TRAY",
+   "discipline": "Electrical (future)",
+   "level": "L06",
+   "wing": "E",
+   "box": [
+    50.9,
+    39.3,
+    22.98,
+    51.3,
+    58.2,
+    23.25
+   ]
+  }
+ ],
+ "stage3_1_changes": {
+  "hanger_sets": 24,
+  "clevis_hangers": 96,
+  "m10_rods": 96,
+  "rod_length_total_m": 23.416,
+  "rod_lengths_m": {
+   "min": 0.242,
+   "max": 0.244
+  },
+  "m10_anchors": 96,
+  "fixing_plates_60x60x6": 96,
+  "nuts": 288,
+  "by_level": {
+   "L01": 4,
+   "L02": 4,
+   "L03": 4,
+   "L04": 4,
+   "L05": 4,
+   "L06": 4
+  },
+  "by_wing": {
+   "W": 12,
+   "E": 12
+  },
+  "clevis_by_dn": {
+   "DN15": 92,
+   "DN20": 4
+  },
+  "max_rod_load_kN": 0.0195,
+  "rod_capacity_kN_indicative": 1.9,
+  "note": "hanger_rods in summary / supports = Stage 3 count + one rod per clamped pipe of the Stage 3.1 sets"
+ },
+ "quantity_delta_REV5_REV6": {
+  "elements": {
+   "REV5": 16076,
+   "REV6": 16100,
+   "delta": 24
+  },
+  "pipes": {
+   "REV5": 7116,
+   "REV6": 7116,
+   "delta": 0
+  },
+  "pipe_length_m": {
+   "REV5": 9961.06,
+   "REV6": 9961.06,
+   "delta": 0.0
+  },
+  "heating_pipe_length_m": {
+   "REV5": 5045.2,
+   "REV6": 5045.2,
+   "delta": 0.0
+  },
+  "chilled_water_pipe_length_m": {
+   "REV5": 4915.86,
+   "REV6": 4915.86,
+   "delta": 0.0
+  },
+  "fittings": {
+   "REV5": 4356,
+   "REV6": 4356,
+   "delta": 0
+  },
+  "valves_and_accessories": {
+   "REV5": 2342,
+   "REV6": 2342,
+   "delta": 0
+  },
+  "fan_coil_units": {
+   "REV5": 216,
+   "REV6": 216,
+   "delta": 0
+  },
+  "plant_equipment": {
+   "REV5": 36,
+   "REV6": 36,
+   "delta": 0
+  },
+  "supports": {
+   "REV5": 1966,
+   "REV6": 1990,
+   "delta": 24
+  },
+  "hanger_rods": {
+   "REV5": 3552,
+   "REV6": 3648,
+   "delta": 96
+  },
+  "insulation_area_m2": {
+   "REV5": 2772.52,
+   "REV6": 2772.52,
+   "delta": 0.0
+  },
+  "reserved_zones": {
+   "REV5": 56,
+   "REV6": 56,
+   "delta": 0
+  },
+  "proposed_openings": {
+   "REV5": 28,
+   "REV6": 28,
+   "delta": 0
+  }
+ },
+ "stage3_2_changes": {
+  "packer_sets": 1820,
+  "packers": 7532,
+  "by_kind": {
+   "cradle": 4252,
+   "flat": 3280
+  },
+  "steel_kg": 1639.45,
+  "bearing_area_m2": 23.0696,
+  "gap_filled_mm": {
+   "<3": 2640,
+   "3-5": 656,
+   "5-10": 2372,
+   "10-15": 1606,
+   "15-20": 146,
+   ">=20": 112
+  },
+  "gap_filled_range_mm": [
+   2.8,
+   21.3
+  ],
+  "by_level": {
+   "L01": 1184,
+   "L02": 1204,
+   "L03": 1196,
+   "L04": 1196,
+   "L05": 1196,
+   "L06": 1196,
+   "RF": 360
+  },
+  "by_wing": {
+   "W": 3765,
+   "E": 3767
+  },
+  "by_support_type": {
+   "Parapet Bracket (41x41 post and arm)": 24,
+   "Roof Pipe Stand (2 posts, 41x41 channel)": 224,
+   "Roof Pipe Stand (single post, arm)": 112,
+   "Trapeze Hanger (2 x M10 rod, 41x41 channel)": 7028,
+   "Trapeze Hanger, two-tier (2 x M10 rod, 2 x 41x41 channel)": 48,
+   "Wall Bracket (41x41 cantilever)": 96
+  },
+  "by_size": {
+   "cradle 30 mm long": 2,
+   "cradle 40 mm long": 334,
+   "cradle 47 mm long": 2,
+   "cradle 61 mm long": 12,
+   "cradle 67 mm long": 4,
+   "cradle 69 mm long": 48,
+   "cradle 71 mm long": 10,
+   "cradle 72 mm long": 2,
+   "cradle 86 mm long": 22,
+   "cradle 90 mm long": 3816,
+   "flat 40 mm long": 3280
+  },
+  "shared_cradles": 2,
+  "note": "packers are accessories of existing supports: the support count and hanger rods are unchanged"
+ },
+ "quantity_delta_REV6_REV7": {
+  "elements": {
+   "REV6": 16100,
+   "REV7": 17920,
+   "delta": 1820
+  },
+  "pipes": {
+   "REV6": 7116,
+   "REV7": 7116,
+   "delta": 0
+  },
+  "pipe_length_m": {
+   "REV6": 9961.06,
+   "REV7": 9961.06,
+   "delta": 0.0
+  },
+  "heating_pipe_length_m": {
+   "REV6": 5045.2,
+   "REV7": 5045.2,
+   "delta": 0.0
+  },
+  "chilled_water_pipe_length_m": {
+   "REV6": 4915.86,
+   "REV7": 4915.86,
+   "delta": 0.0
+  },
+  "fittings": {
+   "REV6": 4356,
+   "REV7": 4356,
+   "delta": 0
+  },
+  "valves_and_accessories": {
+   "REV6": 2342,
+   "REV7": 2342,
+   "delta": 0
+  },
+  "fan_coil_units": {
+   "REV6": 216,
+   "REV7": 216,
+   "delta": 0
+  },
+  "plant_equipment": {
+   "REV6": 36,
+   "REV7": 36,
+   "delta": 0
+  },
+  "supports": {
+   "REV6": 1990,
+   "REV7": 1990,
+   "delta": 0
+  },
+  "hanger_rods": {
+   "REV6": 3648,
+   "REV7": 3648,
+   "delta": 0
+  },
+  "insulation_area_m2": {
+   "REV6": 2772.52,
+   "REV7": 2772.52,
+   "delta": 0.0
+  },
+  "reserved_zones": {
+   "REV6": 56,
+   "REV7": 56,
+   "delta": 0
+  },
+  "proposed_openings": {
+   "REV6": 28,
+   "REV7": 28,
+   "delta": 0
+  },
+  "support_packer_sets": {
+   "REV6": 0,
+   "REV7": 1820,
+   "delta": 1820
+  },
+  "support_packers": {
+   "REV6": 0,
+   "REV7": 7532,
+   "delta": 7532
+  },
+  "support_packer_steel_kg": {
+   "REV6": 0,
+   "REV7": 1639.45,
+   "delta": 1639.45
+  }
+ }
+}

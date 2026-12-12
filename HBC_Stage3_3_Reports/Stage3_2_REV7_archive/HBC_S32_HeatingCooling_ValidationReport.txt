@@ -1,0 +1,740 @@
+====================================================================================================
+ HORIZON BUSINESS CENTER - STAGE 3.2 - SUPPORT GAP CORRECTIONS - VALIDATION REPORT
+====================================================================================================
+ AI-assisted engineering demonstration model - NOT for construction. Loads, sizes, pressure losses and support details are preliminary and must be verified by a qualified building services engineer; proposed openings require structural approval.
+ Script horizon_bc_stage3_2_support_gap_corrections.py (uses horizon_bc_stage3_1_heating_cooling_corrections.py sha1 24fa7e2ebf87, horizon_bc_stage3_heating_cooling.py sha1 7e73e0bf651f) | Blender 5.3.1
+ Input HORIZON_BC_STAGE_03_1.blend | run 322.7 s | 2026-12-12 17:15 | final revision REV7
+ Previous Stage 3.2 run rolled back: False | baseline digest 921c3e1512ee20b5
+
+1. SUMMARY
+   Option A of S31-OBS-001 (chosen by the client): packers / cradles as new elements; no existing element, no structure and no earlier stage changed.
+   Rule H10 'support load path' (= the Stage 3.1 check, thresholds unchanged) at REV6: 6854 support-pipe contacts, 5686 air gaps > 1 mm (max 21.3 mm) - S31-OBS-001 reproduced exactly: True.
+   Corrections: 1820 packer sets (one per support) with 7532 galvanised steel packers (4252 cradles, 3280 flat packers), 1639.5 kg steel.
+   REV7 rule H10 on the saved meshes: 6854 contacts, 0 gaps > 1 mm (max 0.0 mm). Gap findings resolved 5686 of 5686, unresolved 0.
+   Contacts on the saved meshes: 7532 packers x 9 probes: bottom bearing 67788/67788, top contact 67788/67788; shared cradles on the duplicate support 18/18; failures 0.
+   Clashes: 7532 packers, 56905 candidate pairs: hard 0, containment 0, soft (< 25 mm) 0.
+   Findings register REV0-REV7: 7929 findings -> resolved 7929 (of which 112 pending structural approval of proposed openings), unresolved 0.
+   Open approvals (unchanged): 28 proposed openings - PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL (потребує погодження конструктора), approved 0; 96 M10 anchors of the Stage 3.1 hangers - TO BE CONFIRMED - ANCHOR SUBMITTAL AND STRUCTURAL ENGINEER ACCEPTANCE.
+   New observation S32-OBS-001 (OPEN): 2 pairs of identical supports intersect each other (centres 0.01, 0.01 m apart): HSUP-W-RF-12467 / HSUP-W-RF-12468 (along 4.32 / 4.33 m); HSUP-E-RF-12494 / HSUP-E-RF-12495 (along 4.32 / 4.33 m)
+   New observation S32-OBS-002 (OPEN): 33 pairs of different Stage 3 supports intersect: 9 x roof stand; 24 x trapeze
+   Earlier stages intact: True (21883 objects, 19 text blocks, 62 materials checked).
+
+2. PRECONDITION - REPRODUCTION OF THE STAGE 3.1 CHECK (nothing is added without it)
+   S31.load_path_check (unmodified Stage 3.1 code) on the REV6 meshes: 6854 support-pipe contacts on 1822 supports: 1168 in contact, 5686 with an air gap > 1 mm (> 10 mm: 2584, max 21.3 mm)
+   Stage 3.1 record S31-OBS-001: 6854 contacts, 5686 gaps > 1 mm, max 21.3 mm, 1822 supports with a gap
+   identical (pairs, gaps, max gap, per-support register of 1822 supports): True
+   per-pair mirror of the same algorithm (gives the pipe, support and position of every gap): aggregate equal to the official result: True
+
+3. CRITERIA (never relaxed)
+   H1-H9: unchanged (Stage 3 / 3.1 reports, appendix A). H10 adopted from S31-OBS-001: vertical air between the insulation underside and the support steel <= 0.001 m for every horizontal pipe crossing a trapeze, wall / parapet bracket or roof / header stand (best of the three Stage 3.1 scan positions: support centre and +/- 20 mm along the pipe); steel deeper than 60 mm below = another bundle's support; clevis hangers and riser clamps enclose the pipe (continuous by construction).
+   Packer acceptance (all must hold, otherwise the gap stays UNRESOLVED):
+      - bottom face bears on a horizontal top face of the support (channel, arm, saddle) at 9 / 9 probes, top face on the insulation polygon of the carried pipe (cradle) or
+        on the saddle underside (flat packer) at 9 / 9 probes; contact tolerance 0.2 mm; probes 0.5 mm inside the footprint edges
+      - insulation polygon taken from the carried pipe's own mesh (axis fitted on its end rings) must match the scanned underside within 0.05 mm
+      - no penetration deeper than 0.2 mm into anything: Stage 1 structure (evaluated, incl. proposed openings), active ductwork, every active hydronic element incl. the carried
+        pipe and its own support, Stage 3.1 hangers, reserved zones, other packers; an interior point (centre column, mid height) not inside any solid
+      - >= 25 mm soft clearance (Stage 3 H3 convention: a support is not a clash with the runs it carries, support vs support is reported separately)
+      - packer sizes tried longest / widest first: half length 45, 30, 20, 15, 10 mm, half width 0.60, 0.45, 0.30 x insulation radius
+
+4. PACKER TYPES AND DESIGN
+   cradle packer, 30 mm long                                        2 pcs
+   cradle packer, 40 mm long                                        334 pcs
+   cradle packer, 47 mm long                                        2 pcs
+   cradle packer, 61 mm long                                        12 pcs
+   cradle packer, 67 mm long                                        4 pcs
+   cradle packer, 69 mm long                                        48 pcs
+   cradle packer, 71 mm long                                        10 pcs
+   cradle packer, 72 mm long                                        2 pcs
+   cradle packer, 86 mm long                                        22 pcs
+   cradle packer, 90 mm long                                        3816 pcs
+   flat packer, 40 mm long                                          3280 pcs
+   cradle on the saddle (insulation -> saddle)                      3916 pcs
+   cradle on the support steel (insulation -> channel / arm)        336 pcs
+   flat packer (saddle -> channel / arm)                            3280 pcs
+   shared cradle (overlapping duplicate stands, S32-OBS-001)        2 pcs
+   width (all packers)                                              0.60 x r: 7532
+   gap filled (centre height) mm: {"<3": 2640, "3-5": 656, "5-10": 2372, "10-15": 1606, "15-20": 146, ">=20": 112}
+   by level: {"L01": 1184, "L02": 1204, "L03": 1196, "L04": 1196, "L05": 1196, "L06": 1196, "RF": 360}
+   by support type: {"Parapet Bracket (41x41 post and arm)": 24, "Roof Pipe Stand (2 posts, 41x41 channel)": 224, "Roof Pipe Stand (single post, arm)": 112, "Trapeze Hanger (2 x M10 rod, 41x41 channel)": 7028, "Trapeze Hanger, two-tier (2 x M10 rod, 2 x 41x41 channel)": 48, "Wall Bracket (41x41 cantilever)": 96}
+   design: 2.0 s; findings without a feasible packer: 0
+
+5. REV7 VALIDATION ON THE CREATED BLENDER MESHES
+   H10, Stage 3.1 algorithm (S31.load_path_check) with every support evaluated together with its packers: 6854 support-pipe contacts on 1822 supports: 6854 in contact, 0 with an air gap > 1 mm (> 10 mm: 0, max 0.0 mm)
+      per-pair mirror equal to the official result: True; residual air <= 1 mm at 2040 contacts, max 0.1 mm - air layers thinner than 0.2 mm (= the contact tolerance 0.2 mm) are treated as contact and not filled - typically the Stage 3 saddle sitting up to 0.1 mm below the insulation of a smaller pipe; rule H10 limit 1 mm unchanged
+      The packers touch their neighbours with coincident faces. The Stage 3.1 ray scan keeps one inside / outside flag and was written for single support meshes; to evaluate
+      adjacent solids it is used in its interval form (each solid's vertical extent, solids closer than 10 um adjacent). Equivalence on all REV6 pairs: 6854 pairs, per-pair differences between the ray scan and its interval form: 0; aggregate equal: True
+   Cross-check with the unmodified Stage 3.1 ray scan (S31._air_to_steel) - packers represented 2 um clear of their contact faces in the check only: 6854 contacts, 0 gaps > 1 mm (max 0.0 mm); residual air <= 1 mm at 2046 contacts, max 0.1 mm
+      both methods agree pair by pair: True
+   Contacts: 7532 packers x 9 probes: bottom bearing 67788/67788, top contact 67788/67788; shared cradles on the duplicate support 18/18; failures 0
+   Clashes: 7532 packers, 56905 candidate pairs: hard 0, containment 0, soft (< 25 mm) 0; minimum clearance to non-exempt elements: S1 none within 25 mm, HVAC none within 25 mm, HYD none within 25 mm
+   Support vs support (all 1990 active supports, incl. clevis / riser clamps and Stage 3.1 hangers): 35 intersecting pairs
+      HSUP-W-RF-12457 x HSUP-W-RF-00274 (Roof Pipe Stand (single post, arm)): centres 0.9596 m apart, along [4.84, None] m, duplicate False
+      HSUP-W-RF-12458 x HSUP-W-RF-12459 (Roof Pipe Stand (single post, arm)): centres 0.1 m apart, along [0.95, 1.05] m, duplicate False
+      HSUP-W-RF-12467 x HSUP-W-RF-12468 (Roof Pipe Stand (single post, arm)): centres 0.01 m apart, along [4.32, 4.33] m, duplicate True
+      HSUP-W-RF-12467 x HSUP-W-RF-12469 (Roof Pipe Stand (single post, arm)): centres 0.3786 m apart, along [4.32, 5.42] m, duplicate False
+      HSUP-W-RF-12468 x HSUP-W-RF-12469 (Roof Pipe Stand (single post, arm)): centres 0.3737 m apart, along [4.33, 5.42] m, duplicate False
+      HSUP-E-RF-12476 x HSUP-E-RF-12477 (Roof Pipe Stand (single post, arm)): centres 0.5358 m apart, along [1.8, 3.3] m, duplicate False
+      HSUP-E-RF-12485 x HSUP-E-RF-12486 (Roof Pipe Stand (single post, arm)): centres 0.1 m apart, along [0.95, 1.05] m, duplicate False
+      HSUP-E-RF-12489 x HSUP-E-RF-12490 (Roof Pipe Stand (single post, arm)): centres 0.253 m apart, along [2.73, 3.27] m, duplicate False
+      HSUP-E-RF-12491 x HSUP-E-RF-00298 (Roof Pipe Stand (single post, arm)): centres 0.9564 m apart, along [4.62, None] m, duplicate False
+      HSUP-E-RF-12492 x HSUP-E-RF-12493 (Roof Pipe Stand (single post, arm)): centres 0.253 m apart, along [1.23, 1.77] m, duplicate False
+      HSUP-E-RF-12494 x HSUP-E-RF-12495 (Roof Pipe Stand (single post, arm)): centres 0.01 m apart, along [4.32, 4.33] m, duplicate True
+      HSUP-W-L01-02767 x HSUP-W-L01-13099 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.091 m apart, along [-0.115, -0.132] m, duplicate False
+      HSUP-W-L01-02796 x HSUP-W-L01-13143 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L01-02825 x HSUP-E-L01-13187 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.091 m apart, along [-0.115, -0.132] m, duplicate False
+      HSUP-E-L01-02854 x HSUP-E-L01-13231 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L02-04667 x HSUP-W-L02-13755 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L02-04696 x HSUP-W-L02-13799 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L02-04725 x HSUP-E-L02-13843 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L02-04754 x HSUP-E-L02-13887 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L03-06567 x HSUP-W-L03-14411 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L03-06596 x HSUP-W-L03-14455 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L03-06625 x HSUP-E-L03-14499 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L03-06654 x HSUP-E-L03-14543 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L04-08467 x HSUP-W-L04-15067 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L04-08496 x HSUP-W-L04-15111 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L04-08525 x HSUP-E-L04-15155 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L04-08554 x HSUP-E-L04-15199 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L05-10367 x HSUP-W-L05-15723 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L05-10396 x HSUP-W-L05-15767 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L05-10425 x HSUP-E-L05-15811 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L05-10454 x HSUP-E-L05-15855 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L06-12267 x HSUP-W-L06-16379 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-W-L06-12296 x HSUP-W-L06-16423 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L06-12325 x HSUP-E-L06-16467 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+      HSUP-E-L06-12354 x HSUP-E-L06-16511 (Trapeze Hanger (2 x M10 rod, 41x41 channel)): centres 0.0865 m apart, along [-0.129, -0.132] m, duplicate False
+   Load transfer (unfactored dead load: pipe + water + insulation over the H7 span criterion, conservative):
+      max load per packer 3.226 kN (HSUP-W-RF-16665/P01)
+      bearing on the insulation (cradles): max 421.2 kPa at HSUP-E-RF-16702/P01; assumption: load-bearing insulation insert at every support, allowable 600 kPa -> 0 over
+      steel bearing (flat packers / cradle bases): max 0.421 MPa (S235 fy 235 MPa)
+      added dead load per support: max 2.18 kg (HSUP-W-RF-12586), total 1639.45 kg
+
+6. VALIDATION ROUNDS (Stage 3.2)
+   round  revision  scope                                              elements  findings  H1-H9  H10
+       9      REV6  H10 support load path (S31-OBS-001 adopted as a ru    16100      5686      0  5686
+      10      REV7  H10 + Stage 3.2 object-level checks (contact, hard    17920         0      0     0
+   H1-H9 at REV7: not re-executed - their inputs (pipe network, all 16100 element records, all Stage 1-3.1 objects) are proven unchanged (section 11);
+   the new packers are covered by the Stage 3.2 object-level checks above (H3 hard / containment / soft convention, H10).
+
+7. FINDINGS REGISTER REV0-REV7
+   REV0-REV6 (Stage 3 / 3.1): 2243 findings, unchanged
+   rule H10 at REV6 (Stage 3.2): 5686 findings in 14 issues (level x wing) -> resolved 5686, unresolved 0
+   total 7929: {"RESOLVED": 7817, "RESOLVED_PENDING_STRUCTURAL_APPROVAL": 112}; final revision REV7: 0 open findings
+
+8. UNRESOLVED ISSUES AND OBSERVATIONS
+   none - every H10 gap is closed; no finding of REV0-REV7 remains open.
+   S32-OBS-001 OPEN - duplicate Stage 3 supports (overlapping identical objects)
+      2 pairs of identical supports intersect each other (centres 0.01, 0.01 m apart): HSUP-W-RF-12467 / HSUP-W-RF-12468 (along 4.32 / 4.33 m); HSUP-E-RF-12494 / HSUP-E-RF-12495 (along 4.32 / 4.33 m)
+      handling: kept unchanged (no Stage 3 element is changed); one cradle centred between the two stands bears fully on both (9 / 9 probes on each) and closes the gap of both pipe-support contacts
+      proposal: delete the second stand of each pair (Stage 3 element change - needs your approval; quantities: supports -2)
+      effect: supports count +2 in Stage 3 quantities; no effect on spans (H7), loads or hydraulics
+   S32-OBS-002 OPEN - intersecting Stage 3 supports (pre-existing; support vs support is not checked by Stage 3 rule H3)
+      33 pairs of different Stage 3 supports intersect: 9 x roof stand; 24 x trapeze
+      - 9 x roof stand: roof pipe stands at bends / adjacent segments and stand vs header stand - posts or arms intersect
+        e.g. HSUP-W-RF-12457 / HSUP-W-RF-00274 (0.9596 m); HSUP-W-RF-12458 / HSUP-W-RF-12459 (0.1 m); HSUP-W-RF-12467 / HSUP-W-RF-12469 (0.3786 m); HSUP-W-RF-12468 / HSUP-W-RF-12469 (0.3737 m); HSUP-E-RF-12476 / HSUP-E-RF-12477 (0.5358 m); HSUP-E-RF-12485 / HSUP-E-RF-12486 (0.1 m)
+        proposal: merge each pair into one stand, or move one along its run after a span (H7) re-check
+      - 24 x trapeze: coinciding trapeze hangers of two pipe bundles (riser exits, upper / lower tier) - rods and channels intersect
+        e.g. HSUP-W-L01-02767 / HSUP-W-L01-13099 (0.091 m); HSUP-W-L01-02796 / HSUP-W-L01-13143 (0.0865 m); HSUP-E-L01-02825 / HSUP-E-L01-13187 (0.091 m); HSUP-E-L01-02854 / HSUP-E-L01-13231 (0.0865 m); HSUP-W-L02-04667 / HSUP-W-L02-13755 (0.0865 m); HSUP-W-L02-04696 / HSUP-W-L02-13799 (0.0865 m)
+        proposal: one two-tier trapeze with shared rods per location, or re-spaced hangers after a span (H7) re-check
+      handling: kept unchanged (Stage 3 elements are not changed by Stage 3.2); each packer bears on its own support and is checked against every other support (hard / containment / soft, section 5)
+      effect: geometry coordination only: no effect on the load path (each pipe-support contact is closed by its own packer), spans (H7) or hydraulics
+   S31-OBS-001: CLOSED - option A chosen by the client; implemented in Stage 3.2 as rule H10 findings S32-F-*
+
+9. OPEN APPROVALS (status kept, not approved by Stage 3.2)
+   Proposed openings (Stage 3): 28 - PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL (потребує погодження конструктора); approved 0; the 112 findings they resolve stay
+   RESOLVED_PENDING_STRUCTURAL_APPROVAL; if an opening is rejected those findings re-open.
+   Fixings (Stage 3.1): 96 post-installed M10 anchors of the 24 beam-mounted hanger sets - TO BE CONFIRMED - ANCHOR SUBMITTAL AND STRUCTURAL ENGINEER ACCEPTANCE (потребує підтвердження (анкерні кріплення)).
+   Stage 3.2 packers are loose / clamped steel parts on existing supports: no fixing to the structure, no approval item added.
+
+10. QUANTITIES (REV7) AND CHANGE AGAINST REV6
+   elements                       REV6      16100   REV7      17920   delta +1820
+   support_packer_sets            REV6          0   REV7       1820   delta +1820
+   support_packers                REV6          0   REV7       7532   delta +7532
+   support_packer_steel_kg        REV6          0   REV7    1639.45   delta +1639.45
+   packer sets 1820, packers 7532 (cradles 4252, flat 3280), steel 1639.45 kg, contact area 23.0696 m2
+   Unchanged: pipework, fittings, valves, fan coil units, plant, supports, hanger rods, insulation, loads, hydraulics.
+
+11. MODEL INTEGRITY (all earlier stages, incl. Stage 3 and 3.1)
+   intact: True | objects checked 21883 | modified 0 | missing 0 | text blocks changed 0 | materials changed 0 | materials added 0 | collections changed 0
+   world / render settings changed: False / False; scene camera CAM_HYD_Building (unchanged); duplicate names 0
+   element records REV6 unchanged apart from the added key 's32': True; Stage 3.1 findings / issues / actions unchanged: True
+   by request: view-layer exclusion of 0 marker collections changed; scene HBC_Stage 3.1 -> 3.2
+   Stage 3.2 adds 1849 objects (1820 packer sets, 28 markers, 1 camera) and 4 text blocks; no material added.
+   Re-run: a previous Stage 3.2 run is rolled back first; the baseline digest after the rollback must equal the first run's (921c3e1512ee20b5).
+
+12. ISSUE MARKERS AND DEFAULT VISIBILITY (clean renders)
+   Stage 3.2 markers (one outline per support): HYD_85_S32_GAPS_OPEN_REV6 (red, REV6 gaps) 14 objects; HYD_86_S32_GAPS_RESOLVED_REV7 (green) 14; HYD_87_S32_GAPS_UNRESOLVED_REV7 (red) 0
+   Every marker collection of every stage is kept and excluded from the view layer by default:
+      HYD_91_ISSUES_OPEN_REV0              excluded: True -> True
+      HYD_92_ISSUES_RESOLVED               excluded: True -> True
+      HYD_94_ISSUES_UNRESOLVED             excluded: True -> True
+      HVAC_90_CLASH_MARKERS                excluded: True -> True
+      HVAC_91_ISSUES_OPEN_REV0             excluded: True -> True
+      HVAC_92_ISSUES_RESOLVED_REV1         excluded: True -> True
+      HYD_95_S31_ISSUES_OPEN_REV5          excluded: True -> True
+      HYD_96_S31_ISSUES_RESOLVED_REV6      excluded: True -> True
+      HYD_97_S31_ISSUES_UNRESOLVED_REV6    excluded: True -> True
+      HYD_85_S32_GAPS_OPEN_REV6            excluded: None -> True
+      HYD_86_S32_GAPS_RESOLVED_REV7        excluded: None -> True
+      HYD_87_S32_GAPS_UNRESOLVED_REV7      excluded: None -> True
+
+13. VIEWS AND LOCAL RENDERS (not rendered in this run)
+   CAM_HYD_Building                                     view 'building' (building) -> HBC_S32_01_Building_Overview.png
+   CAM_HYD_Building_Networks                            view 'building_iso' (isolated) -> HBC_S32_02_Building_Hydronic_Networks.png
+   CAM_HYD_RoofPlant_West                               view 'roof_plant' (roof) -> HBC_S32_03_RoofPlant_West.png
+   CAM_HYD_L03_Coordination                             view 'floor_L03' (floor) -> HBC_S32_04_L03_Single_Floor_Coordination.png
+   CAM_HYD_Interior_L03                                 view 'interior_L03' (interior) -> HBC_S32_05_L03_Interior_Above_Ceiling.png
+   CAM_HYD_Riser_Exit_L03                               view 'riser_L03' (interior) -> HBC_S32_06_L03_Riser_Exit_Detail.png
+   CAM_HYD_L03_Plan_SW                                  view 'plan_L03' (plan) -> HBC_S32_07_L03_Plan_2D_SW_Quadrant.png
+   CAM_HYD_S31_L03_BeamHanger_SW                        view 's31_hanger_L03' (interior) -> HBC_S32_08_L03_BeamHanger_Detail.png
+   CAM_HYD_S32_L03_SupportPackers_HSUP-E-L03-06625      view 's32_packer_L03' (interior) -> HBC_S32_09_L03_SupportPackers_Detail.png
+   Render locally without rebuilding (all issue markers hidden, single-floor views isolate L03 incl. its hangers and packers):
+     blender -b HORIZON_BC_STAGE_03_2.blend -P horizon_bc_stage3_2_support_gap_corrections.py -- --render-only
+     optional: --samples 128 --res 3840x2160 --views floor_L03,s32_packer_L03   (--dry-run lists visibility only)
+
+14. ASSUMPTIONS AND LIMITATIONS
+   - Demonstration model generated by an AI-assisted script; packers are schematic galvanised steel parts (LOD 300-350), shown as one solid each.
+   - Cradles follow the 16-sided insulation polygon of the model; a real pipe shoe / cradle follows the round insulation (or a load-bearing insert) - same contact line.
+   - ASSUMPTION: load-bearing insulation inserts (e.g. high-density PUR / PIR blocks with vapour barrier for CHW) at every support; allowable bearing 600 kPa to be confirmed
+     with the insulation / support manufacturer. Loads are unfactored dead loads over the H7 span criterion (upper bound of the tributary length); no seismic,
+     thermal-movement, guide / anchor or dynamic loads; packer fixing (tack weld / clip to the saddle or channel) to be detailed in the support submittal.
+   - Contact is geometric (coincident faces within 0.2 mm on the model); manufacturing tolerances and shims are for site.
+   - S32-OBS-001 / S32-OBS-002: duplicate and intersecting Stage 3 supports are kept as they are (Stage 3 element changes need approval); one shared cradle bears on both duplicates.
+   - Plumbing, fire protection and electrical systems are NOT modelled (reserved zones only) - next stages.
+====================================================================================================
+
+APPENDIX A - STAGE 3.1 VALIDATION REPORT (historical, REV0-REV6, unchanged)
+----------------------------------------------------------------------------------------------------
+====================================================================================================
+ HORIZON BUSINESS CENTER - STAGE 3.1 - HEATING & COOLING FINAL CORRECTIONS - VALIDATION REPORT
+====================================================================================================
+ AI-assisted engineering demonstration model - NOT for construction. Loads, sizes, pressure losses and support details are preliminary and must be verified by a qualified building services engineer; proposed openings require structural approval.
+ Script horizon_bc_stage3_1_heating_cooling_corrections.py (uses horizon_bc_stage3_heating_cooling.py, sha1 7e73e0bf651f) | Blender 5.3.1
+ Input HORIZON_BC_STAGE_03.blend | run 246.2 s | 2026-12-12 14:37 | final revision REV6
+ Previous Stage 3.1 run rolled back: False | baseline digest b9dfc3bcf83b67ae
+
+1. SUMMARY
+   Stage 3 (REV5) left 16 support-spacing findings unresolved (CHW return, 1.861-1.870 m, criterion 1.80 m).
+   Stage 3.1 re-checked rule H7 strictly and found 24 spans over the criterion at REV5: the 16 known ones plus 8 spans of 1.821-1.830 m that Stage 3 had accepted with an undocumented +0.05 m tolerance.
+   Corrections: 24 beam-mounted clevis hanger sets (96 M10 rods / anchors) - no change to the building structure, no change to any existing element.
+   REV6 validation (all rules H1-H9, H7 strict): 0 findings {"H1": 0, "H2": 0, "H3": 0, "H4": 0, "H5": 0, "H6": 0, "H7": 0, "H8": 0, "H9": 0}.
+   Strict H7 findings: resolved 24, unresolved 0.
+   Findings register REV0-REV6: 2243 findings -> resolved 2243 (of which 112 pending structural approval of proposed openings), unresolved 0.
+   Proposed openings: 28 - PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL (потребує погодження конструктора); approved: 0.
+   Open observation S31-OBS-001 (independent geometric check, not a Stage 3 rule): support load path - 5686 of 6854 support-pipe contacts
+      have an air gap of up to 21.3 mm between insulation and support steel (packers / shoes not modelled in Stage 3); correction proposed, awaiting decision (section 7).
+   Earlier stages intact: True (21834 objects, 15 text blocks, 62 materials checked).
+
+2. REPRODUCTION OF STAGE 3 (precondition - nothing is changed without it)
+   The unmodified Stage 3 script was run as a module on the Stage 3 model: REV0 -> REV5 in 6 rounds.
+   elements regenerated 16076 / Stage 3 elements text 16076; mismatches (ID, path, draw order) 0; Stage 3 objects present 16076
+   validation rounds identical (elements, findings by rule): True; REV5 quantities byte-identical: True; proposed openings (modifiers, cutters) identical after the re-run: True
+   Stage 3 H7 check with the Stage 3 tolerance (+0.05 m) reproduces the 16 Stage 3 findings: True
+
+3. CRITERIA (never relaxed)
+   H1-H6, H8, H9: unchanged (see Stage 3 report, appendix A, section 5).
+   H7 support spacing: max unsupported horizontal span <= 1.8 (<=DN20), 2.4 (<=DN32), 2.7 (<=DN50), 3.0 (<=DN80), 3.6 (DN100), 4.2 (<=DN150), 4.8 m (DN200).
+      Stage 3 code accepted spans up to criterion + 0.05 m (Validator.span_check: 'b - a > lim + 0.05'); this tolerance was not documented in the Stage 3 report.
+      Stage 3.1 applies the criterion exactly as written (tolerance 0). This is stricter, never weaker.
+   Stage 3.1 hanger acceptance (all must hold, otherwise the finding stays UNRESOLVED):
+      - both new sub-spans <= criterion; clevis on straight pipe >= 50 mm clear of elbows, tees, valves, reducers and caps
+      - first surface above every rod = horizontal soffit of a beam (no slab, no duct in between); fixing plate 60x60 mm fully on the soffit
+      - anchor axis >= 100 mm from a free beam edge, >= 50 mm from a beam end that frames into a column; rod length 0.05-1.20 m
+      - no hard clash and >= 25 mm clearance to structure (incl. proposed openings), active ductwork, every other hydronic element, every existing support (Stage 3 does not test support vs support), reserved zones;
+        no clevis / rod of one pipe touching another clamped pipe
+
+4. STRICT H7 RE-CHECK OF REV5 - 24 FINDINGS
+   finding        issue          level quad element               span m  limit  location (x, y, z)            Stage 3 status
+   S31-F-001      S31-ISS-001    L01   SW   CHWR-W-L01-01063       1.830  1.80   (16.005, 25.645, 3.510)       accepted by the Stage 3 tolerance
+   S31-F-002      S31-ISS-001    L01   NW   CHWR-W-L01-01510       1.830  1.80   (16.005, 41.555, 3.510)       accepted by the Stage 3 tolerance
+   S31-F-003      S31-ISS-002    L01   SE   CHWR-E-L01-01955       1.830  1.80   (42.795, 25.645, 3.510)       accepted by the Stage 3 tolerance
+   S31-F-004      S31-ISS-002    L01   NE   CHWR-E-L01-02402       1.830  1.80   (42.795, 41.555, 3.510)       accepted by the Stage 3 tolerance
+   S31-F-005      S31-ISS-003    L02   SW   CHWR-W-L02-02965       1.830  1.80   (16.005, 25.645, 7.410)       accepted by the Stage 3 tolerance
+   S31-F-006      S31-ISS-003    L02   NW   CHWR-W-L02-03410       1.821  1.80   (16.009, 41.559, 7.410)       accepted by the Stage 3 tolerance
+   S31-F-007      S31-ISS-004    L02   SE   CHWR-E-L02-03857       1.830  1.80   (42.795, 25.645, 7.410)       accepted by the Stage 3 tolerance
+   S31-F-008      S31-ISS-004    L02   NE   CHWR-E-L02-04302       1.821  1.80   (42.791, 41.559, 7.410)       accepted by the Stage 3 tolerance
+   S3-F-1066      S3-ISS-094     L03   SW   CHWR-W-L03-04865       1.870  1.80   (16.005, 25.715, 11.310)      UNRESOLVED (Stage 3)
+   S3-F-1119      S3-ISS-094     L03   NW   CHWR-W-L03-05310       1.861  1.80   (16.009, 41.489, 11.310)      UNRESOLVED (Stage 3)
+   S3-F-1172      S3-ISS-096     L03   SE   CHWR-E-L03-05757       1.870  1.80   (42.795, 25.715, 11.310)      UNRESOLVED (Stage 3)
+   S3-F-1225      S3-ISS-096     L03   NE   CHWR-E-L03-06202       1.861  1.80   (42.791, 41.489, 11.310)      UNRESOLVED (Stage 3)
+   S3-F-1278      S3-ISS-098     L04   SW   CHWR-W-L04-06765       1.870  1.80   (16.005, 25.715, 15.210)      UNRESOLVED (Stage 3)
+   S3-F-1331      S3-ISS-098     L04   NW   CHWR-W-L04-07210       1.861  1.80   (16.009, 41.489, 15.210)      UNRESOLVED (Stage 3)
+   S3-F-1384      S3-ISS-100     L04   SE   CHWR-E-L04-07657       1.870  1.80   (42.795, 25.715, 15.210)      UNRESOLVED (Stage 3)
+   S3-F-1437      S3-ISS-100     L04   NE   CHWR-E-L04-08102       1.861  1.80   (42.791, 41.489, 15.210)      UNRESOLVED (Stage 3)
+   S3-F-1490      S3-ISS-102     L05   SW   CHWR-W-L05-08665       1.870  1.80   (16.005, 25.715, 19.110)      UNRESOLVED (Stage 3)
+   S3-F-1543      S3-ISS-102     L05   NW   CHWR-W-L05-09110       1.861  1.80   (16.009, 41.489, 19.110)      UNRESOLVED (Stage 3)
+   S3-F-1596      S3-ISS-104     L05   SE   CHWR-E-L05-09557       1.870  1.80   (42.795, 25.715, 19.110)      UNRESOLVED (Stage 3)
+   S3-F-1649      S3-ISS-104     L05   NE   CHWR-E-L05-10002       1.861  1.80   (42.791, 41.489, 19.110)      UNRESOLVED (Stage 3)
+   S3-F-1702      S3-ISS-106     L06   SW   CHWR-W-L06-10565       1.870  1.80   (16.005, 25.715, 23.010)      UNRESOLVED (Stage 3)
+   S3-F-1755      S3-ISS-106     L06   NW   CHWR-W-L06-11010       1.861  1.80   (16.009, 41.489, 23.010)      UNRESOLVED (Stage 3)
+   S3-F-1808      S3-ISS-108     L06   SE   CHWR-E-L06-11457       1.870  1.80   (42.795, 25.715, 23.010)      UNRESOLVED (Stage 3)
+   S3-F-1861      S3-ISS-108     L06   NE   CHWR-E-L06-11902       1.861  1.80   (42.791, 41.489, 23.010)      UNRESOLVED (Stage 3)
+
+5. CORRECTIONS - BEAM-MOUNTED CLEVIS HANGER SETS (REV6)
+   HSUP-W-L01-16641  L01 SW (south-west)  resolves S31-F-001  action S31-A001
+      beam L02_BEAM_D/2-3: soffit z 3.800 m, anchor edge distance 0.200 m, end distance 0.095 m (beam end at column L01_COL_D-3)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 20, 20], rod lengths 0.244, 0.244, 0.242, 0.242 m; position (16.356, 25.200, 3.510) ... (16.005, 25.200, 3.510)
+      failing span 1.830 m -> 0.470 + 1.360 m (limit 1.80 m); max rod load 0.019 kN (unfactored)
+      search: 144 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 81}
+   HSUP-W-L01-16642  L01 NW (north-west)  resolves S31-F-002  action S31-A002
+      beam L02_BEAM_F/2-3: soffit z 3.800 m, anchor edge distance 0.200 m, end distance 0.095 m (beam end at column L01_COL_F-3)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.005, 42.000, 3.510) ... (16.356, 42.000, 3.510)
+      failing span 1.830 m -> 0.470 + 1.360 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 144 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 81}
+   HSUP-E-L01-16643  L01 SE (south-east)  resolves S31-F-003  action S31-A003
+      beam L02_BEAM_D/6-7: soffit z 3.800 m, anchor edge distance 0.200 m, end distance 0.094 m (beam end at column L01_COL_D-6)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [20, 20, 15, 15], rod lengths 0.242, 0.242, 0.244, 0.244 m; position (42.795, 25.200, 3.510) ... (42.444, 25.200, 3.510)
+      failing span 1.830 m -> 0.470 + 1.360 m (limit 1.80 m); max rod load 0.019 kN (unfactored)
+      search: 144 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 81}
+   HSUP-E-L01-16644  L01 NE (north-east)  resolves S31-F-004  action S31-A004
+      beam L02_BEAM_F/6-7: soffit z 3.800 m, anchor edge distance 0.200 m, end distance 0.094 m (beam end at column L01_COL_F-6)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.444, 42.000, 3.510) ... (42.795, 42.000, 3.510)
+      failing span 1.830 m -> 0.470 + 1.360 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 144 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 81}
+   HSUP-W-L02-16645  L02 SW (south-west)  resolves S31-F-005  action S31-A005
+      beam L03_BEAM_D/2-3: soffit z 7.700 m, anchor edge distance 0.200 m, end distance 0.095 m (beam end at column L02_COL_D-3)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.356, 25.200, 7.410) ... (16.005, 25.200, 7.410)
+      failing span 1.830 m -> 0.470 + 1.360 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 144 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 81}
+   HSUP-W-L02-16646  L02 NW (north-west)  resolves S31-F-006  action S31-A006
+      beam L03_BEAM_F/2-3: soffit z 7.700 m, anchor edge distance 0.200 m, end distance 0.103 m (beam end at column L02_COL_F-3)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.009, 42.000, 7.410) ... (16.347, 42.000, 7.410)
+      failing span 1.821 m -> 0.470 + 1.351 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 143 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 81}
+   HSUP-E-L02-16647  L02 SE (south-east)  resolves S31-F-007  action S31-A007
+      beam L03_BEAM_D/6-7: soffit z 7.700 m, anchor edge distance 0.200 m, end distance 0.094 m (beam end at column L02_COL_D-6)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.795, 25.200, 7.410) ... (42.444, 25.200, 7.410)
+      failing span 1.830 m -> 0.470 + 1.360 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 144 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 81}
+   HSUP-E-L02-16648  L02 NE (north-east)  resolves S31-F-008  action S31-A008
+      beam L03_BEAM_F/6-7: soffit z 7.700 m, anchor edge distance 0.200 m, end distance 0.103 m (beam end at column L02_COL_F-6)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.453, 42.000, 7.410) ... (42.791, 42.000, 7.410)
+      failing span 1.821 m -> 0.470 + 1.351 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 143 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 81}
+   HSUP-W-L03-16649  L03 SW (south-west)  resolves S3-F-1066  action S31-A009
+      beam L04_BEAM_D/2-3: soffit z 11.600 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L03_COL_D-3)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.356, 25.200, 11.310) ... (16.005, 25.200, 11.310)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-W-L03-16650  L03 NW (north-west)  resolves S3-F-1119  action S31-A010
+      beam L04_BEAM_F/2-3: soffit z 11.600 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L03_COL_F-3)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.009, 42.000, 11.310) ... (16.347, 42.000, 11.310)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-E-L03-16651  L03 SE (south-east)  resolves S3-F-1172  action S31-A011
+      beam L04_BEAM_D/6-7: soffit z 11.600 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L03_COL_D-6)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.795, 25.200, 11.310) ... (42.444, 25.200, 11.310)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-E-L03-16652  L03 NE (north-east)  resolves S3-F-1225  action S31-A012
+      beam L04_BEAM_F/6-7: soffit z 11.600 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L03_COL_F-6)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.453, 42.000, 11.310) ... (42.791, 42.000, 11.310)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-W-L04-16653  L04 SW (south-west)  resolves S3-F-1278  action S31-A013
+      beam L05_BEAM_D/2-3: soffit z 15.500 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L04_COL_D-3)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.356, 25.200, 15.210) ... (16.005, 25.200, 15.210)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-W-L04-16654  L04 NW (north-west)  resolves S3-F-1331  action S31-A014
+      beam L05_BEAM_F/2-3: soffit z 15.500 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L04_COL_F-3)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.009, 42.000, 15.210) ... (16.347, 42.000, 15.210)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-E-L04-16655  L04 SE (south-east)  resolves S3-F-1384  action S31-A015
+      beam L05_BEAM_D/6-7: soffit z 15.500 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L04_COL_D-6)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.795, 25.200, 15.210) ... (42.444, 25.200, 15.210)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-E-L04-16656  L04 NE (north-east)  resolves S3-F-1437  action S31-A016
+      beam L05_BEAM_F/6-7: soffit z 15.500 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L04_COL_F-6)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.453, 42.000, 15.210) ... (42.791, 42.000, 15.210)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-W-L05-16657  L05 SW (south-west)  resolves S3-F-1490  action S31-A017
+      beam L06_BEAM_D/2-3: soffit z 19.400 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L05_COL_D-3)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.356, 25.199, 19.110) ... (16.005, 25.199, 19.110)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-W-L05-16658  L05 NW (north-west)  resolves S3-F-1543  action S31-A018
+      beam L06_BEAM_F/2-3: soffit z 19.400 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L05_COL_F-3)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.009, 42.000, 19.110) ... (16.347, 42.000, 19.110)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-E-L05-16659  L05 SE (south-east)  resolves S3-F-1596  action S31-A019
+      beam L06_BEAM_D/6-7: soffit z 19.400 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L05_COL_D-6)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.795, 25.199, 19.110) ... (42.444, 25.199, 19.110)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-E-L05-16660  L05 NE (north-east)  resolves S3-F-1649  action S31-A020
+      beam L06_BEAM_F/6-7: soffit z 19.400 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L05_COL_F-6)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.453, 42.000, 19.110) ... (42.791, 42.000, 19.110)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-W-L06-16661  L06 SW (south-west)  resolves S3-F-1702  action S31-A021
+      beam RF_BEAM_D/2-3: soffit z 23.300 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L06_COL_D-3)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.356, 25.199, 23.010) ... (16.005, 25.199, 23.010)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-W-L06-16662  L06 NW (north-west)  resolves S3-F-1755  action S31-A022
+      beam RF_BEAM_F/2-3: soffit z 23.300 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L06_COL_F-3)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (16.009, 42.000, 23.010) ... (16.347, 42.000, 23.010)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+   HSUP-E-L06-16663  L06 SE (south-east)  resolves S3-F-1808  action S31-A023
+      beam RF_BEAM_D/6-7: soffit z 23.300 m, anchor edge distance 0.200 m, end distance 0.144 m (beam end at column L06_COL_D-6)
+      4 rods (CHWR, CHWF, HWR, HWF), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.795, 25.199, 23.010) ... (42.444, 25.199, 23.010)
+      failing span 1.870 m -> 0.420 + 1.450 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 148 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 23, "no beam above (slab or other element)": 85}
+   HSUP-E-L06-16664  L06 NE (north-east)  resolves S3-F-1861  action S31-A024
+      beam RF_BEAM_F/6-7: soffit z 23.300 m, anchor edge distance 0.200 m, end distance 0.153 m (beam end at column L06_COL_F-6)
+      4 rods (HWF, HWR, CHWF, CHWR), clevis DN [15, 15, 15, 15], rod lengths 0.244, 0.244, 0.244, 0.244 m; position (42.453, 42.000, 23.010) ... (42.791, 42.000, 23.010)
+      failing span 1.861 m -> 0.420 + 1.441 m (limit 1.80 m); max rod load 0.015 kN (unfactored)
+      search: 147 positions, 20 geometrically feasible; rejections {"anchor closer than 100 mm to a beam side": 20, "clevis on / within 50 mm of an elbow": 22, "no beam above (slab or other element)": 85}
+
+6. REV6 VALIDATION (Stage 3 rules H1-H9, H7 strict, plus Stage 3.1 checks)
+   round  revision  scope                      elements  findings     H1    H2    H3    H4    H5    H6    H7    H8    H9  pairs
+       7      REV5  H7 strict re-check            16076        24     0     0     0     0     0     0    24     0     0      -
+       8      REV6  all rules H1-H9, H7 strict    16100         0     0     0     0     0     0     0     0     0     0  19793
+   connectivity {"elements_checked": 14046, "connected": 14046, "failed": 0, "roots": ["E|EQ|BC", "E|EQ|CH", "E|EQ|PHE-CHW", "E|EQ|PHE-HW", "W|EQ|BC", "W|EQ|CH", "W|EQ|PHE-CHW", "W|EQ|PHE-HW"]}
+   flow balance {"checks": 2516, "errors": 0}; equipment connections {"checked": 1160, "ok": 1160, "failed": 0}
+   support spans checked 8312; highest span / criterion ratio 0.906 (1.63 m / 1.8 m, SE|L03|E|HWR)
+   Stage 3.1 checks (new hanger vs existing supports and vs the other clamped pipes): 564 neighbouring pairs within 0.5 m, 0 bounding-box overlaps tested exactly, 0 clashes;
+      minimum clearance to existing supports 0.3534 m, to the other clamped pipes 0.031 m (insulation surfaces)
+   REV6 attempts 1; object-level re-check of the created Blender meshes: 24 hanger objects, 0 unexpected contacts
+
+7. INDEPENDENT GEOMETRIC CHECK - SUPPORT LOAD PATH - S31-OBS-001 OPEN
+   Not a Stage 3 rule: H7 counts a support by its position under the pipe. This check measures, on the saved
+   meshes, whether each pipe actually bears on the support steel (insulation -> saddle -> channel / arm).
+   Method: vertical ray scan under each pipe at each support it crosses: air between the insulation underside and the first support steel (channel / arm / post); saddles count as solid; gap > 1 mm reported; steel farther than 60 mm below = another bundle's support, ignored.
+   Result: 6854 support-pipe contacts on 1822 supports: 1168 in contact, 5686 with an air gap > 1 mm (> 10 mm: 2584, max 21.3 mm).
+   supports checked 1822 (clevis and riser clamps enclose the pipe and are not part of this check: {"Riser Bracket (41x41 channel, pipe clamps)": 24, "Clevis Hanger Set (1 x M10 rod per pipe)": 72, "Clevis Hanger Set, beam-mounted (1 x M10 rod per pipe)": 24}); pipes 2385
+   gap > 1 mm 5686 | > 5 mm 4236 | > 10 mm 2584 | > 15 mm 258 | > 20 mm 112 | max 21.3 mm (HWF-W-RF-00451 (SW|HWF|MAIN|P|S>ISO1) on HSUP-W-RF-00915 (Roof Pipe Stand (2 posts, 41x41 channel)))
+   supports with at least one pipe not in contact 1822 of 1822; pipes affected 1889 of 2385
+   support type                                                   contacts  gap>1mm  max mm
+   Parapet Bracket (41x41 post and arm)                                 48       24    16.3
+   Roof Pipe Stand (2 posts, 41x41 channel)                            224      224    21.3
+   Roof Pipe Stand (single post, arm)                                  114      114     5.0
+   Trapeze Hanger (2 x M10 rod, 41x41 channel)                        6180     5180    19.6
+   Trapeze Hanger, two-tier (2 x M10 rod, 2 x 41x41 channel)            96       48     7.8
+   Wall Bracket (41x41 cantilever)                                     192       96     7.8
+   by level (gaps > 1 mm): {"L01": 876, "L02": 896, "L03": 888, "L04": 888, "L05": 888, "L06": 888, "RF": 362}
+   Cause: Stage 3 trapezes, wall / parapet brackets and roof stands carry all pipes of a bundle at a common axis elevation: the channel / arm is set 5 mm below the insulation of the largest pipe of the bundle and each pipe has a 5 mm saddle at the outer radius of the largest size of its run. Smaller pipes, and pipes downstream of a reducer, are therefore not in contact with the support steel: the packer / pipe shoe that fills the difference in outer radius is not modelled. Single-post roof stands have a 5 mm clearance by design.
+   Effect: model detail / visual (visible gaps in close-up views); no effect on pipe sizes, routes, flows, support positions (H7), loads or support quantities.
+   Stage 3.1 hangers: the 24 beam-mounted clevis hangers enclose the insulation of each held pipe (band radius = insulation radius + 4 mm, Stage 3 clevis convention) - no gap.
+   Proposed correction (needs your decision; not applied - earlier stages and existing elements unchanged):
+      - A (recommended): add galvanised packers / pipe shoes as new elements - between channel and saddle, and between saddle and insulation where the saddle is sized for a larger pipe - existing elements unchanged
+      - B: re-level the pipes to a common bottom-of-insulation elevation on each support - changes pipe geometry and requires a full re-validation
+   Per-support register: corrections JSON, observations[0].support_register.
+
+8. FINDINGS REGISTER REV0-REV6
+   REV0 findings 2026 (issues 128) -> resolved 2026, unresolved 0
+   introduced in REV1..REV5 (Stage 3) 209; detected by the strict H7 re-check (Stage 3.1) 8
+   total 2243: RESOLVED 2131, RESOLVED_PENDING_STRUCTURAL_APPROVAL 112, UNRESOLVED 0
+   final revision REV6: 0 open findings
+
+9. UNRESOLVED ISSUES
+   none - every strict H7 finding is resolved; no finding of REV0-REV5 remains open.
+   Open observation (not a finding of rules H1-H9): S31-OBS-001 support load path, see section 7.
+
+10. PROPOSED OPENINGS (Stage 3) - PROPOSED - REQUIRES STRUCTURAL ENGINEER APPROVAL
+   Status unchanged by Stage 3.1: 28 openings in riser walls, NOT approved (потребує погодження конструктора). The 112 findings they resolve remain
+   RESOLVED_PENDING_STRUCTURAL_APPROVAL; if an opening is rejected those findings re-open.
+   S3-BWO-01   L01_WINGCORE_NE_Riser_MS-NE          1.02 x 0.42 x 0.18 m at (45.419, 66.442, 3.510)  approved: False
+   S3-BWO-02   L01_WINGCORE_NW_Riser_MS-NW          1.02 x 0.42 x 0.18 m at (13.380, 66.442, 3.510)  approved: False
+   S3-BWO-03   L01_WINGCORE_SE_Riser_MS-SE          1.02 x 0.42 x 0.18 m at (45.419, 0.758, 3.510)  approved: False
+   S3-BWO-04   L01_WINGCORE_SW_Riser_MS-SW          1.02 x 0.42 x 0.18 m at (13.380, 0.758, 3.510)  approved: False
+   S3-BWO-05   L02_WINGCORE_NE_Riser_MS-NE          1.02 x 0.41 x 0.18 m at (45.419, 66.444, 7.410)  approved: False
+   S3-BWO-06   L02_WINGCORE_NW_Riser_MS-NW          1.02 x 0.41 x 0.18 m at (13.380, 66.444, 7.410)  approved: False
+   S3-BWO-07   L02_WINGCORE_SE_Riser_MS-SE          1.02 x 0.41 x 0.18 m at (45.419, 0.756, 7.410)  approved: False
+   S3-BWO-08   L02_WINGCORE_SW_Riser_MS-SW          1.02 x 0.41 x 0.18 m at (13.380, 0.756, 7.410)  approved: False
+   S3-BWO-09   L03_WINGCORE_NE_Riser_MS-NE          1.02 x 0.41 x 0.18 m at (45.419, 66.446, 11.310)  approved: False
+   S3-BWO-10   L03_WINGCORE_NW_Riser_MS-NW          1.02 x 0.41 x 0.18 m at (13.380, 66.446, 11.310)  approved: False
+   S3-BWO-11   L03_WINGCORE_SE_Riser_MS-SE          1.02 x 0.41 x 0.18 m at (45.419, 0.754, 11.310)  approved: False
+   S3-BWO-12   L03_WINGCORE_SW_Riser_MS-SW          1.02 x 0.41 x 0.18 m at (13.380, 0.754, 11.310)  approved: False
+   S3-BWO-13   L04_WINGCORE_NE_Riser_MS-NE          1.02 x 0.41 x 0.18 m at (45.419, 66.446, 15.210)  approved: False
+   S3-BWO-14   L04_WINGCORE_NW_Riser_MS-NW          1.02 x 0.41 x 0.18 m at (13.380, 66.446, 15.210)  approved: False
+   S3-BWO-15   L04_WINGCORE_SE_Riser_MS-SE          1.02 x 0.41 x 0.18 m at (45.419, 0.754, 15.210)  approved: False
+   S3-BWO-16   L04_WINGCORE_SW_Riser_MS-SW          1.02 x 0.41 x 0.18 m at (13.380, 0.754, 15.210)  approved: False
+   S3-BWO-17   L05_WINGCORE_NE_Riser_MS-NE          1.02 x 0.41 x 0.18 m at (45.419, 66.447, 19.110)  approved: False
+   S3-BWO-18   L05_WINGCORE_NW_Riser_MS-NW          1.02 x 0.41 x 0.18 m at (13.380, 66.447, 19.110)  approved: False
+   S3-BWO-19   L05_WINGCORE_SE_Riser_MS-SE          1.02 x 0.41 x 0.18 m at (45.419, 0.753, 19.110)  approved: False
+   S3-BWO-20   L05_WINGCORE_SW_Riser_MS-SW          1.02 x 0.41 x 0.18 m at (13.380, 0.753, 19.110)  approved: False
+   S3-BWO-21   L06_WINGCORE_NE_Riser_MS-NE          1.02 x 0.41 x 0.18 m at (45.419, 66.447, 23.010)  approved: False
+   S3-BWO-22   L06_WINGCORE_NW_Riser_MS-NW          1.02 x 0.41 x 0.18 m at (13.380, 66.447, 23.010)  approved: False
+   S3-BWO-23   L06_WINGCORE_SE_Riser_MS-SE          1.02 x 0.41 x 0.18 m at (45.419, 0.753, 23.010)  approved: False
+   S3-BWO-24   L06_WINGCORE_SW_Riser_MS-SW          1.02 x 0.41 x 0.18 m at (13.380, 0.753, 23.010)  approved: False
+   S3-BWO-25   RF_WINGCORE_NE_Riser_MS-NE           1.06 x 0.42 x 0.25 m at (45.407, 66.438, 24.850)  approved: False
+   S3-BWO-26   RF_WINGCORE_NW_Riser_MS-NW           1.06 x 0.42 x 0.25 m at (13.393, 66.438, 24.850)  approved: False
+   S3-BWO-27   RF_WINGCORE_SE_Riser_MS-SE           1.06 x 0.42 x 0.25 m at (45.407, 0.762, 24.850)  approved: False
+   S3-BWO-28   RF_WINGCORE_SW_Riser_MS-SW           1.06 x 0.42 x 0.25 m at (13.393, 0.762, 24.850)  approved: False
+   Implemented as reversible Boolean modifiers HBC_S3_BWO_* (Stage 1 mesh data unchanged); cutters hidden in HYD_93_BUILDERS_WORK_PROPOSED.
+
+11. FIXINGS TO BE CONFIRMED (not a structural modification)
+   The 96 M10 anchors of the new hangers are post-installed into the soffits of the grid-line beams, next to the beam-column joints.
+   Max unfactored load per rod 0.019 kN (indicative M10 rod capacity 1.9 kN, anchor design load 1.0 kN at small edge distance).
+   To be confirmed in the support / anchor submittal: anchor product and embedment, edge distance to the beam sides, rebar scan before drilling, structural engineer's acceptance of fixings in the beam end zones.
+
+12. QUANTITIES (REV6) AND CHANGE AGAINST REV5
+   elements                       REV5      16076   REV6      16100   delta +24
+   supports                       REV5       1966   REV6       1990   delta +24
+   hanger_rods                    REV5       3552   REV6       3648   delta +96
+   beam-mounted hanger sets 24, clevis hangers 96, M10 rods 96 (23.416 m), M10 anchors 96, fixing plates 96, nuts 288
+   by level {"L01": 4, "L02": 4, "L03": 4, "L04": 4, "L05": 4, "L06": 4}; clevis sizes {"DN15": 92, "DN20": 4}
+   Unchanged: pipework, fittings, valves, fan coil units, plant, insulation, loads, hydraulics.
+
+13. ISSUE MARKERS AND DEFAULT VISIBILITY (clean renders)
+   Stage 3.1 markers: HYD_95_S31_ISSUES_OPEN_REV5 (red, REV5 strict findings) 12 objects; HYD_96_S31_ISSUES_RESOLVED_REV6 (green) 12; HYD_97_S31_ISSUES_UNRESOLVED_REV6 (red) 0
+   Every marker collection is kept and excluded from the view layer by default (enable it for the presentation):
+      HYD_91_ISSUES_OPEN_REV0              excluded: True -> True
+      HYD_92_ISSUES_RESOLVED               excluded: False -> True
+      HYD_94_ISSUES_UNRESOLVED             excluded: False -> True
+      HVAC_90_CLASH_MARKERS                excluded: False -> True
+      HVAC_91_ISSUES_OPEN_REV0             excluded: True -> True
+      HVAC_92_ISSUES_RESOLVED_REV1         excluded: False -> True
+      HYD_95_S31_ISSUES_OPEN_REV5          excluded: None -> True
+      HYD_96_S31_ISSUES_RESOLVED_REV6      excluded: None -> True
+      HYD_97_S31_ISSUES_UNRESOLVED_REV6    excluded: None -> True
+   HYD_94_ISSUES_UNRESOLVED holds the Stage 3 REV5 state (history); the green Stage 3.1 markers supersede it.
+
+14. MODEL INTEGRITY (all earlier stages, incl. Stage 3)
+   intact: True | objects checked 21834 | modified 0 | missing 0 | text blocks changed 0 | materials changed 0 | collections changed 0
+   world / render settings changed: False / False; scene camera CAM_HYD_Building (unchanged); duplicate names 0
+   by request (item 7): view-layer exclusion of 4 marker collections; scene HBC_Stage 3.0 -> 3.1
+   Stage 3.1 adds 49 objects (24 hangers, 24 markers, 1 camera) and 4 text blocks; Stage 3 text blocks are unchanged.
+   Re-run: a previous Stage 3.1 run is rolled back first; the baseline digest after the rollback must equal the first run's (b9dfc3bcf83b67ae).
+
+15. VIEWS AND LOCAL RENDERS (not rendered in this run)
+   CAM_HYD_Building                       view 'building' (building) -> HBC_S31_01_Building_Overview.png
+   CAM_HYD_Building_Networks              view 'building_iso' (isolated) -> HBC_S31_02_Building_Hydronic_Networks.png
+   CAM_HYD_RoofPlant_West                 view 'roof_plant' (roof) -> HBC_S31_03_RoofPlant_West.png
+   CAM_HYD_L03_Coordination               view 'floor_L03' (floor) -> HBC_S31_04_L03_Single_Floor_Coordination.png
+   CAM_HYD_Interior_L03                   view 'interior_L03' (interior) -> HBC_S31_05_L03_Interior_Above_Ceiling.png
+   CAM_HYD_Riser_Exit_L03                 view 'riser_L03' (interior) -> HBC_S31_06_L03_Riser_Exit_Detail.png
+   CAM_HYD_L03_Plan_SW                    view 'plan_L03' (plan) -> HBC_S31_07_L03_Plan_2D_SW_Quadrant.png
+   CAM_HYD_S31_L03_BeamHanger_SW          view 's31_hanger_L03' (interior) -> HBC_S31_08_L03_BeamHanger_Detail.png
+   Render locally without rebuilding (all issue markers hidden, single-floor views isolate L03):
+     blender -b HORIZON_BC_STAGE_03_1.blend -P horizon_bc_stage3_1_heating_cooling_corrections.py -- --render-only
+     optional: --samples 128 --res 3840x2160 --views floor_L03,s31_hanger_L03   (--dry-run lists visibility only)
+
+16. LIMITATIONS
+   - Demonstration model generated by an AI-assisted script; hanger geometry is schematic (LOD 300-350).
+   - Rod and anchor loads are unfactored dead loads of the clamped pipes (pipe, water, insulation); no seismic,
+     thermal-movement or dynamic loads; capacities are indicative manufacturer values.
+   - Anchor positions are checked against the beam geometry only (edge / end distance, flat soffit); reinforcement, cover and cracked-concrete design are for the structural engineer.
+   - Spans are measured on pipe centre lines between support points projected on each pipe (Stage 3 method).
+   - Stage 3 supports omit packers / pipe shoes under smaller pipes (S31-OBS-001, section 7): the pipes are drawn at a common axis elevation.
+   - Plumbing, fire protection and electrical systems are NOT modelled (reserved zones only) - next stages.
+====================================================================================================
+
+APPENDIX A - STAGE 3 VALIDATION REPORT (historical, REV0-REV5, unchanged)
+----------------------------------------------------------------------------------------------------
+================================================================================================
+ HORIZON BUSINESS CENTER - STAGE 3 - HEATING AND COOLING - VALIDATION REPORT
+================================================================================================
+ AI-assisted engineering demonstration model - NOT for construction. Loads, sizes, pressure losses and support details are preliminary and must be verified by a qualified building services engineer; proposed openings require structural approval.
+ Script horizon_bc_stage3_heating_cooling.py | Blender 5.3.1 | run 189.2 s | final revision REV5
+
+1. DESIGN CONCEPT
+   * Four-pipe system: chilled water (CHW 7/13 C) and low-temperature hot water
+     (LTHW 60/40 C), variable flow, 2-port pressure-independent control valves.
+   * One rooftop plant per wing (west wing roof / east wing roof):
+     air-cooled glycol chiller -> plate heat exchanger -> CHW; condensing boiler
+     cascade -> plate heat exchanger -> LTHW; twin-head inline pumps (primary and
+     secondary), expansion vessels, air & dirt separators, flow/return headers.
+   * Each header pair feeds three circuits: the south and north wing-tip MEP risers
+     (MS-S / MS-N, perimeter fan coil units) and the AHU coil connections.
+   * Perimeter 4-pipe concealed ceiling fan coil units, one per facade bay
+     (18 per wing and floor, 216 in total) hung in the beam bays above the
+     pipework; pipework runs below the beams in the perimeter service strips that
+     are free of ductwork; risers in the free south strip of each MS riser.
+   * Workflow: REV0 = first-pass layout (2D routing at nominal service tiers,
+     first-pass sizing on a 400 Pa/m pressure gradient) -> validation round 1 ->
+     automatic corrections -> REV1 -> validation round 2 -> ... until no finding
+     can be corrected automatically. Remaining findings are reported as UNRESOLVED,
+     never filtered out. Superseded REV0 objects are kept hidden in
+     HYD_80_SUPERSEDED_REV0 and excluded from clash detection (like the Stage 2.1
+     REV0 HVAC objects).
+
+2. ASSUMPTIONS (preliminary load calculation basis)
+   - climate: temperate-continental (Central/Eastern European city, Kyiv-type data assumed): winter -22 C; summer 31 C dry bulb / 22 C wet bulb
+   - indoor: {"winter_C": 21.0, "summer_C": 24.0, "summer_rh_pct": 50}
+   - facade: {"U_vision_W_m2K": 1.3, "U_spandrel_W_m2K": 0.35, "g_value": 0.35, "internal_blind_factor": 0.75, "solar_storage_factor": 0.8, "frame_factor": 0.95, "spandrel_sol_air_dT_K": 15.0}
+   - solar_peak_on_facade_W_m2: {"S": 450.0, "E": 600.0, "W": 600.0, "N": 150.0}
+   - infiltration_ach: {"winter": 0.2, "summer": 0.1}
+   - perimeter_zone_depth_m: 4.4
+   - allowances: {"thermal_bridges": 0.1, "heating_pick_up": 0.15, "fcu_latent": 0.1, "pipe_heat_gain_loss": 0.05, "plant_diversity_cooling": 0.9}
+   - load_split: perimeter fan coil units take the facade loads (solar, conduction, infiltration) in heating and cooling; the Stage 2 VAV air system (AHU coils) takes ventilation, dehumidification and internal gains (people 10 m2/p, lighting 8 W/m2, equipment 15 W/m2)
+   - ahu: {"outdoor_air_L_s_person": 12.5, "occupancy_m2_person": 10.0, "net_to_gross": 0.85, "off_coil_cooling_C": 12.5, "off_coil_rh_pct": 95, "supply_heating_C": 18.0, "return_air_C": 24.0, "return_rh_pct": 50, "heat_recovery": "none modelled (see limitations)"}
+   - temperatures: {"CHW": "7/13 C", "LTHW": "60/40 C", "glycol primary": "6/12 C (30 % PG)", "boiler primary": "75/55 C"}
+   - terminal_pressure_drops_kPa: {"fan_coil_coil": 20.0, "picv_min": 20.0, "ahu_coil_chw": 40.0, "ahu_coil_lthw": 25.0, "phe_secondary": 40.0, "strainer": 8.0, "air_separator": 5.0}
+   - fittings_allowance: pipe friction x 1.35 for fittings and valves on the index run (preliminary; replaced by component zeta values at detailed design)
+   - assumed component pressure drops / water contents: {"chiller_evaporator_kPa": 45.0, "boiler_module_kPa": 25.0, "phe_primary_kPa": 40.0, "fcu_coil_water_L": 3.0, "ahu_coil_water_L": 60.0, "phe_water_L": 20.0}
+
+3. LOADS AND PLANT (per wing)
+   W-wing: FCU cooling 355.7 kW / heating 241.7 kW (108 FCUs); AHU coils cooling 428.2 kW / heating 359.5 kW
+           design cooling 740.8 kW -> chiller 750 kW; design heating 631.3 kW -> boilers 2 x 350 kW
+   E-wing: FCU cooling 355.7 kW / heating 241.7 kW (108 FCUs); AHU coils cooling 428.2 kW / heating 359.5 kW
+           design cooling 740.8 kW -> chiller 750 kW; design heating 631.3 kW -> boilers 2 x 350 kW
+   FCU loads by level: L01 142.48/94.92 kW, L02 113.79/77.71 kW, L03 113.79/77.71 kW, L04 113.79/77.71 kW, L05 113.79/77.71 kW, L06 113.79/77.71 kW (cooling/heating)
+
+4. PIPE SIZING AND HYDRAULICS (final revision)
+   Sizing: REV0 first pass on a 400 Pa/m gradient; corrected sections = smallest DN meeting H1 and H2.
+     DN15:  2952 pipes, max v 0.63 m/s (limit 1.0), max R 386 Pa/m
+     DN20:  2414 pipes, max v 0.78 m/s (limit 1.0), max R 393 Pa/m
+     DN25:   300 pipes, max v 0.89 m/s (limit 1.0), max R 381 Pa/m
+     DN32:  1038 pipes, max v 0.98 m/s (limit 1.0), max R 318 Pa/m
+     DN40:    56 pipes, max v 0.97 m/s (limit 1.0), max R 294 Pa/m
+     DN50:    52 pipes, max v 0.68 m/s (limit 1.0), max R 113 Pa/m
+     DN65:    60 pipes, max v 1.36 m/s (limit 1.5), max R 296 Pa/m
+     DN80:    88 pipes, max v 1.45 m/s (limit 1.5), max R 274 Pa/m
+    DN100:    28 pipes, max v 0.98 m/s (limit 1.5), max R 82 Pa/m
+    DN125:    36 pipes, max v 1.29 m/s (limit 1.5), max R 122 Pa/m
+    DN200:    52 pipes, max v 0.94 m/s (limit 2.0), max R 47 Pa/m
+   CHW secondary W-wing       flow   31.19 L/s  pump head  156.6 kPa (16.0 m)  index: SW|L01|FCU-W4 (206.26 m)
+   LTHW secondary W-wing      flow    7.28 L/s  pump head  136.7 kPa (13.9 m)  index: NW|L01|FCU-L1 (186.84 m)
+   CHW secondary E-wing       flow   31.19 L/s  pump head  156.6 kPa (16.0 m)  index: SE|L01|FCU-W4 (206.26 m)
+   LTHW secondary E-wing      flow    7.28 L/s  pump head  136.7 kPa (13.9 m)  index: NE|L01|FCU-L1 (186.84 m)
+   CHG primary W-wing         flow   31.52 L/s  pump head   93.4 kPa (9.5 m)
+   PHW primary W-wing         flow    8.52 L/s  pump head   73.9 kPa (7.5 m)
+   CHG primary E-wing         flow   31.52 L/s  pump head   93.4 kPa (9.5 m)
+   PHW primary E-wing         flow    8.52 L/s  pump head   73.9 kPa (7.5 m)
+   Water content / expansion: E-CHG 247 L -> EV 8 L req. / 150 L modelled (OK); E-CHW 3174 L -> EV 42 L req. / 216 L modelled (OK); E-LTHW 1467 L -> EV 55 L req. / 216 L modelled (OK); E-PHW 114 L -> EV 7 L req. / 150 L modelled (OK); W-CHG 246 L -> EV 8 L req. / 150 L modelled (OK); W-CHW 3174 L -> EV 42 L req. / 216 L modelled (OK); W-LTHW 1467 L -> EV 55 L req. / 216 L modelled (OK); W-PHW 114 L -> EV 7 L req. / 150 L modelled (OK)
+
+5. VALIDATION RULES (criteria are never relaxed between rounds)
+   H1 Pipe velocity: v <= 1.0 m/s (<= DN50), 1.5 m/s (DN65-DN150), 2.0 m/s (>= DN200)  [CIBSE Guide C / BSRIA BG 29 practice (noise, erosion); project criterion]
+   H2 Pressure gradient: R <= 400 Pa/m  [first-pass sizing limit, Darcy-Weisbach with Swamee-Jain friction factor]
+   H3 Clash / clearance: no intersection (HARD) and >= 25 mm clear from insulation / equipment outer surface (SOFT) to Stage 1 structure and architecture (evaluated, incl. proposed openings), active Stage 2.1 ductwork and other hydronic elements  [BIM coordination practice; superseded REV0 objects (Stage 2.1 and Stage 3) and hidden builder's-work cutters excluded; a pipe and its own support / equipment connection, and the soft clearance between consecutive parts of one continuous insulated pipe (<= 3 parts apart), are not clashes (hard intersections there are still reported)]
+   H4 Network connectivity: every element within 2 mm of its parent; every parent chain ends at a plant root  [model integrity]
+   H5 Flow balance: mass balance at every tee, run and header (|error| <= 0.001 L/s); flow = return at every terminal; plant capacity >= design load  [continuity]
+   H6 Equipment connections: every run end within 2 mm of its equipment port; 4 connections + PICV + isolation per FCU; pump, expansion vessel (and air separator on secondaries) per closed circuit  [system completeness]
+   H7 Support spacing: max unsupported horizontal span <= 1.8 (<=DN20), 2.4 (<=DN32), 2.7 (<=DN50), 3.0 (<=DN80), 3.6 (DN100), 4.2 (<=DN150), 4.8 m (DN200)  [BS EN 806 / manufacturer tables for insulated steel pipe (indicative)]
+   H8 Reserved coordination zones: no hydronic element inside a zone reserved for future plumbing, fire protection or electrical  [coordination strategy]
+   H9 Venting and draining: automatic air vent on every crest (local high plateau), drain valve on every trough / capped low end  [commissioning practice (BSRIA BG 29)]
+
+6. VALIDATION ROUNDS
+   round  revision  elements  findings     H1    H2    H3    H4    H5    H6    H7    H8    H9   actions  pairs
+       1      REV0     12438      2026    182     0   438     0     0     0  1300     0   106       315  13598
+       2      REV1     15694       440      0     0   224     0     0     0    24     0   192       293  19473
+       3      REV2     16076        48      0     0    32     0     0     0    16     0     0        32  19874
+       4      REV3     16076        42      0     0    26     0     0     0    16     0     0        26  19844
+       5      REV4     16076        40      0     0    24     0     0     0    16     0     0        24  19818
+       6      REV5     16076        16      0     0     0     0     0     0    16     0     0         0  19746
+   Actions by round: R1 {'bwo': 28, 'fcu_shift': 48, 'hop': 48, 'resize': 1, 'support_relocate': 83, 'support_spacing': 1, 'vent_drain': 106}; R2 {'support_relocate': 101, 'vent_drain': 192}; R3 {'support_relocate': 32}; R4 {'support_relocate': 26}; R5 {'support_relocate': 24}
+
+7. RESULT
+   REV0 (first pass): 2026 findings in 128 issues -> resolved 2010 (of which 112 pending structural approval of proposed openings), unresolved 16
+   Introduced by corrections in REV1..REV5: 209 findings (new crests needing vents, relocated supports / valves clashing, ...) -> resolved 209, unresolved 0
+   Total: 2235 findings -> resolved 2219, unresolved 16 (final revision REV5: 16 open findings)
+   Final revision: connectivity {'elements_checked': 14046, 'connected': 14046, 'failed': 0, 'roots': ['E|EQ|BC', 'E|EQ|CH', 'E|EQ|PHE-CHW', 'E|EQ|PHE-HW', 'W|EQ|BC', 'W|EQ|CH', 'W|EQ|PHE-CHW', 'W|EQ|PHE-HW']}, flow balance {'checks': 2516, 'errors': 0}, equipment connections {'checked': 1160, 'ok': 1160, 'failed': 0}
+
+8. UNRESOLVED ISSUES (documented, not filtered)
+   S3-ISS-094 L03 W: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1066 CHWR-W-L03-04865: 1.87 m (limit 1.8) at [16.005, 25.715, 11.31]; detected REV0 at 3.77 m
+      S3-F-1119 CHWR-W-L03-05310: 1.861 m (limit 1.8) at [16.009, 41.489, 11.31]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-096 L03 E: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1172 CHWR-E-L03-05757: 1.87 m (limit 1.8) at [42.795, 25.715, 11.31]; detected REV0 at 3.77 m
+      S3-F-1225 CHWR-E-L03-06202: 1.861 m (limit 1.8) at [42.791, 41.489, 11.31]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-098 L04 W: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1278 CHWR-W-L04-06765: 1.87 m (limit 1.8) at [16.005, 25.715, 15.21]; detected REV0 at 3.77 m
+      S3-F-1331 CHWR-W-L04-07210: 1.861 m (limit 1.8) at [16.009, 41.489, 15.21]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-100 L04 E: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1384 CHWR-E-L04-07657: 1.87 m (limit 1.8) at [42.795, 25.715, 15.21]; detected REV0 at 3.77 m
+      S3-F-1437 CHWR-E-L04-08102: 1.861 m (limit 1.8) at [42.791, 41.489, 15.21]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-102 L05 W: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1490 CHWR-W-L05-08665: 1.87 m (limit 1.8) at [16.005, 25.715, 19.11]; detected REV0 at 3.77 m
+      S3-F-1543 CHWR-W-L05-09110: 1.861 m (limit 1.8) at [16.009, 41.489, 19.11]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-104 L05 E: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1596 CHWR-E-L05-09557: 1.87 m (limit 1.8) at [42.795, 25.715, 19.11]; detected REV0 at 3.77 m
+      S3-F-1649 CHWR-E-L05-10002: 1.861 m (limit 1.8) at [42.791, 41.489, 19.11]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-106 L06 W: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1702 CHWR-W-L06-10565: 1.87 m (limit 1.8) at [16.005, 25.715, 23.01]; detected REV0 at 3.77 m
+      S3-F-1755 CHWR-W-L06-11010: 1.861 m (limit 1.8) at [16.009, 41.489, 23.01]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   S3-ISS-108 L06 E: 50 x Support spacing - CHW (introduced REV0): 2 of 50 findings remain
+      S3-F-1808 CHWR-E-L06-11457: 1.87 m (limit 1.8) at [42.795, 25.715, 23.01]; detected REV0 at 3.77 m
+      S3-F-1861 CHWR-E-L06-11902: 1.861 m (limit 1.8) at [42.791, 41.489, 23.01]; detected REV0 at 3.761 m
+      reason: span still exceeded after re-spacing (forced by obstacles) - add support manually
+   Proposed resolution for the support spans: add a beam-clamp hanger from the grid-line beam (or a hanger from the fan coil unit frame) at the marked corner - detail to be agreed with the structural engineer.
+
+9. PROPOSED STRUCTURAL MODIFICATIONS - REQUIRE STRUCTURAL ENGINEER APPROVAL
+   S3-BWO-01 L01_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.02 x 0.42 x 0.18 m at (45.42, 66.44, 3.51)
+   S3-BWO-02 L01_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.02 x 0.42 x 0.18 m at (13.38, 66.44, 3.51)
+   S3-BWO-03 L01_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.02 x 0.42 x 0.18 m at (45.42, 0.76, 3.51)
+   S3-BWO-04 L01_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.02 x 0.42 x 0.18 m at (13.38, 0.76, 3.51)
+   S3-BWO-05 L02_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 66.44, 7.41)
+   S3-BWO-06 L02_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 66.44, 7.41)
+   S3-BWO-07 L02_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 0.76, 7.41)
+   S3-BWO-08 L02_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 0.76, 7.41)
+   S3-BWO-09 L03_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 66.45, 11.31)
+   S3-BWO-10 L03_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 66.45, 11.31)
+   S3-BWO-11 L03_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 0.75, 11.31)
+   S3-BWO-12 L03_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 0.75, 11.31)
+   S3-BWO-13 L04_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 66.45, 15.21)
+   S3-BWO-14 L04_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 66.45, 15.21)
+   S3-BWO-15 L04_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 0.75, 15.21)
+   S3-BWO-16 L04_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 0.75, 15.21)
+   S3-BWO-17 L05_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 66.45, 19.11)
+   S3-BWO-18 L05_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 66.45, 19.11)
+   S3-BWO-19 L05_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 0.75, 19.11)
+   S3-BWO-20 L05_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 0.75, 19.11)
+   S3-BWO-21 L06_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 66.45, 23.01)
+   S3-BWO-22 L06_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 66.45, 23.01)
+   S3-BWO-23 L06_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.02 x 0.41 x 0.18 m at (45.42, 0.75, 23.01)
+   S3-BWO-24 L06_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.02 x 0.41 x 0.18 m at (13.38, 0.75, 23.01)
+   S3-BWO-25 RF_WINGCORE_NE_Riser_MS-NE: 1 opening(s) 1.06 x 0.42 x 0.25 m at (45.41, 66.44, 24.85)
+   S3-BWO-26 RF_WINGCORE_NW_Riser_MS-NW: 1 opening(s) 1.06 x 0.42 x 0.25 m at (13.39, 66.44, 24.85)
+   S3-BWO-27 RF_WINGCORE_SE_Riser_MS-SE: 1 opening(s) 1.06 x 0.42 x 0.25 m at (45.41, 0.76, 24.85)
+   S3-BWO-28 RF_WINGCORE_SW_Riser_MS-SW: 1 opening(s) 1.06 x 0.42 x 0.25 m at (13.39, 0.76, 24.85)
+   Implemented as reversible Boolean modifiers named HBC_S3_BWO_* (Stage 1 mesh data unchanged); cutters in HYD_93_BUILDERS_WORK_PROPOSED.
+
+10. MODEL INTEGRITY (previous stages)
+   intact: True | objects checked 5324 | modified 0 | missing 0 | texts changed 0 | collections changed 0
+   Stage 1 objects with proposed-opening modifiers (mesh data unchanged): 28
+
+11. QUANTITIES (final revision)
+   elements: 16076
+   pipes: 7116
+   pipe_length_m: 9961.06
+   heating_pipe_length_m: 5045.2
+   chilled_water_pipe_length_m: 4915.86
+   fittings: 4356
+   valves_and_accessories: 2342
+   fan_coil_units: 216
+   plant_equipment: 36
+   supports: 1966
+   hanger_rods: 3552
+   insulation_area_m2: 2772.52
+   reserved_zones: 56
+   proposed_openings: 28
+   pipe length by system: CHGF 11.01 m, CHGR 3.01 m, CHWF 2476.02 m, CHWR 2425.81 m, HWF 2533.43 m, HWR 2493.0 m, PHWF 13.07 m, PHWR 5.7 m
+
+12. VIEWS AND PREVIEW RENDERS
+   CAM_HYD_Building               view 'building' (building) -> HBC_S3_01_Building_Overview.png
+   CAM_HYD_Building_Networks      view 'building_iso' (isolated) -> HBC_S3_02_Building_Hydronic_Networks.png
+   CAM_HYD_RoofPlant_West         view 'roof_plant' (roof) -> HBC_S3_03_RoofPlant_West.png
+   CAM_HYD_L03_Coordination       view 'floor_L03' (floor) -> HBC_S3_04_L03_Single_Floor_Coordination.png
+   CAM_HYD_Interior_L03           view 'interior_L03' (interior) -> HBC_S3_05_L03_Interior_Above_Ceiling.png
+   CAM_HYD_Riser_Exit_L03         view 'riser_L03' (interior) -> HBC_S3_06_L03_Riser_Exit_Detail.png
+   CAM_HYD_L03_Plan_SW            view 'plan_L03' (plan) -> HBC_S3_07_L03_Plan_2D_SW_Quadrant.png
+   No renders in this run (--no-render or interactive run). Cameras, materials and view presets are saved
+   in the model; render them without rebuilding:
+     blender -b HORIZON_BC_STAGE_03.blend -P horizon_bc_stage3_heating_cooling.py -- --render-only
+   Visibility per view is set temporarily while rendering (single floor = L03 only, beams above hidden; superseded REV0 objects, REV0 open markers and builder's-work cutters never rendered).
+
+13. LIMITATIONS
+   - Demonstration model generated by an AI-assisted script: geometry is schematic at LOD 300-350 (no manufacturer families, no insulation joints, no pipe slopes, simplified valve bodies).
+   - Loads are steady-state preliminary peaks for perimeter zones per facade bay (no dynamic simulation, no hour-by-hour solar, simplified psychrometrics); internal gains are assigned to the Stage 2 air system.
+   - AHU coil duties assume no heat recovery (Stage 2 AHU model); heat recovery would reduce the heating coil duty substantially and is recommended (frost protection).
+   - Pressure losses use Darcy-Weisbach with a 1.35 fittings factor on the index run; component pressure drops are typical values, not selections. Pump duties are preliminary.
+   - Clash detection is mesh based (BVH) with 25 mm clearance on outer surfaces; flexible items (cables, sprinklers, ceilings) of future stages are represented only by reserved zones.
+   - Support spacing follows indicative tables; seismic restraint, anchors, guides and expansion compensation of the risers are not designed.
+   - Proposed openings are coordination proposals only; they are not structural checks.
+   - Plumbing, fire protection and electrical systems are NOT modelled (only reserved zones) - next stages.
+================================================================================================
