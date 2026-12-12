@@ -1,0 +1,799 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "05 Fire Protection and Sprinklers",
+ "disclaimer": "AI-assisted conceptual visualization model - NOT for construction and not certified. No hydraulic calculation; pipe sizes and head layout are indicative.",
+ "generated": "2026-12-12 23:24:50",
+ "input": {
+  "file": "HORIZON_BC_STAGE_04.blend",
+  "md5": "0a017c87470abf2d04ad542fe3d0df5d"
+ },
+ "output": "HORIZON_BC_STAGE_05.blend",
+ "objects_total": 4582,
+ "linked_instances": {
+  "objects": 4582,
+  "unique_meshes": 909,
+  "vertices_total": 393900
+ },
+ "count_by_category": {
+  "Builder's Work (Proposed)": 2,
+  "Electrical Equipment": 3,
+  "Mechanical Equipment": 4,
+  "Pipe": 681,
+  "Pipe Accessory": 97,
+  "Pipe Assembly": 288,
+  "Pipe Fitting": 587,
+  "Pipe Support": 1288,
+  "Sprinkler": 1632
+ },
+ "count_by_system": {
+  "FEQ": 7,
+  "FPM": 63,
+  "FBWO": 2,
+  "FSUP": 1288,
+  "SPR": 1590,
+  "HEAD": 1632
+ },
+ "count_by_level": {
+  "L01": 840,
+  "L02": 746,
+  "L03": 746,
+  "L04": 746,
+  "L05": 746,
+  "L06": 758
+ },
+ "sprinkler_heads_by_level": {
+  "L01": 272,
+  "L02": 272,
+  "L03": 272,
+  "L04": 272,
+  "L05": 272,
+  "L06": 272
+ },
+ "sprinkler_heads": {
+  "grid_positions_planned": 1728,
+  "placed": 1632,
+  "omitted": 96,
+  "omitted_reason": "obstacle on the branch route after shift up to 1.0 m (first hit object prefix counted)",
+  "omitted_first_hit_by_prefix": {
+   "HVAC_CeilingDiffuser4-Way600x600": 48
+  }
+ },
+ "risers": {
+  "wing_tip_DN150": 4,
+  "core_DN150": 2
+ },
+ "pipe_length_m_by_system_dn": {
+  "FPM DN100": 2.23,
+  "FPM DN150": 10.17,
+  "FPM DN25": 1.7,
+  "SPR DN100": 644.09,
+  "SPR DN150": 140.65,
+  "SPR DN25": 555.9,
+  "SPR DN32": 3375.36,
+  "SPR DN40": 254.45,
+  "SPR DN65": 148.56
+ },
+ "pipe_length_note": "straight pipe incl. branch line assemblies; bends counted as fittings",
+ "fittings": {
+  "Capped Connection (below-ground fire main by others)": 6,
+  "Capped Connection (below-ground ring main by others)": 2,
+  "Elbow": 136,
+  "End Cap": 75,
+  "End Cap (branch line)": 456,
+  "Tee": 368,
+  "Tee (branch line, incl. head outlets)": 1920
+ },
+ "valves_and_accessories": {
+  "Alarm Valve (Wet)": 2,
+  "Alarm Valve Trim (Gong, Gauges, Test)": 2,
+  "Butterfly Valve (Monitored)": 48,
+  "Check Valve": 3,
+  "Drain Valve (Riser Top Vent / Test)": 6,
+  "Flow Switch (Vane)": 36
+ },
+ "supports": {
+  "Floor Pipe Stand": 4,
+  "Pipe Hanger (Rod + Clevis)": 1248,
+  "Riser Bracket (Channel + Clamp)": 36
+ },
+ "supports_skipped_due_to_obstacles": 0,
+ "equipment": {
+  "Fire Pump - Duty (Electric)": 1,
+  "Fire Pump - Standby (Electric)": 1,
+  "Fire Pump Controller (Duty)": 1,
+  "Fire Pump Controller (Standby)": 1,
+  "Jockey Pump": 1,
+  "Jockey Pump Controller": 1,
+  "Sprinkler Water Storage Tank (Sectional)": 1
+ },
+ "routing_decisions": [
+  {
+   "zone": "W",
+   "level": "L01",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "W",
+   "level": "L02",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "W",
+   "level": "L03",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "W",
+   "level": "L04",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "W",
+   "level": "L05",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "W",
+   "level": "L06",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "E",
+   "level": "L01",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "E",
+   "level": "L02",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "E",
+   "level": "L03",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "E",
+   "level": "L04",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "E",
+   "level": "L05",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "E",
+   "level": "L06",
+   "item": "link cross main (x, dz)",
+   "value": [
+    24.15,
+    0.0
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L01",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L02",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L03",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L04",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L05",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L06",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L01",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L02",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L03",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L04",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L05",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SW",
+   "level": "L06",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L01",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L02",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L03",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L04",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L05",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L06",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L01",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L02",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L03",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L04",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L05",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NW",
+   "level": "L06",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L01",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L02",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L03",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L04",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L05",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L06",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L01",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L02",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L03",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L04",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L05",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "SE",
+   "level": "L06",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L01",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L02",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L03",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L04",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L05",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L06",
+   "item": "riser-lane connection y",
+   "value": 9.75,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L01",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L02",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L03",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L04",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L05",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "zone": "NE",
+   "level": "L06",
+   "item": "south spur (x, dy)",
+   "value": [
+    7.95,
+    0.17
+   ],
+   "clash_free": true,
+   "first_hit": null
+  }
+ ],
+ "builders_work_proposed": [
+  {
+   "id": "FBWO-W-L01-00061",
+   "type": "Proposed Opening - L01 Slab (Fire Main)",
+   "level": "L01",
+   "box": [
+    22.84,
+    29.39,
+    -0.35,
+    23.16,
+    29.71,
+    0.05
+   ],
+   "purpose": "DN150 installation main to the below-ground ring main",
+   "host": "L01_SLAB",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "FBWO-W-L01-00069",
+   "type": "Proposed Opening - L01 Slab (Fire Main)",
+   "level": "L01",
+   "box": [
+    23.54,
+    29.39,
+    -0.35,
+    23.86,
+    29.71,
+    0.05
+   ],
+   "purpose": "DN150 installation main to the below-ground ring main",
+   "host": "L01_SLAB",
+   "status": "proposed, awaiting approval"
+  }
+ ],
+ "clash_check": {
+  "scope": "Stage 05 geometry only: mesh intersection against physical objects of Stages 01-04 and between Stage 05 systems; clearances not checked",
+  "stats": {
+   "elements_checked": 4580,
+   "obstacle_objects": 25325,
+   "obstacle_bvh_built": 423,
+   "aabb_pairs_tested": 16060,
+   "internal_pairs_tested": 8613,
+   "seconds": 54.2
+  },
+  "router_tests": 4668,
+  "hard_clashes_existing": 0,
+  "hard_clashes_internal": 0,
+  "penetrations_in_proposed_openings": 2,
+  "existing": [],
+  "internal": [],
+  "penetrations": [
+   {
+    "element": "FPM-W-L01-00058",
+    "type": "Pipe",
+    "level": "L01",
+    "obstacle": "L01_SLAB",
+    "discipline": "S1",
+    "bwo": "FBWO-W-L01-00061"
+   },
+   {
+    "element": "FPM-W-L01-00066",
+    "type": "Pipe",
+    "level": "L01",
+    "obstacle": "L01_SLAB",
+    "discipline": "S1",
+    "bwo": "FBWO-W-L01-00069"
+   }
+  ]
+ },
+ "review_camera": {
+  "name": "CAM_FP_Review",
+  "location": [
+   1.6,
+   31.4,
+   9.65
+  ],
+  "target": [
+   11.5,
+   13.0,
+   11.0
+  ],
+  "lens_mm": 16.0,
+  "active_camera_changed": false
+ },
+ "reserved_zones_used": {
+  "RSV-FP-RISER x4 (Stage 3)": "wing-tip sprinkler risers DN150",
+  "RSV-FP-MAIN x4 (Stage 3)": "floor mains DN100 in the wing ceiling void",
+  "Stage 4 FP reserve in PLB-W / PLB-E": "core sprinkler risers DN150",
+  "Stage 1 high-level openings": "floor feeds (no new opening on floors)"
+ },
+ "open_items_carried": {
+  "stage_03_3": {
+   "hydraulic_trapeze_support_pairs_intersecting": 24,
+   "structural_openings_awaiting_approval": 28,
+   "anchor_details_awaiting_confirmation": 96
+  },
+  "stage_04": {
+   "proposed_openings_awaiting_approval": 18
+  }
+ }
+}
