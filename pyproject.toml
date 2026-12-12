@@ -1,0 +1,29 @@
+[project]
+name = "horizon-business-center"
+version = "0.0.0"
+description = "Conceptual BIM/MEP visualization scripts for Blender (not construction documentation)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# Accepted Stage 01-03.3 scripts are frozen: not linted or reformatted.
+extend-exclude = [
+    "horizon_bc_stage1.py",
+    "horizon_bc_stage2_hvac.py",
+    "horizon_bc_stage3_heating_cooling.py",
+    "horizon_bc_stage3_1_heating_cooling_corrections.py",
+    "horizon_bc_stage3_2_support_gap_corrections.py",
+    "horizon_bc_stage3_3_support_coordination.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
