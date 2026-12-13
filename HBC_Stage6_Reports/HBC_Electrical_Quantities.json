@@ -1,0 +1,818 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "06 Electrical and Cable Trays",
+ "disclaimer": "AI-assisted conceptual visualization model - NOT for construction and not certified. No electrical design calculation; containment sizes, boards and lighting layout are indicative.",
+ "generated": "2026-12-13 07:56:09",
+ "input": {
+  "file": "HORIZON_BC_STAGE_05.blend",
+  "md5": "7335d97d0b924e5c31c6c6c24f8ee70c"
+ },
+ "output": "HORIZON_BC_STAGE_06.blend",
+ "objects_total": 1890,
+ "linked_instances": {
+  "objects": 1890,
+  "unique_meshes": 70,
+  "vertices_total": 80080
+ },
+ "colour": {
+  "all electrical containment": "signal yellow sRGB(255, 196, 0); not used by Stages 01-05"
+ },
+ "count_by_category": {
+  "Builder's Work (Proposed)": 19,
+  "Busbar Trunking": 7,
+  "Cable Tray": 60,
+  "Cable Tray Fitting": 18,
+  "Cable Tray Support": 514,
+  "Electrical Equipment": 12,
+  "Lighting Fixture": 1260
+ },
+ "count_by_system": {
+  "EDB": 7,
+  "EBB": 12,
+  "EBWO": 19,
+  "ELP": 72,
+  "ESUP": 514,
+  "ELV": 6,
+  "ELT": 1260
+ },
+ "count_by_level": {
+  "L01": 318,
+  "L02": 316,
+  "L03": 314,
+  "L04": 314,
+  "L05": 314,
+  "L06": 314
+ },
+ "length_m_by_type": {
+  "Busbar Trunking Run 1600 A (MSB to ELEC riser)": 4.84,
+  "Cable Tray Run (Perforated 300x100)": 911.65,
+  "Rising Busbar Trunking 1600 A": 20.1,
+  "Vertical Cable Ladder 400 (ICT riser)": 23.3,
+  "Vertical Cable Ladder 500 (ELEC riser)": 23.3
+ },
+ "tray_hops_over_services": 30,
+ "fittings": {
+  "Cable Tray Bend 90 (horizontal)": 12,
+  "Cable Tray End Plate": 30,
+  "Cable Tray Riser Bend 45 (hop over services)": 120,
+  "Cable Tray Tee 300": 18
+ },
+ "supports": {
+  "Busbar Wall Bracket": 6,
+  "Cable Tray Trapeze Hanger (2 x M10 + 41x41)": 496,
+  "Riser Bracket (Channel)": 12
+ },
+ "supports_skipped_due_to_obstacles": 18,
+ "equipment": {
+  "Busbar Tap-off Unit 250 A": 5,
+  "Floor Distribution Board (Lighting + Small Power)": 6,
+  "Main LV Switchboard (5 sections, Form 4)": 1
+ },
+ "luminaires_by_level": {
+  "L01": 210,
+  "L02": 210,
+  "L03": 210,
+  "L04": 210,
+  "L05": 210,
+  "L06": 210
+ },
+ "luminaires": {
+  "grid_positions_planned": 1332,
+  "placed": 1260,
+  "omitted": 72,
+  "omitted_reason": "obstacle at the ceiling position after shift up to 1.0 m (first hit object prefix counted)",
+  "omitted_first_hit_by_prefix": {
+   "L01_COL": 10,
+   "L02_COL": 10,
+   "L03_COL": 10,
+   "L04_COL": 10,
+   "L05_COL": 10,
+   "L06_COL": 10,
+   "FP_SprinklerBranchLine": 7,
+   "FP_PipeHangerRodClevis": 3,
+   "HVAC_TrapezeHangersM10+41x41Channel": 2
+  }
+ },
+ "routing_decisions": [
+  {
+   "level": "L01",
+   "item": "W wing lane x",
+   "value": 7.45,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L01",
+   "item": "E wing lane x",
+   "value": 51.35,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L01",
+   "item": "east feed (y, junction x)",
+   "value": [
+    27.1,
+    34.0
+   ],
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L01",
+   "item": "west feed across lift lobby (y)",
+   "value": 34.3,
+   "hops": 2,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L02",
+   "item": "W wing lane x",
+   "value": 7.45,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L02",
+   "item": "E wing lane x",
+   "value": 51.35,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L02",
+   "item": "east feed (y, junction x)",
+   "value": [
+    27.1,
+    34.0
+   ],
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L02",
+   "item": "west feed across lift lobby (y)",
+   "value": 34.3,
+   "hops": 2,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L03",
+   "item": "W wing lane x",
+   "value": 7.45,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L03",
+   "item": "E wing lane x",
+   "value": 51.35,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L03",
+   "item": "east feed (y, junction x)",
+   "value": [
+    27.1,
+    34.0
+   ],
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L03",
+   "item": "west feed across lift lobby (y)",
+   "value": 33.13,
+   "hops": 2,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L04",
+   "item": "W wing lane x",
+   "value": 7.45,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L04",
+   "item": "E wing lane x",
+   "value": 51.35,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L04",
+   "item": "east feed (y, junction x)",
+   "value": [
+    27.1,
+    34.0
+   ],
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L04",
+   "item": "west feed across lift lobby (y)",
+   "value": 33.13,
+   "hops": 2,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L05",
+   "item": "W wing lane x",
+   "value": 7.45,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L05",
+   "item": "E wing lane x",
+   "value": 51.35,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L05",
+   "item": "east feed (y, junction x)",
+   "value": [
+    27.1,
+    34.0
+   ],
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L05",
+   "item": "west feed across lift lobby (y)",
+   "value": 33.13,
+   "hops": 2,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L06",
+   "item": "W wing lane x",
+   "value": 7.45,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L06",
+   "item": "E wing lane x",
+   "value": 51.35,
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L06",
+   "item": "east feed (y, junction x)",
+   "value": [
+    27.1,
+    34.0
+   ],
+   "hops": 1,
+   "clash_free": true,
+   "first_hit": null
+  },
+  {
+   "level": "L06",
+   "item": "west feed across lift lobby (y)",
+   "value": 33.13,
+   "hops": 2,
+   "clash_free": true,
+   "first_hit": null
+  }
+ ],
+ "builders_work_proposed": [
+  {
+   "id": "EBWO-CORE-L01-00003",
+   "type": "Proposed Opening - Core Wall (Busbar)",
+   "level": "L01",
+   "box": [
+    33.4,
+    26.55,
+    2.55,
+    33.8,
+    26.85,
+    2.79
+   ],
+   "purpose": "busbar MSB -> ELEC riser, above the riser door",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L01-00146",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L01",
+   "box": [
+    33.4,
+    26.9,
+    3.515,
+    33.8,
+    27.3,
+    3.715
+   ],
+   "purpose": "300x100 tray ELEC riser -> east link",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L01-00147",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L01",
+   "box": [
+    33.4,
+    34.1,
+    3.515,
+    33.8,
+    34.5,
+    3.715
+   ],
+   "purpose": "300x100 tray east link -> lift lobby",
+   "host": "core east wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L01-00148",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L01",
+   "box": [
+    25.0,
+    34.1,
+    3.515,
+    25.4,
+    34.5,
+    3.715
+   ],
+   "purpose": "300x100 tray lift lobby -> west link",
+   "host": "core west wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L02-00244",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L02",
+   "box": [
+    33.4,
+    26.9,
+    7.415,
+    33.8,
+    27.3,
+    7.615
+   ],
+   "purpose": "300x100 tray ELEC riser -> east link",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L02-00245",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L02",
+   "box": [
+    33.4,
+    34.1,
+    7.415,
+    33.8,
+    34.5,
+    7.615
+   ],
+   "purpose": "300x100 tray east link -> lift lobby",
+   "host": "core east wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L02-00246",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L02",
+   "box": [
+    25.0,
+    34.1,
+    7.415,
+    25.4,
+    34.5,
+    7.615
+   ],
+   "purpose": "300x100 tray lift lobby -> west link",
+   "host": "core west wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L03-00340",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L03",
+   "box": [
+    33.4,
+    26.9,
+    11.315,
+    33.8,
+    27.3,
+    11.515
+   ],
+   "purpose": "300x100 tray ELEC riser -> east link",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L03-00341",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L03",
+   "box": [
+    33.4,
+    32.93,
+    11.315,
+    33.8,
+    33.33,
+    11.515
+   ],
+   "purpose": "300x100 tray east link -> lift lobby",
+   "host": "core east wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L03-00342",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L03",
+   "box": [
+    25.0,
+    32.93,
+    11.315,
+    25.4,
+    33.33,
+    11.515
+   ],
+   "purpose": "300x100 tray lift lobby -> west link",
+   "host": "core west wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L04-00436",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L04",
+   "box": [
+    33.4,
+    26.9,
+    15.215,
+    33.8,
+    27.3,
+    15.415
+   ],
+   "purpose": "300x100 tray ELEC riser -> east link",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L04-00437",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L04",
+   "box": [
+    33.4,
+    32.93,
+    15.215,
+    33.8,
+    33.33,
+    15.415
+   ],
+   "purpose": "300x100 tray east link -> lift lobby",
+   "host": "core east wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L04-00438",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L04",
+   "box": [
+    25.0,
+    32.93,
+    15.215,
+    25.4,
+    33.33,
+    15.415
+   ],
+   "purpose": "300x100 tray lift lobby -> west link",
+   "host": "core west wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L05-00532",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L05",
+   "box": [
+    33.4,
+    26.9,
+    19.115,
+    33.8,
+    27.3,
+    19.315
+   ],
+   "purpose": "300x100 tray ELEC riser -> east link",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L05-00533",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L05",
+   "box": [
+    33.4,
+    32.93,
+    19.115,
+    33.8,
+    33.33,
+    19.315
+   ],
+   "purpose": "300x100 tray east link -> lift lobby",
+   "host": "core east wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L05-00534",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L05",
+   "box": [
+    25.0,
+    32.93,
+    19.115,
+    25.4,
+    33.33,
+    19.315
+   ],
+   "purpose": "300x100 tray lift lobby -> west link",
+   "host": "core west wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L06-00628",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L06",
+   "box": [
+    33.4,
+    26.9,
+    23.015,
+    33.8,
+    27.3,
+    23.215
+   ],
+   "purpose": "300x100 tray ELEC riser -> east link",
+   "host": "core east wall",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L06-00629",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L06",
+   "box": [
+    33.4,
+    32.93,
+    23.015,
+    33.8,
+    33.33,
+    23.215
+   ],
+   "purpose": "300x100 tray east link -> lift lobby",
+   "host": "core east wall (lobby)",
+   "status": "proposed, awaiting approval"
+  },
+  {
+   "id": "EBWO-CORE-L06-00630",
+   "type": "Proposed Opening - Core Wall (Cable Tray)",
+   "level": "L06",
+   "box": [
+    25.0,
+    32.93,
+    23.015,
+    25.4,
+    33.33,
+    23.215
+   ],
+   "purpose": "300x100 tray lift lobby -> west link",
+   "host": "core west wall (lobby)",
+   "status": "proposed, awaiting approval"
+  }
+ ],
+ "clash_check": {
+  "scope": "Stage 06 geometry only: mesh intersection against physical objects of Stages 01-05 and between Stage 06 systems; clearances not checked",
+  "stats": {
+   "elements_checked": 1871,
+   "obstacle_objects": 29905,
+   "obstacle_bvh_built": 173,
+   "aabb_pairs_tested": 6884,
+   "internal_pairs_tested": 868,
+   "seconds": 65.7
+  },
+  "router_tests": 3144,
+  "hard_clashes_existing": 0,
+  "hard_clashes_internal": 0,
+  "penetrations_in_proposed_openings": 19,
+  "existing": [],
+  "internal": [],
+  "penetrations": [
+   {
+    "element": "EBB-CORE-L01-00002",
+    "type": "Busbar Trunking Run 1600 A (MSB to ELEC riser)",
+    "level": "L01",
+    "obstacle": "L01_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L01-00003"
+   },
+   {
+    "element": "ELP-CORE-L01-00051",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L01",
+    "obstacle": "L01_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L01-00146"
+   },
+   {
+    "element": "ELP-CORE-L01-00053",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L01",
+    "obstacle": "L01_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L01-00147"
+   },
+   {
+    "element": "ELP-W-L01-00054",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L01",
+    "obstacle": "L01_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L01-00148"
+   },
+   {
+    "element": "ELP-CORE-L02-00149",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L02",
+    "obstacle": "L02_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L02-00244"
+   },
+   {
+    "element": "ELP-CORE-L02-00151",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L02",
+    "obstacle": "L02_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L02-00245"
+   },
+   {
+    "element": "ELP-W-L02-00152",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L02",
+    "obstacle": "L02_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L02-00246"
+   },
+   {
+    "element": "ELP-CORE-L03-00247",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L03",
+    "obstacle": "L03_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L03-00340"
+   },
+   {
+    "element": "ELP-CORE-L03-00249",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L03",
+    "obstacle": "L03_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L03-00341"
+   },
+   {
+    "element": "ELP-W-L03-00250",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L03",
+    "obstacle": "L03_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L03-00342"
+   },
+   {
+    "element": "ELP-CORE-L04-00343",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L04",
+    "obstacle": "L04_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L04-00436"
+   },
+   {
+    "element": "ELP-CORE-L04-00345",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L04",
+    "obstacle": "L04_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L04-00437"
+   },
+   {
+    "element": "ELP-W-L04-00346",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L04",
+    "obstacle": "L04_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L04-00438"
+   },
+   {
+    "element": "ELP-CORE-L05-00439",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L05",
+    "obstacle": "L05_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L05-00532"
+   },
+   {
+    "element": "ELP-CORE-L05-00441",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L05",
+    "obstacle": "L05_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L05-00533"
+   },
+   {
+    "element": "ELP-W-L05-00442",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L05",
+    "obstacle": "L05_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L05-00534"
+   },
+   {
+    "element": "ELP-CORE-L06-00535",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L06",
+    "obstacle": "L06_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L06-00628"
+   },
+   {
+    "element": "ELP-CORE-L06-00537",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L06",
+    "obstacle": "L06_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L06-00629"
+   },
+   {
+    "element": "ELP-W-L06-00538",
+    "type": "Cable Tray Run (Perforated 300x100)",
+    "level": "L06",
+    "obstacle": "L06_CORE_Walls",
+    "discipline": "S1",
+    "bwo": "EBWO-CORE-L06-00630"
+   }
+  ]
+ },
+ "review_camera": {
+  "name": "CAM_ELEC_Review",
+  "location": [
+   2.6,
+   38.6,
+   10.05
+  ],
+  "target": [
+   11.5,
+   31.5,
+   11.415
+  ],
+  "lens_mm": 18.0,
+  "active_camera_changed": false
+ },
+ "reserved_zones_used": {
+  "RSV-EL-TRAY x4 (Stage 3)": "wing tray lanes along the band x 7.5-7.9 (+ mirror); actual tray axis per level in routing_decisions",
+  "Core ELEC riser (Stage 1)": "rising busbar, vertical ladder, floor boards",
+  "Core ICT riser (Stage 1)": "vertical LV / data ladder"
+ },
+ "open_items_carried": {
+  "stage_03_3": {
+   "hydraulic_trapeze_support_pairs_intersecting": 24,
+   "structural_openings_awaiting_approval": 28,
+   "anchor_details_awaiting_confirmation": 96
+  },
+  "stage_04": {
+   "proposed_openings_awaiting_approval": 18
+  },
+  "stage_05": {
+   "proposed_L01_slab_openings_awaiting_approval": 2
+  }
+ }
+}
