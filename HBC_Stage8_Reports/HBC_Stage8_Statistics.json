@@ -1,0 +1,952 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "08 Verified statistics for animation",
+ "disclaimer": "AI-assisted conceptual visualization model - NOT for construction and not certified. Values are model quantities for a presentation, not a bill of quantities.",
+ "generated": "2026-12-13 09:19:28",
+ "source_model": {
+  "file": "HORIZON_BC_STAGE_07.blend",
+  "md5": "17d57bd6bf20ae966f574a4563977fa5",
+  "opened_read_only": true,
+  "saved": false
+ },
+ "sources_embedded_text_blocks": [
+  "HBC_HVAC_Quantities.json",
+  "HBC_HVAC_Corrections.json",
+  "HBC_S33_HeatingCooling_Quantities.json",
+  "HBC_S33_HeatingCooling_Corrections.json",
+  "HBC_Plumbing_Quantities.json",
+  "HBC_FireProtection_Quantities.json",
+  "HBC_Electrical_Quantities.json",
+  "HBC_DesignData.json"
+ ],
+ "repo_copies_identical": {
+  "HBC_HeatingCooling_Quantities.json": true,
+  "HBC_HeatingCooling_Corrections.json": true,
+  "HBC_Stage4_Reports/HBC_Plumbing_Quantities.json": true,
+  "HBC_Stage5_Reports/HBC_FireProtection_Quantities.json": {
+   "identical": false,
+   "differing_top_level_keys": [
+    "sprinkler_heads"
+   ]
+  },
+  "HBC_Stage6_Reports/HBC_Electrical_Quantities.json": true
+ },
+ "definitions": {
+  "active": "objects with a Stage 07 visibility group other than HELPERS: superseded REV objects, issue markers, builder's-work proposals and cutters, reserved zones, cameras and route curves are excluded; visibility presets do not matter",
+  "blender_objects": "datablocks in the model",
+  "shared_meshes": "unique mesh datablocks behind them",
+  "engineering_elements": "active MEP objects with their own element ID, excluding non-engineering context (Stage 04 IPS boxing panels)",
+  "lengths": "straight-run centrelines from element records; fittings counted as items",
+  "status": "VERIFIED = record equals the one-pass model value; DOCUMENTED = taken from the coordination records; SOURCE_ONLY / DISCREPANCY are not published"
+ },
+ "building": [
+  {
+   "key": "floors",
+   "label": "Floors (above ground, occupied)",
+   "raw_value": 6,
+   "unit": "floors",
+   "display_value": "6",
+   "display_unit": "floors",
+   "source": "HBC_DesignData.json levels",
+   "model_value": 6,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "gfa",
+   "label": "Gross floor area",
+   "raw_value": 16938.2,
+   "unit": "m2",
+   "display_value": "16,938",
+   "display_unit": "m²",
+   "source": "HBC_DesignData.json gfa_total_m2",
+   "model_value": 16938.24,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "gross slab outline: 2823.04 m2 per floor (footprint grid rectangles + 0.4 m slab edge) x 6 floors; shafts, cores and stairs not deducted"
+  },
+  {
+   "key": "floor_slab_area_net",
+   "label": "Net floor slab area (cores, shafts, stairs deducted)",
+   "raw_value": 15308.16,
+   "unit": "m2",
+   "display_value": "15,308",
+   "display_unit": "m²",
+   "source": "measured from the top faces of the L01-L06 slab meshes",
+   "model_value": 15308.16,
+   "status": "MEASURED_FROM_MODEL",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "per floor {'L01': 2551.36, 'L02': 2551.36, 'L03': 2551.36, 'L04': 2551.36, 'L05': 2551.36, 'L06': 2551.36}"
+  }
+ ],
+ "network_lengths": [
+  {
+   "key": "pipe_hydronic",
+   "label": "Heating and chilled water pipework",
+   "raw_value": 9961.06,
+   "unit": "m",
+   "display_value": "10.0",
+   "display_unit": "km",
+   "source": "HBC_S33_HeatingCooling_Quantities.json summary (REV8)",
+   "model_value": 9962.17,
+   "status": "VERIFIED_AT_DISPLAY_PRECISION",
+   "publish": true,
+   "publish_raw_value": false,
+   "note": "heating 5045.2 m, chilled water 4915.86 m; model value from HYD_Path polylines; difference record - model by system: {\"CHWF\": -0.41, \"CHWR\": -0.31, \"HWF\": -0.1, \"HWR\": -0.29, \"PHWF\": -0.01}"
+  },
+  {
+   "key": "pipe_plumbing",
+   "label": "Plumbing and drainage pipework",
+   "raw_value": 788.1,
+   "unit": "m",
+   "display_value": "788",
+   "display_unit": "m",
+   "source": "HBC_Plumbing_Quantities.json pipe_length_m_by_system",
+   "model_value": 788.11,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "by system: SAN 153.7, MCW 58.47, DCW 189.65, DHW 158.55, DHWR 129.81, RW 97.92"
+  },
+  {
+   "key": "pipe_fire",
+   "label": "Fire protection pipework",
+   "raw_value": 5133.11,
+   "unit": "m",
+   "display_value": "5,133",
+   "display_unit": "m",
+   "source": "HBC_FireProtection_Quantities.json pipe_length_m_by_system_dn",
+   "model_value": 5133.1,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "sprinkler pipework incl. branch-line assemblies (each counted once) + pump-room pipework; fittings not measured; 13.69 m on other FP categories not added"
+  },
+  {
+   "key": "pipe_total",
+   "label": "Total pipework",
+   "raw_value": 15882.27,
+   "unit": "m",
+   "display_value": "15.9",
+   "display_unit": "km",
+   "source": "sum of the three pipework records",
+   "model_value": 15883.38,
+   "status": "VERIFIED_AT_DISPLAY_PRECISION",
+   "publish": true,
+   "publish_raw_value": false
+  },
+  {
+   "key": "duct_hvac",
+   "label": "HVAC ductwork (straight)",
+   "raw_value": 3305.25,
+   "unit": "m",
+   "display_value": "3.3",
+   "display_unit": "km",
+   "source": "HBC_HVAC_Quantities.json duct_length_m total_straight_duct (Stage 2.1 REV1)",
+   "model_value": 3305.25,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "supply 2503.08 m, return 802.17 m; fittings centreline excluded"
+  },
+  {
+   "key": "cable_tray",
+   "label": "Cable tray (perforated 300x100)",
+   "raw_value": 911.65,
+   "unit": "m",
+   "display_value": "912",
+   "display_unit": "m",
+   "source": "HBC_Electrical_Quantities.json length_m_by_type",
+   "model_value": 911.65,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "horizontal tray runs, centreline incl. 30 hop rises; runs stop at the faces of the 18 tees (tees not measured); vertical ladders and busbar listed separately"
+  },
+  {
+   "key": "cable_ladder",
+   "label": "Vertical cable ladders (risers)",
+   "raw_value": 46.6,
+   "unit": "m",
+   "display_value": "47",
+   "display_unit": "m",
+   "source": "HBC_Electrical_Quantities.json length_m_by_type",
+   "model_value": 46.6,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "busbar",
+   "label": "Busbar trunking",
+   "raw_value": 24.94,
+   "unit": "m",
+   "display_value": "25",
+   "display_unit": "m",
+   "source": "HBC_Electrical_Quantities.json length_m_by_type",
+   "model_value": 24.94,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "network_total",
+   "label": "Combined MEP network",
+   "raw_value": 20170.71,
+   "unit": "m",
+   "display_value": "20.2",
+   "display_unit": "km",
+   "source": "pipework + straight ductwork + cable trays, ladders and busbar",
+   "model_value": 20171.81,
+   "status": "VERIFIED_AT_DISPLAY_PRECISION",
+   "publish": true,
+   "publish_raw_value": false,
+   "note": "straight-run centrelines; fittings counted as items, not lengths"
+  }
+ ],
+ "counts": [
+  {
+   "key": "sprinklers",
+   "label": "Sprinkler heads",
+   "raw_value": 1632,
+   "unit": "pcs",
+   "display_value": "1,632",
+   "display_unit": "pcs",
+   "source": "HBC_FireProtection_Quantities.json sprinkler_heads.placed",
+   "model_value": 1632,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "96 planned grid positions omitted (obstacles) - not modelled"
+  },
+  {
+   "key": "led_luminaires",
+   "label": "LED luminaires",
+   "raw_value": 1260,
+   "unit": "pcs",
+   "display_value": "1,260",
+   "display_unit": "pcs",
+   "source": "HBC_Electrical_Quantities.json luminaires.placed",
+   "model_value": 1260,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "72 grid positions omitted (obstacles) - not modelled"
+  },
+  {
+   "key": "fan_coil_units",
+   "label": "Fan coil units",
+   "raw_value": 216,
+   "unit": "pcs",
+   "display_value": "216",
+   "display_unit": "pcs",
+   "source": "HBC_S33_HeatingCooling_Quantities.json summary",
+   "model_value": 216,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "vav_boxes",
+   "label": "VAV terminal units",
+   "raw_value": 336,
+   "unit": "pcs",
+   "display_value": "336",
+   "display_unit": "pcs",
+   "source": "HBC_HVAC_Quantities.json element_counts",
+   "model_value": 336,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "air_terminals",
+   "label": "Air terminals (diffusers and grilles)",
+   "raw_value": 804,
+   "unit": "pcs",
+   "display_value": "804",
+   "display_unit": "pcs",
+   "source": "HBC_HVAC_Quantities.json element_counts",
+   "model_value": 804,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "sanitary_fixtures",
+   "label": "Sanitary fixtures",
+   "raw_value": 126,
+   "unit": "pcs",
+   "display_value": "126",
+   "display_unit": "pcs",
+   "source": "HBC_Plumbing_Quantities.json fixtures_total",
+   "model_value": 126,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "12 vanity counters share the Plumbing Fixture category and are not counted as fixtures"
+  }
+ ],
+ "equipment_by_category": [
+  {
+   "key": "eq_ahu",
+   "label": "Air handling units",
+   "raw_value": 2,
+   "unit": "pcs",
+   "display_value": "2",
+   "display_unit": "pcs",
+   "source": "HBC_HVAC_Quantities.json element_counts",
+   "model_value": 2,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "eq_hydronic_plant",
+   "label": "Hydronic plant (chillers, boilers, heat exchangers, pumps, vessels)",
+   "raw_value": 36,
+   "unit": "pcs",
+   "display_value": "36",
+   "display_unit": "pcs",
+   "source": "HBC_S33_HeatingCooling_Quantities.json summary",
+   "model_value": 36,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "eq_fcu",
+   "label": "Fan coil units",
+   "raw_value": 216,
+   "unit": "pcs",
+   "display_value": "216",
+   "display_unit": "pcs",
+   "source": "HBC_S33_HeatingCooling_Quantities.json summary",
+   "model_value": 216,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "eq_vav",
+   "label": "VAV terminal units",
+   "raw_value": 336,
+   "unit": "pcs",
+   "display_value": "336",
+   "display_unit": "pcs",
+   "source": "HBC_HVAC_Quantities.json element_counts",
+   "model_value": 336,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "eq_plumbing_plant",
+   "label": "Plumbing plant (tanks, boosters, water heaters)",
+   "raw_value": 8,
+   "unit": "pcs",
+   "display_value": "8",
+   "display_unit": "pcs",
+   "source": "HBC_Plumbing_Quantities.json count_by_category",
+   "model_value": 8,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "eq_fire_pump_set",
+   "label": "Fire pump set (pumps, controllers, tank)",
+   "raw_value": 7,
+   "unit": "pcs",
+   "display_value": "7",
+   "display_unit": "pcs",
+   "source": "HBC_FireProtection_Quantities.json equipment",
+   "model_value": 7,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "eq_lv_distribution",
+   "label": "LV switchboard, distribution boards, tap-offs",
+   "raw_value": 12,
+   "unit": "pcs",
+   "display_value": "12",
+   "display_unit": "pcs",
+   "source": "HBC_Electrical_Quantities.json equipment",
+   "model_value": 12,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  }
+ ],
+ "elements_by_system": [
+  {
+   "key": "elements_hvac",
+   "label": "HVAC (air) elements",
+   "raw_value": 3370,
+   "unit": "pcs",
+   "display_value": "3,370",
+   "display_unit": "pcs",
+   "source": "stage record minus builder's work, reserved zones and non-engineering context",
+   "model_value": 3370,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "Blender objects 3370, shared meshes 3370"
+  },
+  {
+   "key": "elements_hydronic",
+   "label": "Heating and cooling (hydronic) elements",
+   "raw_value": 17858,
+   "unit": "pcs",
+   "display_value": "17,858",
+   "display_unit": "pcs",
+   "source": "stage record minus builder's work, reserved zones and non-engineering context",
+   "model_value": 17858,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "Blender objects 17858, shared meshes 17858"
+  },
+  {
+   "key": "elements_plumbing",
+   "label": "Plumbing and drainage elements",
+   "raw_value": 2926,
+   "unit": "pcs",
+   "display_value": "2,926",
+   "display_unit": "pcs",
+   "source": "stage record minus builder's work, reserved zones and non-engineering context",
+   "model_value": 2926,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "Blender objects 2938, shared meshes 1248"
+  },
+  {
+   "key": "elements_fire",
+   "label": "Fire protection elements",
+   "raw_value": 4580,
+   "unit": "pcs",
+   "display_value": "4,580",
+   "display_unit": "pcs",
+   "source": "stage record minus builder's work, reserved zones and non-engineering context",
+   "model_value": 4580,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "Blender objects 4580, shared meshes 908"
+  },
+  {
+   "key": "elements_electrical",
+   "label": "Electrical elements",
+   "raw_value": 1871,
+   "unit": "pcs",
+   "display_value": "1,871",
+   "display_unit": "pcs",
+   "source": "stage record minus builder's work, reserved zones and non-engineering context",
+   "model_value": 1871,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "Blender objects 1871, shared meshes 68"
+  },
+  {
+   "key": "elements_total",
+   "label": "MEP engineering elements",
+   "raw_value": 30605,
+   "unit": "pcs",
+   "display_value": "30,605",
+   "display_unit": "pcs",
+   "source": "sum of the system records",
+   "model_value": 30605,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true,
+   "note": "one element = one BIM record with its own ID; HVAC trapeze hangers / riser brackets and HYD packer sets are merged records (see definitions)"
+  }
+ ],
+ "elements_by_level": {
+  "MEP_HVAC": {
+   "L01": 550,
+   "L02": 556,
+   "L03": 557,
+   "L04": 556,
+   "L05": 556,
+   "L06": 566,
+   "RF": 29
+  },
+  "MEP_HYDRONIC": {
+   "L01": 2868,
+   "L02": 2824,
+   "L03": 2812,
+   "L04": 2804,
+   "L05": 2820,
+   "L06": 2812,
+   "RF": 918
+  },
+  "MEP_PLUMBING": {
+   "L01": 474,
+   "L02": 438,
+   "L03": 438,
+   "L04": 440,
+   "L05": 438,
+   "L06": 466,
+   "RF": 232
+  },
+  "MEP_FIRE": {
+   "L01": 838,
+   "L02": 746,
+   "L03": 746,
+   "L04": 746,
+   "L05": 746,
+   "L06": 758
+  },
+  "MEP_ELECTRICAL": {
+   "L01": 314,
+   "L02": 313,
+   "L03": 311,
+   "L04": 311,
+   "L05": 311,
+   "L06": 311
+  }
+ },
+ "architecture_objects_active": {
+  "ARCH_FOUNDATIONS": 149,
+  "ARCH_COLUMNS": 324,
+  "ARCH_SLABS": 12,
+  "ARCH_CORES": 96,
+  "ARCH_FACADE": 13,
+  "ARCH_EXT_WALLS": 6,
+  "ARCH_BEAMS": 450,
+  "ARCH_ROOF": 111,
+  "ARCH_SITE": 1
+ },
+ "issues": {
+  "issue_records": {
+   "HVAC": 14,
+   "HYD": 203,
+   "total": 217
+  },
+  "issue_records_by_status_HYD": {
+   "RESOLVED": 188,
+   "RESOLVED_PENDING_STRUCTURAL_APPROVAL": 14,
+   "UNRESOLVED": 1
+  },
+  "unique_issues_after_dedup": 165,
+  "dedup_key": "HVAC: rule + network; HYD: rule + level + wing + subject (re-detections in later revisions merged)",
+  "unique_issues_by_status": {
+   "RESOLVED": 150,
+   "RESOLVED_PENDING_STRUCTURAL_APPROVAL": 14,
+   "UNRESOLVED": 1
+  },
+  "unique_issues_resolved": 150
+ },
+ "physical_clashes": {
+  "definition": "physical clash = hard mesh intersection: HYD rule H3 with clash HARD, HYD rule H11 (support vs support), HVAC clash-rule findings without measured clearance; one count per unique element pair",
+  "documented_findings_total": 8102,
+  "physical_findings": 524,
+  "engineering_remark_findings": 7578,
+  "engineering_remarks_by_rule": [
+   {
+    "system": "HVAC",
+    "rule": "V1",
+    "name": "Duct air velocity",
+    "findings": 6
+   },
+   {
+    "system": "HVAC",
+    "rule": "V2",
+    "name": "Supply diffuser to return grille spacing",
+    "findings": 132
+   },
+   {
+    "system": "HYD",
+    "rule": "H1",
+    "name": "Pipe velocity",
+    "findings": 182
+   },
+   {
+    "system": "HYD",
+    "rule": "H10",
+    "name": "Support load path",
+    "findings": 5686
+   },
+   {
+    "system": "HYD",
+    "rule": "H3",
+    "name": "Clash / clearance",
+    "findings": 62
+   },
+   {
+    "system": "HYD",
+    "rule": "H7",
+    "name": "Support spacing",
+    "findings": 1308
+   },
+   {
+    "system": "HYD",
+    "rule": "H9",
+    "name": "Venting and draining",
+    "findings": 202
+   }
+  ],
+  "unique_physical_pairs": 524,
+  "pairs_by_status_and_final_model_check": [
+   {
+    "status": "RESOLVED",
+    "check": "element replaced (not active in the final model)",
+    "pairs": 18
+   },
+   {
+    "status": "RESOLVED",
+    "check": "no overlap",
+    "pairs": 370
+   },
+   {
+    "status": "RESOLVED_PENDING_STRUCTURAL_APPROVAL",
+    "check": "not re-tested (penetration through a proposed opening)",
+    "pairs": 112
+   },
+   {
+    "status": "UNRESOLVED",
+    "check": "overlap present",
+    "pairs": 24
+   }
+  ],
+  "resolved_verified": 388,
+  "resolved_but_overlap_in_final_model": [],
+  "awaiting_structural_approval": 112,
+  "open_unresolved": 24,
+  "open_unresolved_overlap_confirmed": 24,
+  "stages_04_06_final_checks": {
+   "stage_04": {
+    "hard_clashes_existing": 0,
+    "hard_clashes_internal": 0,
+    "penetrations_in_proposed_openings": 38
+   },
+   "stage_05": {
+    "hard_clashes_existing": 0,
+    "hard_clashes_internal": 0,
+    "penetrations_in_proposed_openings": 2
+   },
+   "stage_06": {
+    "hard_clashes_existing": 0,
+    "hard_clashes_internal": 0,
+    "penetrations_in_proposed_openings": 19
+   }
+  },
+  "note": "Stages 04-06 kept no pre-correction clash records, so their in-run fixes are not counted. Zero remaining clashes is not claimed: open pairs and proposed openings awaiting approval remain."
+ },
+ "clash_counters": [
+  {
+   "key": "issues_unique",
+   "label": "Coordination issues documented (unique)",
+   "raw_value": 165,
+   "unit": "pcs",
+   "display_value": "165",
+   "display_unit": "pcs",
+   "source": "HBC_HVAC_Corrections.json + HBC_S33_HeatingCooling_Corrections.json issues (deduplicated)",
+   "model_value": null,
+   "status": "DOCUMENTED",
+   "publish": true,
+   "publish_raw_value": false
+  },
+  {
+   "key": "issues_resolved",
+   "label": "Coordination issues resolved (unique)",
+   "raw_value": 150,
+   "unit": "pcs",
+   "display_value": "150",
+   "display_unit": "pcs",
+   "source": "same, status RESOLVED for every record of the issue",
+   "model_value": null,
+   "status": "DOCUMENTED",
+   "publish": true,
+   "publish_raw_value": false
+  },
+  {
+   "key": "clashes_detected",
+   "label": "Physical clashes detected (unique pairs)",
+   "raw_value": 524,
+   "unit": "pcs",
+   "display_value": "524",
+   "display_unit": "pcs",
+   "source": "HVAC + HYD clash findings, one per element pair",
+   "model_value": null,
+   "status": "DOCUMENTED",
+   "publish": true,
+   "publish_raw_value": false
+  },
+  {
+   "key": "clashes_resolved",
+   "label": "Physical clashes resolved",
+   "raw_value": 388,
+   "unit": "pcs",
+   "display_value": "388",
+   "display_unit": "pcs",
+   "source": "resolved pairs re-tested on the final meshes: no overlap or element replaced",
+   "model_value": 388,
+   "status": "VERIFIED",
+   "publish": true,
+   "publish_raw_value": true
+  },
+  {
+   "key": "clashes_awaiting_approval",
+   "label": "Penetrations awaiting structural approval",
+   "raw_value": 171,
+   "unit": "pcs",
+   "display_value": "171",
+   "display_unit": "pcs",
+   "source": "HYD H3 pairs through proposed openings + Stage 04-06 penetrations through proposed openings",
+   "model_value": null,
+   "status": "DOCUMENTED",
+   "publish": true,
+   "publish_raw_value": false
+  },
+  {
+   "key": "clashes_open",
+   "label": "Open physical clashes (support pairs)",
+   "raw_value": 24,
+   "unit": "pcs",
+   "display_value": "24",
+   "display_unit": "pcs",
+   "source": "HYD H11 unresolved pairs",
+   "model_value": 24,
+   "status": "VERIFIED",
+   "publish": false,
+   "publish_raw_value": true,
+   "note": "shown only as an open item, never as a headline"
+  }
+ ],
+ "discrepancies": [
+  {
+   "metric": "pipe_hydronic",
+   "record": 9961.06,
+   "model": 9962.17,
+   "status": "VERIFIED_AT_DISPLAY_PRECISION"
+  },
+  {
+   "metric": "pipe_total",
+   "record": 15882.27,
+   "model": 15883.38,
+   "status": "VERIFIED_AT_DISPLAY_PRECISION"
+  },
+  {
+   "metric": "network_total",
+   "record": 20170.71,
+   "model": 20171.81,
+   "status": "VERIFIED_AT_DISPLAY_PRECISION"
+  },
+  {
+   "metric": "hydronic summary categories",
+   "record": 17870,
+   "model": 17858,
+   "note": "category subtotals in the Stage 3.3 summary exceed its element total; model category counts used: {\"Mechanical Equipment\": 252, \"Pipe Accessory\": 2330, \"Pipe Support\": 1986, \"Pipe Fitting\": 4356, \"Pipe\": 7116, \"Support Packer Set\": 1818}"
+  }
+ ],
+ "animation": {
+  "element_counters": [
+   {
+    "key": "elements_hvac",
+    "label": "HVAC (air)",
+    "value": 3370,
+    "display": "3,370"
+   },
+   {
+    "key": "elements_hydronic",
+    "label": "Heating and cooling (hydronic)",
+    "value": 17858,
+    "display": "17,858"
+   },
+   {
+    "key": "elements_plumbing",
+    "label": "Plumbing and drainage",
+    "value": 2926,
+    "display": "2,926"
+   },
+   {
+    "key": "elements_fire",
+    "label": "Fire protection",
+    "value": 4580,
+    "display": "4,580"
+   },
+   {
+    "key": "elements_electrical",
+    "label": "Electrical",
+    "value": 1871,
+    "display": "1,871"
+   },
+   {
+    "key": "elements_total",
+    "label": "MEP engineering",
+    "value": 30605,
+    "display": "30,605"
+   }
+  ],
+  "network_counters": [
+   {
+    "key": "pipe_hydronic",
+    "label": "Heating and chilled water pipework",
+    "value": 9961.06,
+    "display": "10.0",
+    "unit": "km"
+   },
+   {
+    "key": "pipe_plumbing",
+    "label": "Plumbing and drainage pipework",
+    "value": 788.1,
+    "display": "788",
+    "unit": "m"
+   },
+   {
+    "key": "pipe_fire",
+    "label": "Fire protection pipework",
+    "value": 5133.11,
+    "display": "5,133",
+    "unit": "m"
+   },
+   {
+    "key": "pipe_total",
+    "label": "Total pipework",
+    "value": 15882.27,
+    "display": "15.9",
+    "unit": "km"
+   },
+   {
+    "key": "duct_hvac",
+    "label": "HVAC ductwork (straight)",
+    "value": 3305.25,
+    "display": "3.3",
+    "unit": "km"
+   },
+   {
+    "key": "cable_tray",
+    "label": "Cable tray (perforated 300x100)",
+    "value": 911.65,
+    "display": "912",
+    "unit": "m"
+   },
+   {
+    "key": "cable_ladder",
+    "label": "Vertical cable ladders (risers)",
+    "value": 46.6,
+    "display": "47",
+    "unit": "m"
+   },
+   {
+    "key": "busbar",
+    "label": "Busbar trunking",
+    "value": 24.94,
+    "display": "25",
+    "unit": "m"
+   },
+   {
+    "key": "network_total",
+    "label": "Combined MEP network",
+    "value": 20170.71,
+    "display": "20.2",
+    "unit": "km"
+   }
+  ],
+  "clash_counters": [
+   {
+    "key": "issues_unique",
+    "label": "Coordination issues documented (unique)",
+    "value": 165
+   },
+   {
+    "key": "issues_resolved",
+    "label": "Coordination issues resolved (unique)",
+    "value": 150
+   },
+   {
+    "key": "clashes_detected",
+    "label": "Physical clashes detected (unique pairs)",
+    "value": 524
+   },
+   {
+    "key": "clashes_resolved",
+    "label": "Physical clashes resolved",
+    "value": 388
+   },
+   {
+    "key": "clashes_awaiting_approval",
+    "label": "Penetrations awaiting structural approval",
+    "value": 171
+   }
+  ],
+  "open_items_line": "Open: 24 support intersections, 171 openings awaiting approval",
+  "final_overlay": [
+   {
+    "key": "network_total",
+    "label": "MEP NETWORKS",
+    "value": "20.2",
+    "unit": "km",
+    "raw_value": 20170.71,
+    "status": "VERIFIED_AT_DISPLAY_PRECISION"
+   },
+   {
+    "key": "elements_total",
+    "label": "MEP ELEMENTS",
+    "value": "30,605",
+    "unit": "pcs",
+    "raw_value": 30605,
+    "status": "VERIFIED"
+   },
+   {
+    "key": "sprinklers",
+    "label": "SPRINKLER HEADS",
+    "value": "1,632",
+    "unit": "pcs",
+    "raw_value": 1632,
+    "status": "VERIFIED"
+   },
+   {
+    "key": "led_luminaires",
+    "label": "LED LUMINAIRES",
+    "value": "1,260",
+    "unit": "pcs",
+    "raw_value": 1260,
+    "status": "VERIFIED"
+   },
+   {
+    "key": "clashes_resolved",
+    "label": "CLASHES RESOLVED",
+    "value": "388",
+    "unit": "pcs",
+    "raw_value": 388,
+    "status": "VERIFIED"
+   },
+   {
+    "key": "gfa",
+    "label": "FLOOR AREA",
+    "value": "16,938",
+    "unit": "m²",
+    "raw_value": 16938.2,
+    "status": "VERIFIED"
+   },
+   {
+    "key": "floors",
+    "label": "FLOORS",
+    "value": "6",
+    "unit": "floors",
+    "raw_value": 6,
+    "status": "VERIFIED"
+   }
+  ]
+ },
+ "carried_open_items": {
+  "stage_03_3": {
+   "hydraulic_trapeze_support_pairs_intersecting": 24,
+   "structural_openings_awaiting_approval": 28,
+   "anchor_details_awaiting_confirmation": 96
+  },
+  "stage_04": 18,
+  "stage_05": 2,
+  "stage_06": 19
+ }
+}
