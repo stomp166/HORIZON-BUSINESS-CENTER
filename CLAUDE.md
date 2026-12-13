@@ -25,6 +25,14 @@ The project exists only for a beautiful, professional 40-second BIM/MEP animatio
 - Keep stable IDs, actual quantities and real before/after correction data for animation. Do not fabricate statistics.
 - Save a new stage .blend, Python script, updated relevant JSON and concise report. Keep large .blend files, ZIPs and renders outside Git. For each task, summarize deliverables, checks actually run and open issues. Stop at the requested stage.
 
+## CONTINUOUS CINEMATIC MOTION (permanent; Stage 09.3 through final delivery)
+The whole 40 s animation (60 fps, 2400 frames) must read as ONE continuous cinematic shot:
+2D drawing generation → coordination review → 2D-to-3D transformation → approach MEP networks → descend beneath them → interior flythrough → exit between the H wings → reveal all six floors → final building presentation.
+- No visible cuts, abrupt or visible camera switches, sudden jumps in camera position/rotation, focal length or zoom, sudden acceleration/braking, artificial pauses between stages, or duplicated/interpolated frames.
+- Carry camera position, orientation, velocity, acceleration and apparent scale across every stage boundary; use interpolation with continuous first and second derivatives where practical. A camera change (e.g. ortho → perspective) is allowed only as a pixel-matched handover (long-lens perspective matched to the ortho view) that the viewer cannot see.
+- Annotations, labels, counters, issue markers, architectural layers and MEP systems appear/disappear progressively (fades, progressive reveals, continuous geometric transitions); no instantaneous visibility changes, popping, flicker, or sudden lighting/background changes. Keep 2D/3D spatial alignment throughout the transformation.
+- QC for every stage: render overlap previews covering ≥1 s before and after each boundary, inspect them at normal and 0.25x speed, and check frame-to-frame camera displacement, rotation, zoom, acceleration and visibility/pixel changes. Fix visible discontinuities before delivery.
+
 ## Current baseline
 Stage 03.3 is accepted for visualization only. Use HORIZON_BC_STAGE_03_3.blend as input; its actual path must be provided or located locally. Do not run Stage 03.4. Preserve open items: 24 intersecting pairs of hydraulic trapeze supports, 28 proposed structural openings awaiting approval, and 96 anchor details awaiting confirmation. Stage 03.3 was not independently rerun. Do not imply construction readiness.
 

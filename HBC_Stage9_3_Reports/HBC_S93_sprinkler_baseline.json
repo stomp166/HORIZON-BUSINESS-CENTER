@@ -1,0 +1,23 @@
+{
+ "note": "09.2 REV2 network graph (corner-vertex junctions), same camera as 09.3",
+ "sprinklers": {
+  "heads": 272,
+  "heads_on_drawn_pipe": 272,
+  "premature_heads": 2,
+  "late_heads_over_1s": 91,
+  "max_frames_before_pipe": 47.0,
+  "head_after_pipe_frames": {
+   "p10": -0.3,
+   "p50": 33.0,
+   "p90": 144.1
+  },
+  "rule": "premature = head starts more than 3 frames before the drawn tip of a fire run (>= 2.0 m, spine faces of DWG_FIRE) within 0.8 m reaches it; late = more than 1 s after"
+ },
+ "graph_edges": {
+  "parent": 2658,
+  "touch": 1594,
+  "terminal": 1,
+  "host": 233
+ },
+ "mep_finish_frame": 470.6
+}
