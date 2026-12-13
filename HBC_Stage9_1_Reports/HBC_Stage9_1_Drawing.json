@@ -1,0 +1,670 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "09.1 Technical 2D drawing preparation (L03)",
+ "disclaimer": "AI-assisted conceptual BIM/MEP visualization - NOT for construction and not certified. The drawing is a presentation plan generated from the visualization model.",
+ "generated": "2026-12-13 10:02:15",
+ "input": {
+  "file": "HORIZON_BC_STAGE_07.blend",
+  "md5": "17d57bd6bf20ae966f574a4563977fa5",
+  "opened_read_only": true
+ },
+ "output": "HORIZON_BC_STAGE_09_1.blend",
+ "method": {
+  "plane": "flat geometry in z = 8.410 (L03 FFL + 0.01) at true model XY; orientation and centre of CAM_S7_01_PLAN_TOP_L03",
+  "architecture": "mesh section of the L03 columns, cores and facade at z = 9.614; slab edge and voids from the L03 slab at z = 8.349; lifts / stairs / shafts by design data",
+  "mep": "HYD and HVAC from the element paths stored on the objects, Stage 04 pipes from the record paths, fittings / FP / EL from the objects' world bounding boxes; supports, hangers and packers not drawn",
+  "grid_dimensions": "grid lines where design grid values coincide with L03 column centres; chains measure column-grid spacing and the slab outline",
+  "flow_arrows": "network parent chain: flow / supply away from the source, return toward the source",
+  "text": "arial.ttf converted to triangles and merged into the layer meshes (no live text objects, no font file stored)",
+  "reveal": "per-face attribute reveal_t (0..1 per layer) + geometry-nodes modifier HBC_Reveal (group HBC_DWG_Reveal, input Progress, keyframeable); elem_idx -> HBC_Stage9_1_DrawingIndex.json",
+  "reveal_keyframe_path": "modifiers[\"HBC_Reveal\"].properties.inputs.Socket_1.value"
+ },
+ "source_camera": {
+  "name": "CAM_S7_01_PLAN_TOP_L03",
+  "center_xy": [
+   29.4,
+   33.6
+  ],
+  "rotation_deg": [
+   0.0,
+   -0.0,
+   -90.0
+  ],
+  "ortho_scale": 115.17
+ },
+ "cameras": [
+  {
+   "name": "CAM_S91_DWG_FULL",
+   "ortho_scale": 145.78,
+   "center_xy": [
+    31.7,
+    33.089
+   ],
+   "purpose": "full sheet 16:9"
+  },
+  {
+   "name": "CAM_S91_DWG_DETAIL",
+   "ortho_scale": 32.0,
+   "center_xy": [
+    8.6,
+    51.6
+   ],
+   "purpose": "dense-area close-up",
+   "window_weight": 718.7
+  }
+ ],
+ "sheet": {
+  "frame_uv": [
+   -72.38,
+   -38.7,
+   73.4,
+   43.3
+  ],
+  "width_m": 145.78,
+  "height_m": 82.0,
+  "metres_per_pixel_1920": 0.0759,
+  "plan_zone_uv": [
+   -43.9,
+   -35.1,
+   39.3,
+   39.7
+  ],
+  "right_panel_uv": [
+   42.3,
+   -35.1,
+   69.8,
+   39.7
+  ],
+  "counters_zone_uv": [
+   -68.78,
+   -35.1,
+   -46.9,
+   39.7
+  ],
+  "counters_zone_frame_fraction": [
+   0.0247,
+   0.0439,
+   0.1748,
+   0.9561
+  ],
+  "counters_zone_object": "S91_COUNTERS_ZONE (empty, not rendered)",
+  "uv_to_world": "x = CX + v, y = CY - u (u right, v up in the plan camera image)"
+ },
+ "text_cap_height_px_1080p": {
+  "main_tags": 10.0,
+  "dimensions": 9.0,
+  "grid_bubbles": 13.8,
+  "legend": 9.5,
+  "title": 23.7,
+  "detail_tags_in_detail_camera": 14.7
+ },
+ "layers": {
+  "SHEET": {
+   "object": "DWG_SHEET",
+   "faces": 11710,
+   "source_elements": 0,
+   "materials": [
+    "DWG_PAPER",
+    "DWG_INK",
+    "DWG_INK_GREY"
+   ]
+  },
+  "LEGEND": {
+   "object": "DWG_LEGEND",
+   "faces": 16274,
+   "source_elements": 0,
+   "materials": [
+    "DWG_INK",
+    "DWG_SA_FILL",
+    "DWG_SA",
+    "DWG_RA_FILL",
+    "DWG_RA",
+    "DWG_TERM_FILL",
+    "DWG_HWF",
+    "DWG_HWR",
+    "DWG_CHWF",
+    "DWG_CHWR",
+    "DWG_FCU_LINE",
+    "DWG_DCW",
+    "DWG_DHW",
+    "DWG_DHWR",
+    "DWG_SAN",
+    "DWG_RW",
+    "DWG_SPR",
+    "DWG_ELP",
+    "DWG_ELP_LINE",
+    "DWG_LED_FILL",
+    "DWG_LED_LINE",
+    "DWG_COL_POCHE",
+    "DWG_ARCH_LINE",
+    "DWG_GRID"
+   ]
+  },
+  "GRID": {
+   "object": "DWG_GRID",
+   "faces": 3438,
+   "source_elements": 0,
+   "materials": [
+    "DWG_GRID",
+    "DWG_MASK",
+    "DWG_GRID_RING",
+    "DWG_INK"
+   ]
+  },
+  "DIMENSIONS": {
+   "object": "DWG_DIMENSIONS",
+   "faces": 5583,
+   "source_elements": 0,
+   "materials": [
+    "DWG_DIM"
+   ]
+  },
+  "ARCH": {
+   "object": "DWG_ARCH",
+   "faces": 3150,
+   "source_elements": 0,
+   "materials": [
+    "DWG_COL_POCHE",
+    "DWG_ARCH_LINE",
+    "DWG_WALL_POCHE",
+    "DWG_GLASS_LINE",
+    "DWG_SLAB_EDGE",
+    "DWG_STAIR",
+    "DWG_VOID"
+   ]
+  },
+  "HVAC": {
+   "object": "DWG_HVAC",
+   "faces": 2804,
+   "source_elements": 526,
+   "materials": [
+    "DWG_TERM_FILL",
+    "DWG_SA",
+    "DWG_RA_FILL",
+    "DWG_RA",
+    "DWG_SA_FILL"
+   ]
+  },
+  "HEATING": {
+   "object": "DWG_HEATING",
+   "faces": 1780,
+   "source_elements": 1048,
+   "materials": [
+    "DWG_HWR",
+    "DWG_HWF"
+   ]
+  },
+  "COOLING": {
+   "object": "DWG_COOLING",
+   "faces": 1800,
+   "source_elements": 1076,
+   "materials": [
+    "DWG_CHWR",
+    "DWG_CHWF"
+   ]
+  },
+  "FCU": {
+   "object": "DWG_FCU",
+   "faces": 216,
+   "source_elements": 36,
+   "materials": [
+    "DWG_TERM_FILL",
+    "DWG_FCU_LINE"
+   ]
+  },
+  "COLD_WATER": {
+   "object": "DWG_COLD_WATER",
+   "faces": 233,
+   "source_elements": 163,
+   "materials": [
+    "DWG_DCW"
+   ]
+  },
+  "HOT_WATER": {
+   "object": "DWG_HOT_WATER",
+   "faces": 137,
+   "source_elements": 75,
+   "materials": [
+    "DWG_DHW"
+   ]
+  },
+  "RECIRCULATION": {
+   "object": "DWG_RECIRCULATION",
+   "faces": 106,
+   "source_elements": 40,
+   "materials": [
+    "DWG_DHWR"
+   ]
+  },
+  "DRAINAGE": {
+   "object": "DWG_DRAINAGE",
+   "faces": 129,
+   "source_elements": 99,
+   "materials": [
+    "DWG_SAN"
+   ]
+  },
+  "RAINWATER": {
+   "object": "DWG_RAINWATER",
+   "faces": 68,
+   "source_elements": 8,
+   "materials": [
+    "DWG_RW"
+   ]
+  },
+  "SANITARY": {
+   "object": "DWG_SANITARY",
+   "faces": 480,
+   "source_elements": 23,
+   "materials": [
+    "DWG_FIX_LINE"
+   ]
+  },
+  "FIRE": {
+   "object": "DWG_FIRE",
+   "faces": 4738,
+   "source_elements": 532,
+   "materials": [
+    "DWG_SPR"
+   ]
+  },
+  "ELECTRICAL": {
+   "object": "DWG_ELECTRICAL",
+   "faces": 4345,
+   "source_elements": 16,
+   "materials": [
+    "DWG_ELP",
+    "DWG_ELP_LINE",
+    "DWG_INK"
+   ]
+  },
+  "LIGHTING": {
+   "object": "DWG_LIGHTING",
+   "faces": 1050,
+   "source_elements": 210,
+   "materials": [
+    "DWG_LED_FILL",
+    "DWG_LED_LINE"
+   ]
+  },
+  "ANNO_MAIN": {
+   "object": "DWG_ANNO_MAIN",
+   "faces": 11354,
+   "source_elements": 0,
+   "materials": [
+    "DWG_MASK",
+    "DWG_SA",
+    "DWG_LEADER",
+    "DWG_RA",
+    "DWG_HWF",
+    "DWG_CHWF",
+    "DWG_SPR",
+    "DWG_ELP_LINE",
+    "DWG_INK"
+   ]
+  },
+  "ANNO_DETAIL": {
+   "object": "DWG_ANNO_DETAIL",
+   "faces": 8996,
+   "source_elements": 0,
+   "materials": [
+    "DWG_MASK",
+    "DWG_INK_GREY",
+    "DWG_HWF",
+    "DWG_LEADER",
+    "DWG_HWR",
+    "DWG_CHWF",
+    "DWG_CHWR",
+    "DWG_SA",
+    "DWG_RA",
+    "DWG_SPR",
+    "DWG_INK",
+    "DWG_ELP_LINE"
+   ]
+  }
+ },
+ "modes": {
+  "DRAWING_2D": [
+   "SHEET",
+   "LEGEND",
+   "GRID",
+   "DIMENSIONS",
+   "ARCH",
+   "HVAC",
+   "HEATING",
+   "COOLING",
+   "FCU",
+   "COLD_WATER",
+   "HOT_WATER",
+   "RECIRCULATION",
+   "DRAINAGE",
+   "RAINWATER",
+   "SANITARY",
+   "FIRE",
+   "ELECTRICAL",
+   "LIGHTING",
+   "ANNO_MAIN"
+  ],
+  "DETAIL": [
+   "SHEET",
+   "GRID",
+   "DIMENSIONS",
+   "ARCH",
+   "HVAC",
+   "HEATING",
+   "COOLING",
+   "FCU",
+   "COLD_WATER",
+   "HOT_WATER",
+   "RECIRCULATION",
+   "DRAINAGE",
+   "RAINWATER",
+   "SANITARY",
+   "FIRE",
+   "ELECTRICAL",
+   "LIGHTING",
+   "ANNO_DETAIL"
+  ],
+  "ARCH_ONLY": [
+   "SHEET",
+   "GRID",
+   "DIMENSIONS",
+   "ARCH"
+  ],
+  "MODEL_3D": []
+ },
+ "colours": {
+  "SA": {
+   "hex": "#3c90e5",
+   "source": "HVAC_SupplyAir_Duct"
+  },
+  "RA": {
+   "hex": "#95cbf3",
+   "source": "HVAC_ReturnAir_Duct"
+  },
+  "HWF": {
+   "hex": "#c0540c",
+   "source": "HYD_LTHW_Flow_Pipe"
+  },
+  "HWR": {
+   "hex": "#c8813d",
+   "source": "HYD_LTHW_Return_Pipe"
+  },
+  "CHWF": {
+   "hex": "#531e87",
+   "source": "HYD_CHW_Flow_Pipe"
+  },
+  "CHWR": {
+   "hex": "#7d56ab",
+   "source": "HYD_CHW_Return_Pipe"
+  },
+  "DCW": {
+   "hex": "#00aabe",
+   "source": "PLB_DCW_Insulated"
+  },
+  "DHW": {
+   "hex": "#cc2078",
+   "source": "PLB_DHW_Insulated"
+  },
+  "DHWR": {
+   "hex": "#f286c0",
+   "source": "PLB_DHWR_Insulated"
+  },
+  "SAN": {
+   "hex": "#7c522e",
+   "source": "PLB_SAN_Pipe"
+  },
+  "RW": {
+   "hex": "#307e3a",
+   "source": "PLB_RW_Pipe"
+  },
+  "SPR": {
+   "hex": "#c4161c",
+   "source": "FP_SPR_Pipe"
+  },
+  "ELP": {
+   "hex": "#ffc400",
+   "source": "EL_Tray_Yellow"
+  },
+  "PAPER": {
+   "hex": "#ffffff",
+   "source": "drawing neutral"
+  },
+  "MASK": {
+   "hex": "#ffffff",
+   "source": "drawing neutral"
+  },
+  "INK": {
+   "hex": "#262626",
+   "source": "drawing neutral"
+  },
+  "INK_GREY": {
+   "hex": "#6e6e6e",
+   "source": "drawing neutral"
+  },
+  "GRID": {
+   "hex": "#a9a9a9",
+   "source": "drawing neutral"
+  },
+  "GRID_RING": {
+   "hex": "#666666",
+   "source": "drawing neutral"
+  },
+  "DIM": {
+   "hex": "#4d4d4d",
+   "source": "drawing neutral"
+  },
+  "COL_POCHE": {
+   "hex": "#a6a6a6",
+   "source": "drawing neutral"
+  },
+  "WALL_POCHE": {
+   "hex": "#c9c9c9",
+   "source": "drawing neutral"
+  },
+  "ARCH_LINE": {
+   "hex": "#595959",
+   "source": "drawing neutral"
+  },
+  "GLASS_FILL": {
+   "hex": "#d3dde3",
+   "source": "drawing neutral"
+  },
+  "GLASS_LINE": {
+   "hex": "#8696a2",
+   "source": "drawing neutral"
+  },
+  "SLAB_EDGE": {
+   "hex": "#6b6b6b",
+   "source": "drawing neutral"
+  },
+  "VOID": {
+   "hex": "#9e9e9e",
+   "source": "drawing neutral"
+  },
+  "STAIR": {
+   "hex": "#8a8a8a",
+   "source": "drawing neutral"
+  },
+  "TERM_FILL": {
+   "hex": "#ffffff",
+   "source": "drawing neutral"
+  },
+  "FCU_LINE": {
+   "hex": "#3b3b3b",
+   "source": "drawing neutral"
+  },
+  "FIX_LINE": {
+   "hex": "#5a5a5a",
+   "source": "drawing neutral"
+  },
+  "LED_FILL": {
+   "hex": "#ffffff",
+   "source": "drawing neutral"
+  },
+  "LED_LINE": {
+   "hex": "#6a6a6a",
+   "source": "drawing neutral"
+  },
+  "LEADER": {
+   "hex": "#3a3a3a",
+   "source": "drawing neutral"
+  },
+  "SA_FILL": {
+   "hex": "#c4def7",
+   "source": "drawing neutral"
+  },
+  "RA_FILL": {
+   "hex": "#dff0fc",
+   "source": "drawing neutral"
+  },
+  "ELP_LINE": {
+   "hex": "#8c6c00",
+   "source": "drawing neutral"
+  }
+ },
+ "grid": {
+  "x": {
+   "1": 0.0,
+   "2": 8.4,
+   "3": 16.8,
+   "4": 25.2,
+   "5": 33.6,
+   "6": 42.0,
+   "7": 50.4,
+   "8": 58.8
+  },
+  "y": {
+   "A": 0.0,
+   "B": 8.4,
+   "C": 16.8,
+   "D": 25.2,
+   "E": 33.6,
+   "F": 42.0,
+   "G": 50.4,
+   "H": 58.8,
+   "J": 67.2
+  },
+  "column_centres_x": [
+   0.0,
+   8.4,
+   16.8,
+   42.0,
+   50.4,
+   58.8
+  ],
+  "column_centres_y": [
+   0.0,
+   8.4,
+   16.8,
+   25.2,
+   33.6,
+   42.0,
+   50.4,
+   58.8,
+   67.2
+  ],
+  "grid_lines_with_l03_columns": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "J"
+  ],
+  "every_column_on_grid": true
+ },
+ "dimensions_mm": [
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  68000,
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  8400,
+  59600
+ ],
+ "slab_voids": {
+  "stair": 4,
+  "lift_from_design_data": 6,
+  "stair_from_design_data": 2
+ },
+ "arch_fills_skipped_by_area_check": 2,
+ "labels": {
+  "main": 18,
+  "detail": 19,
+  "flow_arrows": 12
+ },
+ "checks": {
+  "faces_outside_frame": 0,
+  "faces_in_counters_zone": 0,
+  "elements_off_their_3d_footprint": 0,
+  "off_footprint_ids": [],
+  "main_annotation_overlaps": 0,
+  "detail_label_overlaps": 0,
+  "reveal_test_heating_faces": {
+   "progress_1": 1780,
+   "progress_0_5": 144,
+   "ok": true
+  }
+ },
+ "model_preserved": {
+  "objects_before": 33256,
+  "objects_after": 33279,
+  "materials_before": 128,
+  "materials_after": 165,
+  "existing_cameras_kept": true,
+  "new_cameras": [
+   "CAM_S91_DWG_DETAIL",
+   "CAM_S91_DWG_FULL"
+  ],
+  "scene_camera_before": "CAM_HYD_Building",
+  "saved_mode": "DRAWING_2D"
+ },
+ "stage8_statistics": {
+  "text_block": "HBC_Stage8_Statistics.json",
+  "use": "Stage 09.2 counters in the counters zone"
+ },
+ "previews": [
+  "HBC_S91_01_full_drawing.png",
+  "HBC_S91_02_detail_closeup.png",
+  "HBC_S91_03_architecture_only.png"
+ ],
+ "known_limitations": [
+  "Project north assumed = model +Y (no survey orientation in the data).",
+  "Plan shows L03 only; ceilings, partitions, doors and furniture are not modelled.",
+  "Pipe and duct line widths are drawing weights, not scaled diameters (ducts at true width).",
+  "Detail tags are sized for the close-up camera and hidden in the full-sheet view.",
+  "Supports, hangers, packers and small accessories (air vents, drains) are not drawn."
+ ],
+ "open_items_carried": {
+  "stage_03_3": {
+   "hydraulic_trapeze_support_pairs_intersecting": 24,
+   "structural_openings_awaiting_approval": 28,
+   "anchor_details_awaiting_confirmation": 96
+  },
+  "stage_04": 18,
+  "stage_05": 2,
+  "stage_06": 19
+ }
+}
