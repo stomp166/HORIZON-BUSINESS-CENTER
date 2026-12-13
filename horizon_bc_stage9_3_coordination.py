@@ -1,33 +1,28 @@
-"""HORIZON BUSINESS CENTER - Stage 09.3: BIM coordination review and continuous 2D-to-3D transition (L03).
+"""HORIZON BUSINESS CENTER - Stage 09.3 REV2: coordination review, 2D-to-3D transition and descent into L03.
 
-Opens HORIZON_BC_STAGE_09_1.blend read-only, rebuilds the approved Stage 09.2 REV2 opening (frames 1-600) with the
-09.3 refinements and continues the same shot to frame 1020 (60 fps master timeline of 2400 frames):
+Opens HORIZON_BC_STAGE_09_1.blend read-only, rebuilds the approved Stage 09.2 REV2 opening with the 09.3 refinements
+and continues the same shot to frame 1020 (60 fps master timeline of 2400 frames):
 
-* Part A (frames 1-600): junction-accurate network graph - a branch, fitting or sprinkler head starts when the drawn
-  route of its run reaches it, measured on the run's centre line (09.2 used the corner vertices of the run, so a head
-  in the middle of a long pipe appeared when the pipe started); more technical annotation along the close-up flight
-  (the Stage 09.1 detail tags and two more detail windows made with the 09.1 tag functions, typed in after their
-  networks, faded out during the pull-back); MEP line colours darken slightly during the pull-back; the camera comes
-  to rest on the full sheet and keeps a slow push-in instead of a hold.
-* Part B (frames 601-840): coordination review of the documented L03 clash / clearance findings of the Stage 03
-  correction records: issue circles at the recorded coordinates appear in detection order, genuinely resolved ones
-  turn green in revision order, findings awaiting structural approval turn amber, open ones stay red; screen-fixed
-  status panel with live counters; BEFORE/AFTER callouts S3-ISS-038 and S3-ISS-039 (S33-A029 is a roof support and
-  is not shown on L03).
-* Part C (frames 841-1020): progressive fades of panel, annotations, grid, legend, sheet and title block; at frame
-  875, when only plan-level content is visible, the orthographic camera hands over to a perspective camera matched
-  at the plan plane (pixel-identical, same zoom rate); the paper dissolves, the camera tilts into perspective along
-  the Stage 07 route R1 and the real L03 structure and MEP networks rise from the slab to their modelled height.
+* 1-540 (0-9 s): drawing generation; junction-accurate sprinkler timing, extra detail tags, line contrast ramp; the
+  pull-back reaches the full sheet at 9 s and turns into a push-in without a hold.
+* 541-690 (9-11.5 s): coordination review of the documented L03 clash / clearance findings of the Stage 03 correction
+  records (circles at the recorded coordinates, resolved ones turn green, pending amber, open red; live counters;
+  two short BEFORE/AFTER callouts); the camera keeps pushing in toward the west wing.
+* 691-840 (11.5-14 s): panel, markers, annotations, sheet and paper fade; at frame 700 the orthographic camera hands
+  over to a pixel-matched perspective camera; the plan tilts while the real L03 structure and networks rise.
+* 841-930 (14-15.5 s): approach toward the exposed networks of the west wing, accelerating and descending.
+* 931-1020 (15.5-17 s): descent beneath the services through the open west bay D-E, level flight under the
+  supply-air main between the column lines; forward velocity kept for Stage 09.4.
 
-3D model geometry, materials and IDs are not changed: L03 objects get a hide_render key and a rise parent whose
-scale is exactly 1 outside frames 861-999.
+3D geometry and IDs are not changed: L03 objects get a hide_render key and a rise parent; presentation colours,
+lights and an L03 section top are set in the REV2 file only.
 
 Build:
     blender -b HORIZON_BC_STAGE_09_1.blend --python-exit-code 1 -P horizon_bc_stage9_3_coordination.py -- \
         [--out PATH] [--reports DIR] [--no-fix --no-save]
 Local preview of the saved file (nothing is saved):
-    blender -b HORIZON_BC_STAGE_09_3.blend --python-exit-code 1 -P horizon_bc_stage9_3_coordination.py -- \
-        --render DIR [--samples N] [--bench] [--frames A B]
+    blender -b HORIZON_BC_STAGE_09_3_REV2.blend --python-exit-code 1 -P horizon_bc_stage9_3_coordination.py -- \
+        --render DIR [--samples N] [--bench] [--frames A B] [--draft]
 """
 
 import contextlib
@@ -56,31 +51,43 @@ s91, p4, p5 = s92.s91, s92.p4, s92.p5
 # =============================================================================
 # 0. CONSTANTS
 # =============================================================================
-STAGE = "9.3"
+STAGE = "9.3 REV2"
 FPS, RES, PROJECT_END = s92.FPS, s92.RES, s92.PROJECT_END
-F_A1, F_B0, F_B1, F_C0, F_C1 = s92.F_END, 601, 840, 841, 1020
-F_H, F_REVEAL = 875, 861          # ortho -> perspective handover; 3D model enabled (collapsed under the paper)
+F_K = s92.F_END                   # last frame keyed by the rebuilt 09.2 opening (its own frame range)
+F_A1, F_B0, F_B1, F_C0, F_C1 = 540, 541, 690, 691, 1020   # drawing | coordination | 2D-to-3D | approach + descent
+F_D0, F_E0 = 841, 931             # approach toward the MEP networks; descent beneath them and entry
+F_H, F_REVEAL = 700, 712          # ortho -> perspective handover; 3D model enabled (collapsed under the paper)
 COLL, CAM3D = "S93_COORDINATION", "CAM_S93_3D"
-REPORT_DIR, TXT_J = "HBC_Stage9_3_Reports", "HBC_Stage9_3_Coordination.json"
+REPORT_DIR, TXT_J = "HBC_Stage9_3_Reports", "HBC_Stage9_3_REV2_Coordination.json"
 BASELINE_J = "HBC_S93_sprinkler_baseline.json"
-DEFAULT_OUT = os.path.join("..", "HBC_Stage9_3_Deliverables", "HORIZON_BC_STAGE_09_3.blend")
-MP4, CONTACT = "HBC_S93_preview_1920x1080_60fps.mp4", "HBC_S93_contact_sheet.png"
-STILL_S = [1, 3, 5, 8, 10, 11, 12, 13, 14, 15, 16, 17]
-CLIPS = [("B1_f600", 540, 660), ("B2_f840", 780, 900), ("B3_f875_handover", 815, 935)]
+DEFAULT_OUT = os.path.join("..", "HBC_Stage9_3_Deliverables", "HORIZON_BC_STAGE_09_3_REV2.blend")
+MP4, CONTACT = "HBC_S93_REV2_preview_1920x1080_60fps.mp4", "HBC_S93_REV2_contact_sheet_11-17s.png"
+STILL_S = [11, 12, 13, 14, 15, 15.5, 16, 16.5, 17]
+CLIPS = [("B1_f541", 480, 600), ("B2_f691_handover", 640, 760), ("B3_f841", 780, 900), ("B4_f931", 870, 990)]
+SLOW = ("descent", 900, 1020)     # 0.25x clip of the approach end and the descent
 CORR = "HBC_HeatingCooling_Corrections.json"
 CLASH_RULES = ("H3", "H11")       # clash / clearance, coinciding supports (hard clash)
 DISCLAIMER = ("AI-assisted conceptual BIM/MEP visualization - NOT for construction and not certified. Coordination "
               "markers show documented Stage 03 correction records of level L03; they are not a new clash check.")
 
 # ---- camera (orthographic part: sheet uv centre + log ortho width; perspective part: target, distance, tilt, yaw) --
-T_PEAK, T_B = 9.5, 14.0           # s: full sheet reached at rest; frame 841
-O_B_RATIO, O_H = 0.96, 132.0      # ortho width at T_B (x full sheet), at the handover (m)
-DLOG_B, DLOG_H = -0.012, -0.12    # zoom rate (log width / s) at T_B and at the handover
+T_PEAK, A_PEAK = 9.0, -0.22       # s: full sheet (zoom turns from pull-back to push-in; log-width accel / s^2)
+O_H, DLOG_H, ACC_H = 114.0, -0.20, -0.30   # ortho width (m), zoom rate (log / s) and its accel at the handover
+C_H_UV = (0.8, -1.2)              # sheet uv of the view centre at the handover (push-in drifts toward the west wing)
 Z_PLANE = 8.42                    # plan content: paper 8.406 ... annotations 8.432
 LENS, SENSOR = 35.0, 36.0
-R1_END = ((-28.0, 6.0, 52.0), (20.0, 26.0, 9.5))  # Stage 07 route R1 end = R2 start (camera, look-at), checked clear
-R2_NEXT = ((-6.0, -16.0, 26.0), (8.0, 10.0, 11.0))
-END_V = {"target_m_s": 2.0, "log_dist_per_s": -0.10, "tilt_deg_s": 4.0, "yaw_deg_s": 6.0}
+# perspective knots after the handover (frame, camera, look-at); refined Stage 07 R2 idea: descend outside the open
+# edge of L03 and enter beneath the ceiling services. Entry through the open west bay D-E (columns D-1 / E-1, x = 0)
+# under the supply-air main (y 28.2-29.2, z 11.26-11.58), so the heading stays the plan's screen-up (+x): no turn.
+PKNOTS = [(840, (-20.0, 26.5, 33.0), (20.0, 31.0, 9.6)),     # tilted overview of L03 from the west, slow
+          (930, (-10.0, 27.6, 17.5), (8.5, 27.5, 10.8)),     # approach: accelerating down toward the west edge
+          (980, (-0.8, 27.3, 10.45), (13.2, 27.3, 11.4)),    # entry under the services at the slab edge
+          (1020, (6.2, 27.3, 10.30), (20.2, 27.3, 11.3))]    # inside, 1.4 m beside the supply-air main
+KNOT_SPEED = {840: 5.0, 930: 16.0, 980: 13.0}               # camera speed (m/s) at the knots: slow overview, dive
+LOGD_RATE_840 = -0.20             # zoom-in rate (log / s) of the orbit part where it hands over to the flight path
+END_V = 6.5                       # m/s forward (+x) at frame 1020, continued by Stage 09.4
+CLIP_START = 0.05
+CLEAR_R = 0.6                     # camera clearance radius checked against the visible L03 geometry (m)
 
 # ---- Part A ---------------------------------------------------------------------------------------------------------
 DETAIL_EXTRA = [(0.0, -2.6), (12.0, 15.6)]  # sheet uv centres of two more 09.1-style detail windows (core, N wing)
@@ -88,9 +95,10 @@ TAG_DELAY, TAG_LAST = 12.0, 400.0           # frames after the networks around a
 DETAIL_FADE = (430, 480)
 CONTRAST_RAMP, LINE_K, FILL_K = (440, 540), 0.72, 0.88
 NO_RAMP = {"DWG_INK", "DWG_INK_GREY", "DWG_MASK", "DWG_PAPER", "DWG_LEADER", "DWG_LED_FILL"}
+LAB_FADE = (522, 542)                       # 09.2 discipline labels still visible fade out
 
 # ---- Part B ---------------------------------------------------------------------------------------------------------
-APPEAR, RESOLVE, PENDING_F, OPEN_F = (622, 706), (715, 800), 802, 812
+APPEAR, RESOLVE, PENDING_F, OPEN_F = (548, 596), (600, 646), 650, 658
 MK_POP, MK_TURN, CLUSTER_M = 10, 8, 2.5
 RUN_MIN, HEAD_TOL, EARLY_TOL = 2.0, 0.8, 3.0  # sprinkler check: runs >= 2 m, head within 0.8 m; the head
 # circle starts when the tip touches its edge (up to ~1 frame before the tip reaches its centre)
@@ -99,30 +107,42 @@ MK_COL = {"RESOLVED": "#16a34a", "PENDING": "#f59e0b", "OPEN": "#e3262e"}
 UI_COL = {"S93_UI_BG": "#161b21", "S93_UI_TEXT": "#ffffff", "S93_UI_TEXT2": "#c9d2da", "S93_UI_TEXT3": "#8d99a5",
           "S93_UI_RED": "#ff5a5f", "S93_UI_GREEN": "#3ddc84", "S93_UI_AMBER": "#fbbf24"}
 PX0, PY0, PAD = s92.PANEL_X0, s92.PANEL_Y0, s92.PANEL_PAD
-PANEL_IN, PANEL_OUT, NOTE_X = (620, 638), (841, 868), (PENDING_F, PENDING_F + 16)
+PANEL_IN, PANEL_OUT, NOTE_X = (540, 556), (680, 697), (PENDING_F, PENDING_F + 16)
 # (id, issue, documented action kind, keyword of the issue title, short clash text, short action text)
-CALLOUTS = [("BA-1", "S3-ISS-038", "hop", "rectangular duct", "PIPEWORK vs RECTANGULAR DUCT",
-             "PIPE BUNDLES RAISED OVER THE DUCTS"),
-            ("BA-2", "S3-ISS-039", "fcu_shift", "diffuser", "FCU vs 4-WAY CEILING DIFFUSER",
-             "FCUs SHIFTED 0.35 m ALONG THEIR STRIP")]
-CALL_OUT, CALL_CAP = (820, 838), (0.90, 0.68)
+CALLOUTS = [("BA-1", "S3-ISS-038", "hop", "rectangular duct", "PIPES vs DUCT", "PIPES RAISED OVER DUCTS"),
+            ("BA-2", "S3-ISS-039", "fcu_shift", "diffuser", "FCU vs DIFFUSER", "FCUs SHIFTED 0.35 m")]
+CALL_OUT, CALL_CAP = (682, 698), (0.95, 0.78)
 
 # ---- Part C ---------------------------------------------------------------------------------------------------------
-FADES = OrderedDict([("S92_HUD_PANEL", (602, 620)), ("S92_HUD_COUNTER", (602, 620)),
-                     ("DWG_ANNO_MAIN", (841, 880)), ("DWG_LEGEND", (846, 886)), ("DWG_DIMENSIONS", (846, 886)),
-                     ("DWG_GRID", (852, 892)), ("DWG_SHEET", (848, 890)), (s92.SHEET_ADD, (848, 890)),
-                     ("DWG_ARCH", (935, 990))] + [("DWG_" + n, (900, 950)) for n in s92.MEP])
-MARKER_OUT, PAPER = (841, 870), (880, 935)
+FADES = OrderedDict([("S92_HUD_PANEL", (526, 544)), ("S92_HUD_COUNTER", (526, 544)),
+                     ("DWG_ANNO_MAIN", (688, 718)), ("DWG_LEGEND", (690, 720)), ("DWG_DIMENSIONS", (690, 720)),
+                     ("DWG_GRID", (694, 726)), ("DWG_SHEET", (690, 722)), (s92.SHEET_ADD, (690, 722)),
+                     ("DWG_ARCH", (760, 800))] + [("DWG_" + n, (740, 780)) for n in s92.MEP])
+MARKER_OUT, PAPER = (688, 712), (716, 756)
 REVEAL_GROUPS = ("ARCH_SLABS", "ARCH_COLUMNS", "ARCH_CORES", "MEP_HVAC", "MEP_HYDRONIC", "MEP_PLUMBING", "MEP_FIRE",
                  "MEP_ELECTRICAL")
 SKIP_COLL = ("SUPERSEDED", "ISSUE", "MARKER")
-RISE = OrderedDict([("STRUCTURE", (("ARCH_COLUMNS", "ARCH_CORES"), 892, 945)), ("HVAC", (("MEP_HVAC",), 900, 962)),
-                    ("HYDRONIC", (("MEP_HYDRONIC",), 908, 970)), ("PLUMBING", (("MEP_PLUMBING",), 916, 978)),
-                    ("FIRE", (("MEP_FIRE",), 924, 986)), ("ELECTRICAL", (("MEP_ELECTRICAL",), 932, 994))])
+MULTI_STOREY_M = 6.0              # an object taller than this spans several storeys (e.g. L02-L06 riser brackets):
+#                                   kept hidden in the L03-only shot, where its other-level parts would float
+Z_SECTION = 12.40                 # L03 section top (L04 slab soffit 12.35): parts above are clipped in the material
+Z_ROD = 11.78                     # hanger rods above the services layer are cut here (no L04 soffit is shown)
+SUPPORT_KEYS = ("Hanger", "Support", "Bracket", "Rod", "SUP-", "ESUP", "Clevis", "Trapeze")
+RISE = OrderedDict([("STRUCTURE", (("ARCH_COLUMNS", "ARCH_CORES"), 722, 768)), ("HVAC", (("MEP_HVAC",), 728, 778)),
+                    ("HYDRONIC", (("MEP_HYDRONIC",), 734, 784)), ("PLUMBING", (("MEP_PLUMBING",), 740, 790)),
+                    ("FIRE", (("MEP_FIRE",), 746, 796)), ("ELECTRICAL", (("MEP_ELECTRICAL",), 752, 802))])
 Z_PIVOT, S0 = 8.38, 0.0005        # inside the L03 slab (8.15-8.40): collapsed geometry is hidden by slab and paper
 BACKDROP = (0.80, 0.812, 0.83)    # camera-ray background (linear) - bright neutral grey, hidden behind the paper
+# 3D presentation (REV2 file only; materials are presentation, geometry untouched): (material, linear base colour)
+LOOK = [("HVAC_SupplyAir_Duct", (0.010, 0.085, 0.82)), ("HVAC_SupplyAir_Flange", (0.006, 0.045, 0.50)),
+        ("HVAC_ReturnAir_Duct", (0.09, 0.32, 0.92)), ("HVAC_ReturnAir_Flange", (0.05, 0.19, 0.62)),
+        ("HBC_Concrete_Structure", (0.80, 0.80, 0.79)), ("HBC_Concrete_Core", (0.76, 0.76, 0.75)),
+        ("HBC_Concrete_Slab", (0.86, 0.86, 0.85)), ("HBC_Concrete_Stair", (0.78, 0.78, 0.77)),
+        ("HBC_Blockwork_ShaftWall", (0.82, 0.81, 0.78))]
+LIGHTS = {"LIGHT_Sun_Key": (1.75, 0.22), "LIGHT_Sun_Fill": (0.7, 0.40)}  # strength, angle (rad): softer shadows
+WORLD_AMBIENT = 0.75              # world background strength (was 0.4): lifts the shadow side
 MARKERS = [("S93_COORDINATION", F_B0), ("S93_RESOLVE", RESOLVE[0]), ("S93_TRANSITION", F_C0),
-           ("S93_3D_HANDOVER", F_H), ("S93_END", F_C1), ("S94_START", F_C1 + 1)]
+           ("S93_3D_HANDOVER", F_H), ("S93_APPROACH", F_D0), ("S93_DESCENT", F_E0), ("S93_END", F_C1),
+           ("S94_START", F_C1 + 1)]
 
 CTX, ORIG = {}, {}
 
@@ -169,13 +189,14 @@ def zoom_knots(full_o):
                    [math.log(z[1]) for z in s92.CAM_ZOOM] + [math.log(full_o)])
     tz, h = s92.CAM_ZOOM[-1][0], 1e-3
     y0, y1, y2 = (float(lz(tz - k * h)) for k in (0, 1, 2))
-    knots = [(tz, y0, (y0 - y1) / h, (y0 - 2 * y1 + y2) / (h * h)), (T_PEAK, math.log(full_o), 0.0, 0.0),
-             (T_B, math.log(O_B_RATIO * full_o), DLOG_B, 0.0), (float(t_of(F_H)), math.log(O_H), DLOG_H, 0.0)]
+    knots = [(tz, y0, (y0 - y1) / h, (y0 - 2 * y1 + y2) / (h * h)), (T_PEAK, math.log(full_o), 0.0, A_PEAK),
+             (float(t_of(F_H)), math.log(O_H), DLOG_H, ACC_H)]
     return lz, knots
 
 
 def cam_uvo(frames, full_uv, full_o):
-    """Per frame: sheet-uv centre and ortho width. Identical to 09.2 REV2 up to 7.1 s (zoom) / 7.7 s (centre)."""
+    """Per frame: sheet-uv centre and ortho width. Identical to 09.2 REV2 up to 7.1 s (zoom) / 7.7 s (centre); the
+    pull-back turns into the push-in at T_PEAK without a hold (zoom rate crosses zero with a finite acceleration)."""
     t = t_of(frames)
     ts = [p[0] for p in s92.CAM_PATH]
     fu = s92.clamped_spline(ts, [p[1][0] for p in s92.CAM_PATH])
@@ -194,7 +215,7 @@ def cam_uvo(frames, full_uv, full_o):
     u = np.where(pull, ue + (full_uv[0] - ue) * g, u)
     v = np.where(pull, ve + (full_uv[1] - ve) * g, v)
     q = np.clip((lf - lo) / (lf - lh), 0.0, 1.0)
-    gq = 2 * q - q * q                           # push-in: view stays inside the sheet, arrives at rest at bc
+    gq = 2 * q - q * q                           # push-in: view stays inside the sheet, centre arrives at C_H_UV
     bc = CTX["bc_uv"]
     after = t > T_PEAK
     u = np.where(after, full_uv[0] + (bc[0] - full_uv[0]) * gq, u)
@@ -203,34 +224,111 @@ def cam_uvo(frames, full_uv, full_o):
 
 
 def camera_series_93(frames, full_uv, full_o):
-    CTX["bc_uv"] = tuple(float(c) for c in s91.w2s(*CTX["bc_w"]))  # s91.CX/CY are set by s92.build by now
+    CTX["bc_uv"] = C_H_UV
     return cam_uvo(frames, full_uv, full_o)
 
 
-def persp_path(frames, bc_w, a0_w):
-    """Target (world), distance, tilt from vertical, yaw for frames >= F_H (quintic per parameter)."""
+def knot_slopes(ts, ys, v0, v1):
+    """Fritsch-Carlson slopes at interior knots (no overshoot between knots), given end slopes; accelerations from
+    the change of slope across each knot. Quintic segments through (value, slope, accel) are C2 at every knot."""
+    t, y = np.asarray(ts, float), np.asarray(ys, float)
+    h, d = np.diff(t), np.diff(y) / np.diff(t)
+    m = np.empty(len(t))
+    m[0], m[-1] = v0, v1
+    for k in range(1, len(t) - 1):
+        if d[k - 1] * d[k] <= 0:
+            m[k] = 0.0
+        else:
+            w1, w2 = 2 * h[k] + h[k - 1], h[k] + 2 * h[k - 1]
+            m[k] = (w1 + w2) / (w1 / d[k - 1] + w2 / d[k])
+    acc = np.zeros(len(t))
+    for k in range(1, len(t) - 1):
+        acc[k] = (m[k + 1] - m[k - 1]) / (t[k + 1] - t[k - 1])
+    return m, acc
+
+
+def _dirs(tau, psi):
+    st, ct, sp, cp = math.sin(tau), math.cos(tau), math.sin(psi), math.cos(psi)
+    d = np.array([st * cp, st * sp, -ct])
+    dt, dp = np.array([ct * cp, ct * sp, st]), np.array([-st * sp, st * cp, 0.0])
+    dtt, dpp, dtp = -d, np.array([-st * cp, -st * sp, 0.0]), np.array([-ct * sp, ct * cp, 0.0])
+    return d, dt, dp, dtt, dpp, dtp
+
+
+def persp_path(frames, T0, v0, a0):
+    """Perspective camera from the handover (pixel-matched, same zoom rate / acceleration, same centre velocity /
+    acceleration) to frame 1020. Tilt and yaw: one C2 curve through all knots (Fritsch-Carlson slopes). Position:
+    F_H-840 orbit form (target, log distance) - the plan tilts toward the viewer while the camera comes down;
+    840-1020 the camera itself follows a C2 path through the PKNOTS cameras with set speeds (slow overview,
+    accelerating dive, braking to END_V inside). Position, velocity and acceleration are matched at frame 840."""
     t = t_of(frames)
-    t0, t1 = float(t_of(F_H)), float(t_of(F_C1))
-    cam_e, tgt_e = np.array(R1_END[0]), np.array(R1_END[1])
-    dv = tgt_e - cam_e
-    d_e = float(np.linalg.norm(dv))
-    tilt_e = math.atan2(math.hypot(dv[0], dv[1]), -dv[2])
-    yaw_e = math.atan2(dv[1], dv[0])
-    nxt = np.array(R2_NEXT[1]) - tgt_e
-    v_t = nxt / np.linalg.norm(nxt) * END_V["target_m_s"]
-    T0 = np.array([bc_w[0], bc_w[1], Z_PLANE])
-    tgt = quintic(t, t0, t1, T0, np.zeros(3), a0_w, tgt_e, v_t, np.zeros(3))
-    lD = quintic(t, t0, t1, math.log(O_H * LENS / SENSOR), DLOG_H, 0.0, math.log(d_e), END_V["log_dist_per_s"], 0.0)
-    tilt = quintic(t, t0, t1, 0.0, 0.0, 0.0, tilt_e, math.radians(END_V["tilt_deg_s"]), 0.0)
-    yaw = quintic(t, t0, t1, 0.0, 0.0, 0.0, yaw_e, math.radians(END_V["yaw_deg_s"]), 0.0)
-    D = np.exp(lD)
-    d = np.stack([np.sin(tilt) * np.cos(yaw), np.sin(tilt) * np.sin(yaw), -np.cos(tilt)], axis=1)
-    loc = tgt - D[:, None] * d
+    tk = [float(t_of(F_H))] + [float(t_of(f)) for f, _c, _l in PKNOTS]
+    C = [np.array(c, float) for _f, c, _l in PKNOTS]
+    L = [np.array(lk, float) for _f, _c, lk in PKNOTS]
+    tilt_k, yaw_k, logd_k = [0.0], [0.0], [math.log(O_H * LENS / SENSOR)]
+    for c, lk in zip(C, L, strict=True):
+        dv = lk - c
+        tilt_k.append(math.atan2(math.hypot(dv[0], dv[1]), -dv[2]))
+        yaw_k.append(math.atan2(dv[1], dv[0]))
+        logd_k.append(math.log(float(np.linalg.norm(dv))))
+    yaw_k = list(np.unwrap(yaw_k))
+    ori = {}
+    for name, ys in (("tilt", tilt_k), ("yaw", yaw_k)):
+        m, acc = knot_slopes(tk, ys, 0.0, 0.0)
+        ori[name] = [(tk[k], ys[k], m[k], acc[k]) for k in range(len(tk))]
+    tilt, yaw = piecewise(t, ori["tilt"]), piecewise(t, ori["yaw"])
+    # ---- camera velocity / acceleration knots of the flight part (840 -> 1020) ----
+    tf = tk[1:]
+    V = []
+    for k in range(len(C)):
+        f = PKNOTS[k][0]
+        if k == len(C) - 1:
+            V.append(np.array([END_V, 0.0, 0.0]))
+            continue
+        a_ = (C[k + 1] - C[k]) if k == 0 else (C[k + 1] - C[k - 1])
+        if f == 980:                                   # level at the entry: no vertical speed left
+            a_ = np.array([a_[0], a_[1], 0.0])
+        V.append(a_ / np.linalg.norm(a_) * KNOT_SPEED[f])
+    A = [np.zeros(3)] * len(C)
+    for k in range(1, len(C) - 1):
+        A[k] = (V[k + 1] - V[k - 1]) / (tf[k + 1] - tf[k - 1])
+    # ---- orbit part (F_H -> 840): target and log distance, end state solved for the flight velocity V[0] ----
+    tau1, psi1 = ori["tilt"][1][1:], ori["yaw"][1][1:]
+    d, dt_, dp_, dtt, dpp, dtp = _dirs(tau1[0], psi1[0])
+    D1 = math.exp(logd_k[1])
+    dd1 = dt_ * tau1[1] + dp_ * psi1[1]
+    ddd1 = dt_ * tau1[2] + dp_ * psi1[2] + dtt * tau1[1] ** 2 + 2 * dtp * tau1[1] * psi1[1] + dpp * psi1[1] ** 2
+    l1 = LOGD_RATE_840
+    Dp, Dpp = D1 * l1, D1 * l1 * l1
+    T1v = V[0] + Dp * d + D1 * dd1                     # C' = T' - D'd - D d'
+    A[0] = -Dpp * d - 2 * Dp * dd1 - D1 * ddd1          # C'' with T'' = 0, (log D)'' = 0
+    T1 = L[0]
+    orb = t < tf[0]
+    tgt = np.zeros((len(t), 3))
+    for j in range(3):
+        tgt[:, j] = piecewise(t, [(tk[0], (T0[0], T0[1], Z_PLANE)[j], (v0[0], v0[1], 0.0)[j],
+                                   (a0[0], a0[1], 0.0)[j]), (tf[0], T1[j], T1v[j], 0.0)])
+    logd = piecewise(t, [(tk[0], logd_k[0], DLOG_H, ACC_H), (tf[0], logd_k[1], l1, 0.0)])
+    dirs = np.stack([np.sin(tilt) * np.cos(yaw), np.sin(tilt) * np.sin(yaw), -np.cos(tilt)], axis=1)
+    loc = tgt - np.exp(logd)[:, None] * dirs
+    # ---- flight part ----
+    flight = np.zeros((len(t), 3))
+    for j in range(3):
+        flight[:, j] = piecewise(t, [(tf[k], C[k][j], V[k][j], A[k][j]) for k in range(len(C))])
+    lgf = piecewise(t, [(tf[0], logd_k[1], l1, 0.0)] + [(tf[k], logd_k[k + 1], 0.0, 0.0) for k in range(1, len(C))])
+    loc = np.where(orb[:, None], loc, flight)
+    logd = np.where(orb, logd, lgf)
+    D = np.exp(logd)
+    tgt = np.where(orb[:, None], tgt, loc + D[:, None] * dirs)
     rot = np.stack([tilt, np.zeros_like(tilt), -math.pi / 2 + yaw], axis=1)
+    f_end, cam_e, look_e = PKNOTS[-1]
     return {"target": tgt, "dist": D, "tilt": tilt, "yaw": yaw, "loc": loc, "rot": rot,
-            "end": {"camera": [round(x, 3) for x in cam_e], "look_at": [round(x, 3) for x in tgt_e],
-                    "distance_m": round(d_e, 3), "tilt_deg": round(math.degrees(tilt_e), 2),
-                    "yaw_deg": round(math.degrees(yaw_e), 2)}}
+            "knots": [{"frame": int(round(x * FPS + 1)), "camera": [round(float(c), 3) for c in
+                                                                    (loc[np.argmin(np.abs(t - x))])],
+                       "tilt_deg": round(math.degrees(tk_), 2), "yaw_deg": round(math.degrees(yk), 2),
+                       "speed_m_s": (round(float(np.linalg.norm(V[i - 1])), 2) if i else None)}
+                      for i, (x, tk_, yk) in enumerate(zip(tk, tilt_k, yaw_k, strict=True))],
+            "end": {"frame": f_end, "camera": list(cam_e), "look_at": list(look_e), "forward_m_s": END_V}}
 
 
 def key_ortho(cam, frames, cs):
@@ -248,7 +346,7 @@ def key_ortho(cam, frames, cs):
 def make_persp(coll, frames, P):
     cd = bpy.data.cameras.new(CAM3D)
     cd.type, cd.lens, cd.sensor_width, cd.sensor_fit = "PERSP", LENS, SENSOR, "AUTO"
-    cd.clip_start, cd.clip_end = 0.5, 1000.0
+    cd.clip_start, cd.clip_end = CLIP_START, 1000.0
     cam = bpy.data.objects.new(CAM3D, cd)
     coll.objects.link(cam)
     for k, f in enumerate(frames):
@@ -860,14 +958,14 @@ def sheet_mesh(name, parts, mats, z):
 def build_callouts(coll, C, dd, mats):
     cy = s91.courtyards(dd)
     l1s, l2s = [], []
-    for _b, iid, kind, kw, what, txt in CALLOUTS:
+    for _b, iid, kind, kw, _what, txt in CALLOUTS:
         fs = [f for f in C["findings"] if f["issue"] == iid]
         kinds = {C["actions"][a]["kind"] for f in fs for a in f["actions"]}
         revs = sorted({f["resolved_in"] for f in fs})
         if kinds != {kind} or any(f["status"] != "RESOLVED" for f in fs) or kw not in C["issues"][iid]["title"]:
             raise RuntimeError(f"{iid}: actions {kinds} / status / title differ from the documented case")
         l1s.append(f"{iid}  ·  RESOLVED {', '.join(revs)}")
-        l2s.append((f"{len(fs)} CLASHES: {what}", txt))
+        l2s.append((f"{len(fs)} CLASHES  ·  {txt}",))          # REV2: one short line (shorter review)
     TB = s92.glyphs(l1s, s92.FONT_BOLD)
     TR = s92.glyphs([x for pair in l2s for x in pair], s92.FONT_REG)
     placed, out = [], []
@@ -878,7 +976,7 @@ def build_callouts(coll, C, dd, mats):
         c1, c2 = CALL_CAP
         pad, strip = 0.55, 0.28
         w = max(s92.text_w(TB, l1, c1), *(s92.text_w(TR, s, c2) for s in l2)) + 2 * pad + strip
-        h = 2 * pad + c1 + 2 * (0.45 + c2)
+        h = 2 * pad + c1 + len(l2) * (0.45 + c2)
         box = min(cy.values(), key=lambda b: math.dist((mu, mv), (min(max(mu, b[0]), b[2]), min(max(mv, b[1]), b[3]))))
         u0 = min(max(mu - w / 2, box[0]), box[2] - w)
         v0 = min(max(mv - h / 2, box[1]), box[3] - h)
@@ -893,8 +991,7 @@ def build_callouts(coll, C, dd, mats):
         ring_pt = (mu + dirv[0] / dn * c["r"], mv + dirv[1] / dn * c["r"]) if dn > c["r"] else (mu, mv)
         parts = [("quad", u0, v0, u1, v1, "S93_UI_BG", 0.0), ("quad", u0, v0, u0 + strip, v1, "S93_UI_GREEN", 0.001),
                  ("text", TB, l1, c1, u0 + strip + pad, v1 - pad - c1, "S93_UI_GREEN", 0.002),
-                 ("text", TR, l2[0], c2, u0 + strip + pad, v1 - pad - c1 - 0.45 - c2, "S93_UI_TEXT", 0.002),
-                 ("text", TR, l2[1], c2, u0 + strip + pad, v1 - pad - c1 - 2 * (0.45 + c2), "S93_UI_TEXT2", 0.002)]
+                 ("text", TR, l2[0], c2, u0 + strip + pad, v1 - pad - c1 - 0.45 - c2, "S93_UI_TEXT", 0.002)]
         if dn > c["r"]:
             parts.append(("line", ring_pt, ex, 0.14, "S93_MK_GREEN", -0.002))
         keys = ["S93_UI_BG", "S93_UI_GREEN", "S93_UI_TEXT", "S93_UI_TEXT2", "S93_MK_GREEN"]
@@ -903,7 +1000,7 @@ def build_callouts(coll, C, dd, mats):
                                                                     Z_MK + 0.004))
         coll.objects.link(ob)
         f_in = c["turn"] + MK_TURN + 2
-        key_alpha(ob, [(f_in, 0.0), (f_in + 12, 1.0), (CALL_OUT[0], 1.0), (CALL_OUT[1], 0.0)],
+        key_alpha(ob, [(f_in, 0.0), (f_in + 10, 1.0), (CALL_OUT[0], 1.0), (CALL_OUT[1], 0.0)],
                   hide_after=CALL_OUT[1], show_from=f_in)
         out.append({"id": bid, "issue": iid, "object": ob.name, "marker": c["object"], "lines": [l1, *l2],
                     "frames_visible": [f_in, CALL_OUT[1]], "box_uv": [round(x, 2) for x in (u0, v0, u1, v1)],
@@ -915,7 +1012,7 @@ def build_callouts(coll, C, dd, mats):
 # 5. PART C - 3D REVEAL AND RISE
 # =============================================================================
 def l03_objects():
-    out, skipped = OrderedDict((g, []) for g in REVEAL_GROUPS), 0
+    out, skipped, multi = OrderedDict((g, []) for g in REVEAL_GROUPS), 0, []
     hidden = OrderedDict()
     for ob in bpy.data.objects:
         if ob.get("HBC_VIS_LEVEL") != s91.LEVEL:
@@ -925,10 +1022,90 @@ def l03_objects():
             skipped += 1
             continue
         if g in out:
+            bb = s91.bbw(ob)
+            if bb[5] - bb[2] > MULTI_STOREY_M:      # multi-storey object: its other-level parts would float
+                multi.append({"object": ob.name, "group": g, "z": [round(bb[2], 2), round(bb[5], 2)]})
+                continue
             out[g].append(ob)
         else:
             hidden[g] = hidden.get(g, 0) + 1
-    return out, hidden, skipped
+    return out, hidden, skipped, multi
+
+
+def _clip_copy(m, z, mats):
+    key = (m.name, z)
+    mc = mats.get(key)
+    if mc is None:
+        mc = m.copy()
+        mc.name = f"{m.name}_S93_CLIP_{z:.2f}"
+        nt = mc.node_tree
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output)
+        src = out.inputs["Surface"].links[0].from_socket
+        geo, sep = nt.nodes.new("ShaderNodeNewGeometry"), nt.nodes.new("ShaderNodeSeparateXYZ")
+        lt = nt.nodes.new("ShaderNodeMath")
+        lt.operation, lt.inputs[1].default_value = "LESS_THAN", z
+        tr, mx = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        nt.links.new(sep.outputs["Z"], lt.inputs[0])
+        nt.links.new(lt.outputs[0], mx.inputs[0])
+        nt.links.new(tr.outputs[0], mx.inputs[1])
+        nt.links.new(src, mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
+        mats[key] = mc
+    return mc
+
+
+def section_clip(groups):
+    """Presentation cut of the L03-only shot, in copies of the materials (object-level slots; meshes and shared
+    materials unchanged): MEP parts above the L04 slab soffit (rainwater stacks continuing to the next floor) and
+    hanger rods above the services layer, which would otherwise stand up into empty space without the L04 slab."""
+    done, mats = {"section_top": [], "hanger_rods": []}, OrderedDict()
+    for g, obs in groups.items():
+        if not g.startswith("MEP_"):
+            continue
+        for ob in obs:
+            top = s91.bbw(ob)[5]
+            if any(k in ob.name for k in SUPPORT_KEYS) and top > Z_ROD:
+                z, kind = Z_ROD, "hanger_rods"
+            elif top > Z_SECTION:
+                z, kind = Z_SECTION, "section_top"
+            else:
+                continue
+            for sl in ob.material_slots:
+                if sl.material is not None and sl.material.node_tree is not None:
+                    mc = _clip_copy(sl.material, z, mats)
+                    sl.link = "OBJECT"
+                    sl.material = mc
+            done[kind].append(ob.name)
+    return {"z_section_top": Z_SECTION, "z_hanger_rods": Z_ROD, "section_top_objects": done["section_top"],
+            "hanger_rod_objects": len(done["hanger_rods"]), "materials": [m.name for m in mats.values()]}
+
+
+def apply_look(sc):
+    """REV2 3D presentation: saturated supply-air blue, distinct lighter return-air blue, lighter and calmer
+    architecture, softer sun shadows, more ambient. Colours / lights only (REV2 file); geometry untouched."""
+    rec = {"materials": {}, "lights": {}, "world_ambient": None}
+    for name, col in LOOK:
+        m = bpy.data.materials.get(name)
+        pr = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m and m.node_tree else None
+        if pr is None:
+            rec["materials"][name] = "not found"
+            continue
+        before = [round(x, 3) for x in pr.inputs["Base Color"].default_value[:3]]
+        pr.inputs["Base Color"].default_value = (*col, 1.0)
+        m.diffuse_color = (*col, 1.0)
+        rec["materials"][name] = {"before_linear": before, "after_linear": list(col)}
+    for name, (e, ang) in LIGHTS.items():
+        ob = bpy.data.objects.get(name)
+        if ob is None:
+            continue
+        rec["lights"][name] = {"before": [round(ob.data.energy, 3), round(ob.data.angle, 3)], "after": [e, ang]}
+        ob.data.energy, ob.data.angle = e, ang
+    bg = sc.world.node_tree.nodes.get("Background")
+    if bg is not None:
+        rec["world_ambient"] = {"before": round(bg.inputs["Strength"].default_value, 3), "after": WORLD_AMBIENT}
+        bg.inputs["Strength"].default_value = WORLD_AMBIENT
+    return rec
 
 
 def reveal_3d(coll, groups):
@@ -991,12 +1168,13 @@ def handover_checks(sc, ortho, persp, bc_w):
     disp = [round(float(np.mean(np.linalg.norm(seq[i + 1] - seq[i], axis=1))), 3) for i in range(len(seq) - 1)]
     return {"frame": F_H, "max_px_difference_ortho_vs_perspective": round(float(np.max(np.linalg.norm(po - pp,
                                                                                                      axis=1))), 3),
-            "mean_px_displacement_per_frame_f872_to_f878": disp,
+            f"mean_px_displacement_per_frame_f{F_H - 3}_to_f{F_H + 3}": disp,
             "points": len(pts), "plane_z": [8.406, Z_PLANE, 8.444]}
 
 
 def motion_metrics(cs, P, frames_o, frames_p):
-    """Apparent centre speed (frame widths / s), zoom rate (log / s) and their changes across frames 1-1020."""
+    """Apparent centre speed (frame widths / s), zoom rate (log / s) and their changes across frames 1-1020; camera
+    speed (m/s) and rotation rates in the perspective part."""
     cw = np.array([s91.s2w(u, v) for u, v, _o in cs])
     width = np.concatenate([cs[:, 2], P["dist"] * SENSOR / LENS])
     cen = np.vstack([cw, P["target"][:, :2]])
@@ -1005,20 +1183,80 @@ def motion_metrics(cs, P, frames_o, frames_p):
     zr = np.diff(np.log(width)) * FPS
     acc_s, acc_z = np.abs(np.diff(sp)) * FPS, np.abs(np.diff(zr)) * FPS
     rot = np.degrees(np.abs(np.diff(P["tilt"]))) * FPS
+    yaw = np.degrees(np.abs(np.diff(P["yaw"]))) * FPS
+    v = np.linalg.norm(np.diff(P["loc"], axis=0), axis=1) * FPS
+    acc_v = np.abs(np.diff(v)) * FPS
 
     def around(a, f, k=3):
         i = int(np.nonzero(fr[1:] == f)[0][0])
         return [round(float(x), 4) for x in a[max(0, i - k): i + k + 1]]
 
+    def at(f):
+        return round(float(v[f - frames_p[0] - 1]), 2)
+
     return {"max_centre_speed_frame_widths_s": round(float(sp.max()), 3),
             "max_zoom_rate_log_s": round(float(np.abs(zr).max()), 3),
             "max_centre_accel_frame_widths_s2": round(float(acc_s.max()), 3),
             "max_zoom_accel_log_s2": round(float(acc_z.max()), 3),
-            "max_tilt_rate_deg_s": round(float(rot.max()), 2),
-            "around_f600": {"speed": around(sp, 600), "zoom": around(zr, 600)},
-            "around_f841": {"speed": around(sp, 841), "zoom": around(zr, 841)},
-            "around_handover": {"speed": around(sp, F_H), "zoom": around(zr, F_H)},
-            "frames_at_rest": int(((sp < 0.002) & (np.abs(zr) < 0.002)).sum())}
+            "max_tilt_rate_deg_s": round(float(rot.max()), 2), "max_yaw_rate_deg_s": round(float(yaw.max()), 2),
+            "camera_speed_m_s": {str(f): at(f) for f in (F_H + 1, 760, 800, F_D0, 880, F_E0, 960, 980, 1000, F_C1)},
+            "max_camera_speed_m_s": round(float(v.max()), 2), "max_camera_accel_m_s2": round(float(acc_v.max()), 2),
+            **{f"around_f{f}": {"speed": around(sp, f), "zoom": around(zr, f)} for f in (F_B0, F_C0, F_H, F_D0, F_E0)},
+            "frames_at_rest": int(((sp < 0.002) & (np.abs(zr) < 0.002)).sum()),
+            "frames_slow_lt_0.01_widths_s_and_zoom": int(((sp < 0.01) & (np.abs(zr) < 0.01)).sum())}
+
+
+def clearance_check(groups, P, frames_p, f0=F_D0):
+    """Camera path from f0 to the end against the visible L03 geometry (final, risen state): nearest distance per
+    frame (BVH) and ray test of each frame-to-frame step (no passing through any surface)."""
+    from mathutils.bvhtree import BVHTree
+    loc = P["loc"][frames_p >= f0]
+    lo, hi = loc.min(axis=0) - CLEAR_R - 3.0, loc.max(axis=0) + CLEAR_R + 3.0
+    dg = bpy.context.evaluated_depsgraph_get()
+    trees = []
+    for obs in groups.values():
+        for ob in obs:
+            bb = np.array(s91.bbw(ob))
+            if np.any(bb[3:] < lo) or np.any(bb[:3] > hi):
+                continue
+            try:
+                oe = ob.evaluated_get(dg)
+                me = oe.to_mesh()
+            except (RuntimeError, ReferenceError):
+                oe, me = None, None
+            src = me if me is not None else ob.data
+            src.calc_loop_triangles()
+            mw = ob.matrix_basis               # world matrix once the rise parent is back to scale 1
+            vs = [mw @ v.co for v in src.vertices]
+            tris = [tuple(t.vertices) for t in src.loop_triangles]
+            if me is not None:
+                oe.to_mesh_clear()
+            if tris:
+                trees.append((ob.name, BVHTree.FromPolygons(vs, tris), bb))
+    dmin, near, hits = np.full(len(loc), np.inf), [None] * len(loc), []
+    for k, p in enumerate(loc):
+        pv = Vector(p)
+        for n, t, bb in trees:
+            if np.any(p < bb[:3] - 12) or np.any(p > bb[3:] + 12):
+                continue
+            h = t.find_nearest(pv, 12.0)
+            if h[0] is not None and h[3] < dmin[k]:
+                dmin[k], near[k] = h[3], n
+        if k:
+            a, b = Vector(loc[k - 1]), pv
+            d = b - a
+            ln = d.length
+            for n, t, _bb in trees:
+                hh = t.ray_cast(a, d.normalized(), ln) if ln > 1e-9 else (None,)
+                if hh[0] is not None:
+                    hits.append({"frame": int(f0 + k), "object": n})
+    i = int(np.argmin(dmin))
+    return {"frames": [int(f0), int(frames_p[-1])], "objects_tested": len(trees), "radius_m": CLEAR_R,
+            "min_distance_m": round(float(dmin[i]), 3), "at_frame": int(f0 + i), "nearest_object": near[i],
+            "frames_below_radius": int((dmin < CLEAR_R).sum()), "step_ray_hits": hits[:20],
+            "n_step_ray_hits": len(hits), "near_clip_m": CLIP_START,
+            "min_distance_per_10_frames": [round(float(x), 2) for x in dmin[::10]],
+            "ok": bool(dmin.min() > CLEAR_R and not hits)}
 
 
 def paper_cover(P, frames_p, fr_uv):
@@ -1063,7 +1301,8 @@ def build(a, fix=True):
     # ---- 09.2 opening, rebuilt with the 09.3 patches ------------------------------------------------------------
     CTX["bc_w"] = bc_w
     s92.camera_series = camera_series_93
-    s92.MARKERS = [(n, f) for n, f in s92.MARKERS if n != "S92_HOLD"] + [("S92_FULL_SHEET", int(T_PEAK * FPS) + 1)]
+    s92.MARKERS = [(n, f) for n, f in s92.MARKERS if n in ("S92_START", "S92_PULLBACK")] + \
+        [("S92_FULL_SHEET", int(round(T_PEAK * FPS)) + 1)]
     if fix:
         s92.network_graph = network_graph_93
     orig_plan = s92.plan_growth
@@ -1137,17 +1376,21 @@ def build(a, fix=True):
     for ob in bpy.data.objects:
         if ob.name.startswith("S92_LABEL_"):
             fc = s92.fcurve(ob, '["alpha"]')
-            a600 = fc.evaluate(F_A1)
-            if a600 > 0:
-                ob["alpha"] = a600
-                ob.keyframe_insert('["alpha"]', frame=F_A1)
-                ob["alpha"] = 0.0
-                ob.keyframe_insert('["alpha"]', frame=F_A1 + 20)
+            a0 = fc.evaluate(LAB_FADE[0])
+            for f2 in s92.fcurves(ob):           # the drawing ends at 540: drop the 09.2 label keys after the fade
+                if f2.data_path in ('["alpha"]', "hide_render"):
+                    while len(f2.keyframe_points) and f2.keyframe_points[-1].co.x > LAB_FADE[0]:
+                        f2.keyframe_points.remove(f2.keyframe_points[-1])
+            ob["alpha"] = a0
+            ob.keyframe_insert('["alpha"]', frame=LAB_FADE[0])
+            ob["alpha"] = 0.0
+            ob.keyframe_insert('["alpha"]', frame=LAB_FADE[1])
+            if a0 > 0:
                 lab_fix.append(ob.name)
             ob.hide_render = False
-            ob.keyframe_insert("hide_render", frame=F_A1 + 21)
+            ob.keyframe_insert("hide_render", frame=LAB_FADE[1] + 1)
             ob.hide_render = True
-            ob.keyframe_insert("hide_render", frame=F_A1 + 22)
+            ob.keyframe_insert("hide_render", frame=LAB_FADE[1] + 2)
             for f2 in s92.fcurves(ob):
                 if f2.data_path == "hide_render":
                     s92.shape(f2, "CONSTANT")
@@ -1174,13 +1417,15 @@ def build(a, fix=True):
     ortho = bpy.data.objects[s92.CAM]
     fo = np.arange(s92.F_START, F_H)
     cs_all = cam_uvo(np.arange(s92.F_START, F_H + 3), full_uv, full_o)
-    key_ortho(ortho, np.arange(F_A1 + 1, F_H + 3), cs_all[F_A1:])
+    key_ortho(ortho, np.arange(F_K + 1, F_H + 3), cs_all[F_K:])
     cs = cs_all[: len(fo)]
     h = 1.0 / FPS
-    cw = np.array([s91.s2w(u, v) for u, v, _o in cs_all[F_H - 3: F_H]])
-    a0_w = np.array([*((cw[2] - 2 * cw[1] + cw[0]) / (h * h)), 0.0])  # ortho centre acceleration at the handover
+    cw = np.array([s91.s2w(u, v) for u, v, _o in cs_all[F_H - 3: F_H]])   # frames F_H-2 .. F_H
+    T0 = cw[2]
+    v0_w = (3 * cw[2] - 4 * cw[1] + cw[0]) / (2 * h)                     # ortho centre velocity at the handover
+    a0_w = (cw[2] - 2 * cw[1] + cw[0]) / (h * h)                          # and acceleration
     fp = np.arange(F_H, F_C1 + 1)
-    P = persp_path(fp, bc_w, a0_w)
+    P = persp_path(fp, T0, v0_w, a0_w)
     persp = make_persp(coll, fp, P)
     for nm, f in MARKERS:
         sc.timeline_markers.new(nm, frame=f)
@@ -1192,7 +1437,9 @@ def build(a, fix=True):
     sc.camera = ortho
 
     # ---- Part C: 3D reveal, rise, backdrop -------------------------------------------------------------------------
-    groups, hidden, skipped = l03_objects()
+    groups, hidden, skipped, multi = l03_objects()
+    section = section_clip(groups)
+    look = apply_look(sc)
     rigs = reveal_3d(coll, groups)
     world = sc.world
     bd = world.node_tree.nodes.get("HBC_CameraBackdrop")
@@ -1214,7 +1461,8 @@ def build(a, fix=True):
     tol = o / RES[0]                                   # one pixel
     inside = (u - hw >= fr[0] - tol) & (u + hw <= fr[2] + tol) & (v - hh >= fr[1] - tol) & (v + hh <= fr[3] + tol)
     mot = motion_metrics(cs, P, fo, fp)
-    hov = handover_checks(sc, ortho, persp, bc_w)
+    hov = handover_checks(sc, ortho, persp, T0)
+    clr = clearance_check(groups, P, fp)
     sc.frame_set(1)
     basis_after = {n: [round(x, 6) for r in bpy.data.objects[n].matrix_basis for x in r] for n in basis_before}
     w1 = [p5.world_matrix(bpy.data.objects[n]) for n in list(basis_before)[:: max(1, len(basis_before) // 200)]]
@@ -1239,7 +1487,7 @@ def build(a, fix=True):
         ("opening_mep_finish_frame", J92["checks"]["mep_finish_frame"]),
         ("opening_frames_without_drawing_in_view_1_to_8s", J92["checks"]["frames_without_drawing_in_view_1_to_8s"]),
         ("opening_label_overlap_frames", J92["checks"]["label_overlap_frames"]),
-        ("labels_faded_after_600", lab_fix),
+        ("labels_faded_at_end_of_drawing", {"frames": list(LAB_FADE), "labels": lab_fix}),
         ("ortho_view_inside_sheet_within_1px_frames_1_to_handover", bool(inside.all())),
         ("ortho_view_outside_sheet", {"frames": [int(f) for f in np.nonzero(~inside)[0][[0, -1]] + 1]
                                       if (~inside).any() else [], "count": int((~inside).sum()),
@@ -1248,7 +1496,7 @@ def build(a, fix=True):
                                           * RES[0] / o))), 2)}),
         ("opening_label_overlap_frames_09_2_method", CTX.get("label_overlap_frames_09_2_method")),
         ("perspective_view_corners_off_paper_while_paper_visible", paper_cover(P, fp, fr)),
-        ("camera_motion", mot), ("handover", hov),
+        ("camera_motion", mot), ("handover", hov), ("camera_clearance", clr),
         ("coordination_counts", {"findings": n_tot, **C["n"], "markers": len(C["clusters"]),
                                  "markers_by_status": {k: sum(c["status"] == k for c in C["clusters"]) for k in MK_COL},
                                  "by_rule_status": C["by_rule_status"]}),
@@ -1263,37 +1511,53 @@ def build(a, fix=True):
         ("model_matrix_basis_unchanged", basis_before == basis_after),
         ("model_world_matrix_at_frame_1_equals_basis", world_ok_f1),
         ("l03_objects_revealed", {g: len(v) for g, v in groups.items()}),
-        ("l03_objects_kept_hidden", hidden), ("l03_objects_skipped_superseded_or_markers", skipped)])
+        ("l03_objects_kept_hidden", hidden), ("l03_objects_skipped_superseded_or_markers", skipped),
+        ("l03_multi_storey_objects_kept_hidden", multi), ("section_clip", section)])
     print(f"Stage 09.3: checks ({time.time() - t0:.1f} s): inside {K['ortho_view_inside_sheet_within_1px_frames_1_to_handover']},"
           f" paper {K['perspective_view_corners_off_paper_while_paper_visible']}, handover {hov}, motion {mot}, "
-          f"counters {K['counters_final_match_records']}")
+          f"counters {K['counters_final_match_records']}, clearance {clr}, multi {multi}, section {section}")
 
     # ---- report ------------------------------------------------------------------------------------------------------
-    fa_w, fb_w = (int(T_PEAK * FPS) + 1), F_C0
-    samples = [1, 300, 463, fa_w, 700, fb_w, F_H - 1]
+    samples = [1, 300, 463, int(round(T_PEAK * FPS)) + 1, 620, F_B1, F_H - 1]
     lz_knots = zoom_knots(full_o)[1]
     J = OrderedDict([
         ("project", "HORIZON BUSINESS CENTER"),
-        ("stage", "09.3 BIM coordination review and 2D-to-3D transition (L03)"),
+        ("stage", "09.3 REV2 - BIM coordination review, 2D-to-3D transition, approach and descent into L03"),
         ("disclaimer", DISCLAIMER), ("generated", time.strftime("%Y-%m-%d %H:%M:%S")),
         ("input", {"file": os.path.basename(src), "md5": p4.file_md5(src) if src and os.path.isfile(src) else None,
                    "opened_read_only": True}),
         ("output", os.path.basename(out)),
         ("baseline", "Stage 09.2 REV2 (commit edd3b95) is rebuilt from the Stage 09.1 file with the 09.3 patches; "
-                     "the REV2 .blend and preview files are not touched"),
-        ("reference", {"file": s92.REFERENCE, "segment_analysed_s": [9, 17],
-                       "used_for": ["red issue circles across the full sheet turning green", "dark issue status box",
-                                    "circles and sheet fade, plan turns into a 3D floor plate, slow zoom then tilt",
-                                    "systems rise to their real height"],
-                       "not_reproduced": ["AI-agent wording ('coordinator agent')", "'0 open issues' (not true for "
-                                          "this model)", "monitor, room and recording artefacts"]}),
+                     "the REV2 and the first 09.3 .blend and preview files are not touched"),
+        ("revision", {"rev": 2, "reason": "09.3 not approved: camera stayed above the drawing too long, the "
+                                          "transition had no forward momentum",
+                      "changes": ["drawing ends at 9 s; the pull-back turns into the push-in at 9 s without a hold",
+                                  "coordination review 9-11.5 s with a continuous push-in; callouts cut to two lines",
+                                  "handover and 2D-to-3D transformation 11.5-14 s",
+                                  "new 3D path: overview, approach and descent beneath the L03 services through "
+                                  "the open west bay D-E, inside by 17 s",
+                                  "multi-storey riser brackets kept hidden; L03 section top for parts above the "
+                                  "storey; saturated supply-air blue, lighter architecture, softer shadows"]}),
+        ("reference", {"file": s92.REFERENCE, "segment_analysed_recording_s": [7.5, 17.5],
+                       "events_recording_s": {"full drawing": [7.5, 12.5], "drawing tilts, 3D emerges": [12.6, 13.2],
+                                              "tilted 3D overview, slow": [13.4, 15.6],
+                                              "rush low toward a main duct": [15.8, 16.0],
+                                              "interior under the ducts, between columns": [16.2, 17.2]},
+                       "used_for": ["red issue circles turning green", "dark issue status box",
+                                    "plan tilts into a 3D floor plate", "slow overview, then accelerating dive "
+                                    "toward a main blue duct, level interior flight under the services"],
+                       "not_reproduced": ["AI-agent wording", "'0 open issues' (not true for this model)",
+                                          "monitor, room and recording artefacts"]}),
         ("timeline", OrderedDict([
             ("fps", FPS), ("frames", [1, F_C1]), ("seconds", F_C1 / FPS), ("project_frames", [1, PROJECT_END]),
             ("time_of_frame", "t = (frame - 1) / 60 s"),
             ("segments", {"drawing_09_2": [1, F_A1], "coordination_review": [F_B0, F_B1],
-                          "transition_2d_3d": [F_C0, F_C1], "next_stage_09_4_starts": F_C1 + 1}),
+                          "transition_2d_3d": [F_C0, F_D0 - 1], "approach": [F_D0, F_E0 - 1],
+                          "descent_and_entry": [F_E0, F_C1], "next_stage_09_4_starts": F_C1 + 1}),
             ("markers", {m.name: m.frame for m in sorted(sc.timeline_markers, key=lambda m: m.frame)}),
-            ("camera_bindings", {"S92_START (frame 1)": s92.CAM, f"S93_3D_HANDOVER (frame {F_H})": CAM3D})])),
+            ("camera_bindings", {"S92_START (frame 1)": s92.CAM, f"S93_3D_HANDOVER (frame {F_H})": CAM3D}),
+            ("for_next_stages", "09.4 starts at frame 1021 with the CAM_S93_3D state of frame 1020 (inside L03, "
+                                f"heading +x at {END_V} m/s under the supply-air main, y 28.7, z 10.3)")])),
         ("part_a", OrderedDict([
             ("sprinkler_fix", {"cause": "09.2 joined elements at their closest corner vertices; a long pipe has "
                                         "corners only at its ends, so heads in the middle of a pipe started when the "
@@ -1307,9 +1571,10 @@ def build(a, fix=True):
             ("detail_annotations", tags),
             ("contrast_ramp", {"frames": list(CONTRAST_RAMP), "line_factor_linear": LINE_K,
                                "fill_factor_linear": FILL_K, "materials": contrast}),
-            ("camera", "identical to REV2 until 7.1 s; the pull-back then comes to rest on the full sheet at "
-                       f"{T_PEAK} s (quintic, zero speed and acceleration) and continues as a slow push-in; the "
-                       "REV2 hold (9.3-10 s) is replaced"),
+            ("camera", f"identical to REV2 until 7.1 s; the pull-back reaches the full sheet at {T_PEAK} s, where the "
+                       "zoom turns smoothly into the push-in (zoom rate crosses zero with a finite acceleration, no "
+                       "hold); the 09.2 hold (9.3-10 s) is removed"),
+            ("labels_fade", list(LAB_FADE)),
             ("opening_growth", {"finish": J92["growth"]["layers"], "speeds_note": "speeds may be raised by the 09.2 "
                                 "deadline rule"})])),
         ("part_b", OrderedDict([
@@ -1321,8 +1586,9 @@ def build(a, fix=True):
                         "pending_review": C["n"]["PENDING"] + C["n"]["OPEN"],
                         "pending_structural_approval": C["n"]["PENDING"], "open": C["n"]["OPEN"],
                         "open_issue_ids": C["open_issues"]}),
-            ("timing", {"appear": list(APPEAR), "resolve": list(RESOLVE), "pending_amber": PENDING_F,
-                        "open_pulse": OPEN_F, "fade_out": list(MARKER_OUT)}),
+            ("timing", {"panel_in": list(PANEL_IN), "appear": list(APPEAR), "resolve": list(RESOLVE),
+                        "pending_amber": PENDING_F, "open_pulse": OPEN_F, "panel_out": list(PANEL_OUT),
+                        "fade_out": list(MARKER_OUT)}),
             ("markers", [{"object": c["object"], "status": c["status"], "findings": c["n"], "issues": c["issues"],
                           "xy": [round(float(x), 3) for x in c["c"]], "finding_z_mean": c["z"],
                           "radius_m": round(c["r"], 2), "appear": c["appear"], "turn": c["turn"]}
@@ -1335,24 +1601,31 @@ def build(a, fix=True):
                                                                "S93 markers": list(MARKER_OUT),
                                                                "S93 callouts": list(CALL_OUT),
                                                                "paper (DWG_PAPER value)": list(PAPER)}),
-            ("handover", {"frame": F_H, "method": "only plan-level content (z 8.406-8.444) is visible at the "
-                          "handover; the perspective camera looks straight down at the same centre from "
-                          f"{O_H * LENS / SENSOR:.2f} m ({LENS:.0f} mm, sensor {SENSOR:.0f} mm), so its frame width "
-                          f"at z {Z_PLANE} equals the ortho width {O_H} m; the log-distance rate equals the ortho "
-                          "zoom rate and the target continues the ortho centre (position, velocity, acceleration)"}),
-            ("perspective_path", {"frames": [F_H, F_C1], "end": P["end"], "end_velocity": END_V,
-                                  "route": "Stage 07 route R1 end = R2 start (checked clear in Stage 07)",
-                                  "next_waypoint_R2": {"camera": list(R2_NEXT[0]), "look_at": list(R2_NEXT[1])}}),
+            ("handover", {"frame": F_H, "method": "only plan-level content (z 8.406-8.444) and no screen-fixed panel "
+                          "is visible at the handover; the perspective camera looks straight down at the same "
+                          f"centre from {O_H * LENS / SENSOR:.2f} m ({LENS:.0f} mm, sensor {SENSOR:.0f} mm), so its "
+                          f"frame width at z {Z_PLANE} equals the ortho width {O_H} m; its log-distance rate and "
+                          "acceleration equal the ortho zoom rate and acceleration and the target continues the ortho "
+                          "centre (position, velocity, acceleration)"}),
+            ("perspective_path", {"frames": [F_H, F_C1], "knots": P["knots"], "end": P["end"],
+                                  "interpolation": "quintic Hermite per parameter (target xyz, log distance, tilt, "
+                                                   "yaw), C2 at every knot; interior slopes Fritsch-Carlson",
+                                  "route": "refined Stage 07 R2 idea (descend outside the open L03 edge, enter "
+                                           "beneath the services); entry through the open west bay D-E under the "
+                                           "supply-air main so the heading stays the plan's screen-up (+x)",
+                                  "clip_start_m": CLIP_START}),
             ("reveal", {"frame": F_REVEAL, "groups": list(REVEAL_GROUPS), "objects": {g: len(v) for g, v in
                                                                                        groups.items()},
-                        "kept_hidden": hidden, "z_range": zr,
-                        "method": "one shared action keys hide_render (hidden to frame 860); geometry is collapsed "
-                                  "into the slab by its rise parent until it rises"}),
+                        "kept_hidden": hidden, "multi_storey_kept_hidden": multi, "z_range": zr,
+                        "method": f"one shared action keys hide_render (hidden to frame {F_REVEAL - 1}); geometry "
+                                  "is collapsed into the slab by its rise parent until it rises"}),
+            ("section_clip", section),
             ("rise", {"pivot_z": Z_PIVOT, "collapsed_scale": S0, "rigs": rigs,
-                      "note": "rise parents S93_RISE_* have scale 1 at frames <= 860 and >= their end frame; world "
-                              "matrices of the L03 objects equal their matrix_basis there"}),
+                      "note": f"rise parents S93_RISE_* have scale 1 at frames < {F_REVEAL} and >= their end frame; "
+                              "world matrices of the L03 objects equal their matrix_basis there"}),
+            ("look", look),
             ("backdrop", {"node": "HBC_CameraBackdrop", "before_linear": bd_before,
-                          "after_linear": list(BACKDROP), "visible_from": "paper fade (frame 880)"})])),
+                          "after_linear": list(BACKDROP), "visible_from": f"paper fade (frame {PAPER[0]})"})])),
         ("camera", {"ortho": s92.CAM, "perspective": CAM3D, "zoom_knots_s_log": [[round(x, 5) for x in k]
                                                                                  for k in lz_knots],
                     "samples": [{"frame": int(f), "center_uv": [round(float(cs[f - 1, 0]), 3),
@@ -1363,31 +1636,37 @@ def build(a, fix=True):
                                              "rotation_euler_deg": [round(math.degrees(float(x)), 3)
                                                                     for x in P["rot"][-1]],
                                              "lens_mm": LENS, "target": [round(float(x), 3) for x in P["target"][-1]],
-                                             "velocity_per_s": END_V}}),
+                                             "velocity_m_s": [round(float(x), 3) for x in
+                                                              (P["loc"][-1] - P["loc"][-2]) * FPS]}}),
         ("checks", K),
         ("model_preserved", {"engineering_geometry": "unchanged (no mesh edits); L03 objects parented to rise "
-                                                     "empties, matrix_basis unchanged",
+                                                     "empties, matrix_basis unchanged; section clip and look are "
+                                                     "material / light settings of the REV2 file",
                              "stage8_statistics": "unchanged (L03 counters 84 / 64 / 20 are Stage 03 record counts)",
                              "new_objects": sorted(o.name for o in coll.all_objects)}),
         ("known_limitations", [
             "Coordination markers replay documented Stage 03 records; no new clash detection was run.",
             "Callouts show the documented resolution; the superseded pre-correction geometry is not animated.",
-            "The 2D-to-3D transition reveals L03 only (slab, columns, cores, MEP); beams, facade and other levels "
-            "stay hidden until later stages.",
-            "Rising MEP is scaled vertically about the slab during the rise (frames 892-994); final geometry is the "
+            "The 3D part shows L03 only (slab, columns, cores, MEP); beams, facade, partitions, ceilings and the "
+            "other levels stay hidden, so the camera enters through the open west bay (no facade modelled there).",
+            "Rising MEP is scaled vertically about the slab during the rise (frames 722-802); final geometry is the "
             "modelled geometry.",
+            "Multi-storey riser brackets (L02-L06, one object) are not shown in the L03-only shot; MEP parts above "
+            "z 12.40 (rainwater stacks in the wing shafts) and hanger rods above z 11.78 (they would end at the hidden "
+            "L04 soffit) are cut in material copies; the interior has no ceiling or L04 slab above.",
             "Panel and callout text use the Windows Arial font files (external reference).",
-            "Opening labels: the extra separation pass cuts touching discipline labels from 11 to 4 frames; 4 remain.",
-            "Opening: 43 of 272 sprinkler heads appear more than 1 s after their pipe (pipes now reach heads earlier); none appears before its pipe.",
-            "Coordination markers and callouts are readable on desktop at full-sheet scale; on mobile the callout text (about 12 px caps) is small.",
-            "Short vertical pipe pairs at the slab edge in 3D are L03 heating / chilled water flow-return riser segments (8 objects); with the facade hidden they read as free-standing."]),
+            "Opening: the 09.2 discipline labels may touch on a few frames (see checks).",
+            "Opening: some sprinkler heads appear more than 1 s after their pipe; none appears before its pipe.",
+            "Coordination review is short (2.5 s): callouts are visible for about 1 s each; on mobile their text is "
+            "small."]),
         ("open_items_carried", J91.get("open_items_carried"))])
     os.makedirs(rep_dir, exist_ok=True)
     js = json.dumps(J, indent=1, ensure_ascii=False, default=float)
     with open(os.path.join(rep_dir, TXT_J), "w", encoding="utf-8") as fh:
         fh.write(js)
     p4.write_text_block(TXT_J, js)
-    sc["HBC_S93_ANIMATION"] = f"frames 1-{F_C1} at {FPS} fps (09.2 REV2 opening + coordination + 2D-to-3D)"
+    sc["HBC_S93_ANIMATION"] = (f"REV2 frames 1-{F_C1} at {FPS} fps (drawing, coordination, 2D-to-3D, approach, "
+                               "descent into L03)")
     sc.frame_set(1)
     if a["save"]:
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -1423,6 +1702,38 @@ def frame_diff(mp4, out_txt):
             "metric": "mean luma difference of consecutive frames at 480x270 (0-255)"}
 
 
+def contact_sheet(seq, out_png, start_number, scale=(384, 216)):
+    """0.25 s tiles from 11 s to 16.75 s plus the last frame (1020), 5 x 5, time label on each tile."""
+    n0 = 11 * FPS + 1 - start_number             # index of frame 661 in the sequence
+    n_last = F_C1 - start_number
+    lab = ("drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='%{eif\\:floor(11+n/4)\\:d}.%{eif\\:mod(n\\,4)*25"
+           "\\:d\\:2} s':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=0x161b21@0.85:boxborderw=4")
+    sel = f"select='between(n\\,{n0}\\,{n_last})*(not(mod(n-{n0}\\,15))+eq(n\\,{n_last}))'"
+    vf = f"{sel},scale={scale[0]}:{scale[1]},{lab},tile=5x5:padding=4:margin=4:color=0x8c9399"
+    s92.ffmpeg("-framerate", str(FPS), "-start_number", str(start_number), "-i", seq, "-vf", vf, "-frames:v", "1",
+               out_png)
+
+
+def draft(sc, out, fa, fb, log):
+    ddir = os.path.join(out, "draft_960x540")
+    os.makedirs(ddir, exist_ok=True)
+    sc.render.resolution_percentage = 50
+    sc.eevee.taa_render_samples = 16
+    sc.frame_start, sc.frame_end = fa, fb
+    sc.render.filepath = os.path.join(ddir, "f_####")
+    sc.render.use_overwrite = True
+    t = time.time()
+    bpy.ops.render.render(animation=True)
+    log.update({"draft_frames": [fa, fb], "draft_render_s": round(time.time() - t, 1), "draft_samples": 16,
+                "draft_resolution": [RES[0] // 2, RES[1] // 2]})
+    seq = os.path.join(ddir, "f_%04d.png")
+    s92.ffmpeg("-framerate", str(FPS), "-start_number", str(fa), "-i", seq, "-c:v", "libx264", "-crf", "18",
+               "-pix_fmt", "yuv420p", os.path.join(out, f"HBC_S93_REV2_draft_f{fa}-{fb}_960x540.mp4"))
+    if fa <= 11 * FPS + 1 and fb >= F_C1:
+        contact_sheet(seq, os.path.join(out, "HBC_S93_REV2_draft_contact_11-17s.png"), fa, (320, 180))
+    print("Stage 09.3 draft:", json.dumps(log))
+
+
 def render(argv):
     sc = bpy.context.scene
     if bpy.data.objects.get(CAM3D) is None:
@@ -1435,7 +1746,7 @@ def render(argv):
     log = {"engine": "EEVEE", "samples": samples, "resolution": list(RES), "fps": FPS}
     if "--bench" in argv:
         fl = [int(x) for x in argv[argv.index("--bench") + 1].split(",")] if len(argv) > argv.index("--bench") + 1 \
-            and argv[argv.index("--bench") + 1][0].isdigit() else [1, 600, 700, 860, 875, 900, 940, 980, 1020]
+            and argv[argv.index("--bench") + 1][0].isdigit() else [1, 541, 700, 760, 840, 900, 960, 1020]
         tt = {}
         for f in fl:
             sc.frame_set(f)
@@ -1448,6 +1759,8 @@ def render(argv):
         return
     fa, fb = (int(argv[argv.index("--frames") + 1]), int(argv[argv.index("--frames") + 2])) if "--frames" in argv \
         else (1, F_C1)
+    if "--draft" in argv:             # quick look at 9-17 s: half resolution, nothing written to the report
+        return draft(sc, out, fa if "--frames" in argv else F_B0, fb, log)
     fdir = os.path.join(out, "frames_1920x1080")
     os.makedirs(fdir, exist_ok=True)
     sc.frame_start, sc.frame_end = fa, fb
@@ -1473,25 +1786,28 @@ def render(argv):
     log.update({"encode_s": round(time.time() - t, 1), "mp4": MP4, "mp4_bytes": os.path.getsize(mp4)})
     st = {}
     for s in STILL_S:
-        f = min(s * FPS + 1, F_C1)
-        name = f"HBC_S93_still_{s:02d}s_f{f:04d}.png"
+        f = min(int(round(s * FPS)) + 1, F_C1)
+        name = f"HBC_S93_REV2_still_{s:04.1f}s_f{f:04d}.png"
         shutil.copyfile(os.path.join(fdir, f"f_{f:04d}.png"), os.path.join(out, name))
         st[name] = {"frame": f, "seconds": round((f - 1) / FPS, 3)}
     log["stills"] = st
-    lab = ("drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':text='%{eif\\:floor((n+1)/2)\\:d}.%{eif\\:mod(n+1"
-           "\\,2)*5\\:d} s':x=8:y=8:fontsize=18:fontcolor=white:box=1:boxcolor=0x161b21@0.85:boxborderw=4")
-    vf = f"select='not(mod(n+1\\,30))',scale=320:180,{lab},tile=6x6:padding=4:margin=4:color=0x8c9399"
-    s92.ffmpeg("-framerate", str(FPS), "-i", seq, "-vf", vf, "-frames:v", "1", os.path.join(out, CONTACT))
-    log["contact_sheet"] = {"file": CONTACT, "interval_s": 0.5, "tiles": F_C1 // 30}
+    contact_sheet(seq, os.path.join(out, CONTACT), 1)
+    log["contact_sheet"] = {"file": CONTACT, "interval_s": 0.25, "seconds": [11, 17], "tiles": 25,
+                            "note": "24 tiles 11.00-16.75 s plus the last frame 1020 (16.98 s, labelled 17.00)"}
     clips = {}
     for name, a, b in CLIPS:
-        cn = os.path.join(out, f"HBC_S93_boundary_{name}.mp4")
-        cq = os.path.join(out, f"HBC_S93_boundary_{name}_quarter_speed.mp4")
+        cn = os.path.join(out, f"HBC_S93_REV2_boundary_{name}.mp4")
+        cq = os.path.join(out, f"HBC_S93_REV2_boundary_{name}_quarter_speed.mp4")
         s92.ffmpeg("-framerate", str(FPS), "-start_number", str(a), "-i", seq, "-frames:v", str(b - a + 1),
                    "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", cn)
         s92.ffmpeg("-i", cn, "-vf", "setpts=4*PTS", "-r", str(FPS), "-c:v", "libx264", "-crf", "16", "-pix_fmt",
                    "yuv420p", cq)
         clips[name] = {"frames": [a, b], "normal": os.path.basename(cn), "quarter_speed": os.path.basename(cq)}
+    name, a, b = SLOW
+    cn = os.path.join(out, f"HBC_S93_REV2_{name}_f{a}-{b}_quarter_speed.mp4")
+    s92.ffmpeg("-framerate", str(FPS), "-start_number", str(a), "-i", seq, "-frames:v", str(b - a + 1), "-vf",
+               "setpts=4*PTS", "-r", str(FPS), "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", cn)
+    clips["slow_motion_descent"] = {"frames": [a, b], "quarter_speed": os.path.basename(cn)}
     log["boundary_clips"] = clips
     log["frame_difference"] = frame_diff(mp4, os.path.join(out, "frame_diff_yavg.txt"))
     rep = os.path.join(HERE, REPORT_DIR, TXT_J)
