@@ -51,6 +51,30 @@ REPO_COPY = {"hyd_q": "HBC_HeatingCooling_Quantities.json", "hyd_c": "HBC_Heatin
              "fp_q": "HBC_Stage5_Reports/HBC_FireProtection_Quantities.json",
              "el_q": "HBC_Stage6_Reports/HBC_Electrical_Quantities.json"}
 LEN_TOL = 0.05  # m, per system: rounding of per-element lengths
+REVISION = ("REV1: clash pairs and proposed openings separated; element record files checked; Stage 3.3 subtotal "
+            "difference explained")
+ELEMENT_FILES = (("MEP_HYDRONIC", "HBC_HeatingCooling_Elements.json", "class"),
+                 ("MEP_PLUMBING", "HBC_Stage4_Reports/HBC_Plumbing_Elements.json", "category"),
+                 ("MEP_FIRE", "HBC_Stage5_Reports/HBC_FireProtection_Elements.json", "category"),
+                 ("MEP_ELECTRICAL", "HBC_Stage6_Reports/HBC_Electrical_Elements.json", "category"))
+NOT_ELEMENT = ("Coordination Zone", "Architectural Context")  # plus builder's-work proposals
+
+
+def record_check(superseded_hyd, model):
+    """Unique engineering IDs in the stage element files (repo copies) against the active model count."""
+    out = OrderedDict()
+    for g, rel, field in ELEMENT_FILES:
+        p = os.path.join(HERE, rel)
+        if not os.path.isfile(p):
+            continue
+        with open(p, encoding="utf-8") as fh:
+            el = json.load(fh)["elements"]
+        eng = {e["id"] for e in el if e[field] not in NOT_ELEMENT and not e[field].startswith("Builder")}
+        sup = superseded_hyd if g == "MEP_HYDRONIC" else 0
+        out[g] = OrderedDict([("file", rel), ("records", len(el)), ("unique_engineering_ids", len(eng)),
+                              ("superseded_in_file", sup), ("active_records", len(eng) - sup),
+                              ("matches_model", len(eng) - sup == model[g])])
+    return out
 
 
 # =============================================================================
@@ -437,8 +461,12 @@ def main():
     dup = {k: v for k, v in ids.items() if v > 1}
     els.append(metric("elements_total", "MEP engineering elements", tot_rec, "pcs", "sum of the system records",
                       tot_model, uncertain="duplicate element IDs in the model" if dup else None,
-                      note="one element = one BIM record with its own ID; HVAC trapeze hangers / riser brackets "
-                           "and HYD packer sets are merged records (see definitions)"))
+                      note="one element = one active engineering record with a unique ID; each Blender object "
+                           "carries one record, mesh data is shared; HVAC is checked against its element_counts "
+                           "and the model scan (no HVAC element file in the repository)"))
+    els[-1]["unique_ids_in_model"], els[-1]["duplicate_ids_in_model"] = len(ids), len(dup)
+    els[-1]["record_files_check"] = record_check(yq["summary"].get("elements_superseded_stage3_3", 0),
+                                                 {g: S[g]["elements"] for g in SYSTEMS})
 
     # ---- building --------------------------------------------------------------------------------------
     occ, per, gfa, gross, outline, slab = floor_area(dd)
@@ -459,12 +487,17 @@ def main():
     # ---- issues and clashes ------------------------------------------------------------------------------
     stage_checks = {s: {"hard_clashes_existing": q["clash_check"]["hard_clashes_existing"],
                         "hard_clashes_internal": q["clash_check"]["hard_clashes_internal"],
-                        "penetrations_in_proposed_openings": q["clash_check"]["penetrations_in_proposed_openings"]}
+                        "penetrations_in_proposed_openings": q["clash_check"]["penetrations_in_proposed_openings"],
+                        "proposed_openings": sum(v for k, v in q["count_by_category"].items()
+                                                 if k.startswith("Builder"))}
                     for s, q in (("stage_04", pq), ("stage_05", fq), ("stage_06", eq))}
+    openings = {"stage_03_3": yq["summary"]["proposed_openings"]}
+    openings.update({s: v["proposed_openings"] for s, v in stage_checks.items()})
     recs = clash_records(D["hvac_c"], D["hyd_c"])
     ISS = issues_summary(D["hvac_c"], D["hyd_c"])
     CL = clash_summary(recs, active, by_id, stage_checks)
-    pen_456 = sum(v["penetrations_in_proposed_openings"] for v in stage_checks.values())
+    CL["stages_04_06_note"] = ("penetrations = passes of new pipework or trays through proposed openings, counted per "
+                               "pass; they are neither clashes nor openings")
     print(f"Stage 08: issues {ISS['unique_issues_after_dedup']}, physical pairs {CL['unique_physical_pairs']}, "
           f"resolved verified {CL['resolved_verified']}, open {CL['open_unresolved']} ({time.time() - t0:.1f} s)")
     K = [
@@ -477,26 +510,36 @@ def main():
         metric("clashes_resolved", "Physical clashes resolved", CL["resolved_verified"], "pcs",
                "resolved pairs re-tested on the final meshes: no overlap or element replaced",
                CL["resolved_verified"] + len(CL["resolved_but_overlap_in_final_model"])),
-        metric("clashes_awaiting_approval", "Penetrations awaiting structural approval",
-               CL["awaiting_structural_approval"] + pen_456, "pcs", "HYD H3 pairs through proposed openings + "
-               "Stage 04-06 penetrations through proposed openings"),
+        metric("clash_pairs_pending_approval", "Clash pairs pending structural approval of proposed openings",
+               CL["awaiting_structural_approval"], "pairs", "HYD H3 HARD pairs resolved by routing through proposed "
+               "openings (element pairs, not openings)", display_unit="pairs"),
         metric("clashes_open", "Open physical clashes (support pairs)", CL["open_unresolved"], "pcs",
                "HYD H11 unresolved pairs", CL["open_unresolved_overlap_confirmed"]),
+        metric("proposed_openings_awaiting_approval", "Proposed openings awaiting structural approval",
+               sum(openings.values()), "pcs", "Stage 3.3 summary proposed_openings + Stage 04/05/06 builder's-work "
+               "records", uncertain="sum of per-stage records; openings shared between stages not checked",
+               note=" + ".join(f"{k} {v}" for k, v in openings.items())),
     ]
     for m in K[:3] + K[4:5]:
-        m["status"], m["publish"] = "DOCUMENTED", True
+        m["status"], m["publish"], m["publish_raw_value"] = "DOCUMENTED", True, True
     K[5]["publish"] = False
     K[5]["note"] = "shown only as an open item, never as a headline"
+    K[6]["status"] = "DOCUMENTED"
 
     disc = [{"metric": m["key"], "record": m["raw_value"], "model": m["model_value"], "status": m["status"]}
             for m in L + C + E + els + B if m["status"] in ("DISCREPANCY", "VERIFIED_AT_DISPLAY_PRECISION")]
     hyd_sum_parts = sum(yq["summary"][k] for k in ("pipes", "fittings", "valves_and_accessories", "fan_coil_units",
                                                    "plant_equipment", "supports", "support_packer_sets"))
     if hyd_sum_parts != yq["summary"]["elements"] - yq["summary"]["reserved_zones"]:
+        dbl = {t: sum(v.values()) for t, v in yq.get("valves_and_accessories", {}).items()
+               if isinstance(v, dict) and f"Mechanical Equipment | {t}" in yc}
         disc.append({"metric": "hydronic summary categories", "record": hyd_sum_parts,
-                     "model": S["MEP_HYDRONIC"]["elements"],
-                     "note": "category subtotals in the Stage 3.3 summary exceed its element total; model category "
-                             "counts used: " + json.dumps(dict(S["MEP_HYDRONIC"]["cat"]))})
+                     "model": S["MEP_HYDRONIC"]["elements"], "status": "EXPLAINED",
+                     "double_counted_in_summary": dbl,
+                     "note": f"Stage 3.3 summary subtotals add up to {hyd_sum_parts}, {hyd_sum_parts - S['MEP_HYDRONIC']['elements']} "
+                             "more than its own element total (= model): the types listed are Mechanical Equipment "
+                             "records counted both in plant_equipment and in the valves_and_accessories table; no "
+                             "element is missing. Model category counts: " + json.dumps(dict(S["MEP_HYDRONIC"]["cat"]))})
     if dup:
         disc.append({"metric": "duplicate element IDs", "record": len(dup), "model": list(dup)[:10]})
 
@@ -510,6 +553,7 @@ def main():
     lv_counts = {g: dict(sorted(S[g]["levels"].items())) for g in SYSTEMS}
     J = OrderedDict([
         ("project", "HORIZON BUSINESS CENTER"), ("stage", "08 Verified statistics for animation"),
+        ("revision", REVISION),
         ("disclaimer", DISCLAIMER), ("generated", time.strftime("%Y-%m-%d %H:%M:%S")),
         ("source_model", {"file": os.path.basename(src), "md5": p4.file_md5(src) if os.path.isfile(src) else None,
                           "opened_read_only": True, "saved": False}),
@@ -537,9 +581,10 @@ def main():
                                    "display": m["display_value"], "unit": m["display_unit"]} for m in L
                                   if m["publish"]]),
             ("clash_counters", [{"key": m["key"], "label": m["label"], "value": m["raw_value"]} for m in K
-                                if m["key"] != "clashes_open"]),
-            ("open_items_line", f"Open: {CL['open_unresolved']} support intersections, "
-                                f"{CL['awaiting_structural_approval'] + pen_456} openings awaiting approval"),
+                                if m["publish"]]),
+            ("open_items_line", f"Open: {CL['open_unresolved']} support-pair intersections; "
+                                f"{CL['awaiting_structural_approval']} clash pairs await structural approval of "
+                                "proposed openings"),
             ("final_overlay", overlay)])),
         ("carried_open_items", {"stage_03_3": {"hydraulic_trapeze_support_pairs_intersecting": 24,
                                                "structural_openings_awaiting_approval": 28,

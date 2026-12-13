@@ -1,6 +1,7 @@
 {
  "project": "HORIZON BUSINESS CENTER",
  "stage": "08 Verified statistics for animation",
+ "revision": "REV1: clash pairs and proposed openings separated; element record files checked; Stage 3.3 subtotal difference explained",
  "disclaimer": "AI-assisted conceptual visualization model - NOT for construction and not certified. Values are model quantities for a presentation, not a bill of quantities.",
  "generated": "2026-12-13 09:19:28",
  "source_model": {
@@ -466,7 +467,43 @@
    "status": "VERIFIED",
    "publish": true,
    "publish_raw_value": true,
-   "note": "one element = one BIM record with its own ID; HVAC trapeze hangers / riser brackets and HYD packer sets are merged records (see definitions)"
+   "note": "one element = one active engineering record with a unique ID; each Blender object carries one record, mesh data is shared; HVAC is checked against its element_counts and the model scan (no HVAC element file in the repository)",
+   "unique_ids_in_model": 30605,
+   "duplicate_ids_in_model": 0,
+   "record_files_check": {
+    "MEP_HYDRONIC": {
+     "file": "HBC_HeatingCooling_Elements.json",
+     "records": 17933,
+     "unique_engineering_ids": 17877,
+     "superseded_in_file": 19,
+     "active_records": 17858,
+     "matches_model": true
+    },
+    "MEP_PLUMBING": {
+     "file": "HBC_Stage4_Reports/HBC_Plumbing_Elements.json",
+     "records": 2958,
+     "unique_engineering_ids": 2926,
+     "superseded_in_file": 0,
+     "active_records": 2926,
+     "matches_model": true
+    },
+    "MEP_FIRE": {
+     "file": "HBC_Stage5_Reports/HBC_FireProtection_Elements.json",
+     "records": 4582,
+     "unique_engineering_ids": 4580,
+     "superseded_in_file": 0,
+     "active_records": 4580,
+     "matches_model": true
+    },
+    "MEP_ELECTRICAL": {
+     "file": "HBC_Stage6_Reports/HBC_Electrical_Elements.json",
+     "records": 1890,
+     "unique_engineering_ids": 1871,
+     "superseded_in_file": 0,
+     "active_records": 1871,
+     "matches_model": true
+    }
+   }
   }
  ],
  "elements_by_level": {
@@ -626,20 +663,24 @@
    "stage_04": {
     "hard_clashes_existing": 0,
     "hard_clashes_internal": 0,
-    "penetrations_in_proposed_openings": 38
+    "penetrations_in_proposed_openings": 38,
+    "proposed_openings": 18
    },
    "stage_05": {
     "hard_clashes_existing": 0,
     "hard_clashes_internal": 0,
-    "penetrations_in_proposed_openings": 2
+    "penetrations_in_proposed_openings": 2,
+    "proposed_openings": 2
    },
    "stage_06": {
     "hard_clashes_existing": 0,
     "hard_clashes_internal": 0,
-    "penetrations_in_proposed_openings": 19
+    "penetrations_in_proposed_openings": 19,
+    "proposed_openings": 19
    }
   },
-  "note": "Stages 04-06 kept no pre-correction clash records, so their in-run fixes are not counted. Zero remaining clashes is not claimed: open pairs and proposed openings awaiting approval remain."
+  "note": "Stages 04-06 kept no pre-correction clash records, so their in-run fixes are not counted. Zero remaining clashes is not claimed: open pairs and proposed openings awaiting approval remain.",
+  "stages_04_06_note": "penetrations = passes of new pipework or trays through proposed openings, counted per pass; they are neither clashes nor openings"
  },
  "clash_counters": [
   {
@@ -653,7 +694,7 @@
    "model_value": null,
    "status": "DOCUMENTED",
    "publish": true,
-   "publish_raw_value": false
+   "publish_raw_value": true
   },
   {
    "key": "issues_resolved",
@@ -666,7 +707,7 @@
    "model_value": null,
    "status": "DOCUMENTED",
    "publish": true,
-   "publish_raw_value": false
+   "publish_raw_value": true
   },
   {
    "key": "clashes_detected",
@@ -679,7 +720,7 @@
    "model_value": null,
    "status": "DOCUMENTED",
    "publish": true,
-   "publish_raw_value": false
+   "publish_raw_value": true
   },
   {
    "key": "clashes_resolved",
@@ -695,17 +736,17 @@
    "publish_raw_value": true
   },
   {
-   "key": "clashes_awaiting_approval",
-   "label": "Penetrations awaiting structural approval",
-   "raw_value": 171,
-   "unit": "pcs",
-   "display_value": "171",
-   "display_unit": "pcs",
-   "source": "HYD H3 pairs through proposed openings + Stage 04-06 penetrations through proposed openings",
+   "key": "clash_pairs_pending_approval",
+   "label": "Clash pairs pending structural approval of proposed openings",
+   "raw_value": 112,
+   "unit": "pairs",
+   "display_value": "112",
+   "display_unit": "pairs",
+   "source": "HYD H3 HARD pairs resolved by routing through proposed openings (element pairs, not openings)",
    "model_value": null,
    "status": "DOCUMENTED",
    "publish": true,
-   "publish_raw_value": false
+   "publish_raw_value": true
   },
   {
    "key": "clashes_open",
@@ -720,6 +761,21 @@
    "publish": false,
    "publish_raw_value": true,
    "note": "shown only as an open item, never as a headline"
+  },
+  {
+   "key": "proposed_openings_awaiting_approval",
+   "label": "Proposed openings awaiting structural approval",
+   "raw_value": 67,
+   "unit": "pcs",
+   "display_value": "67",
+   "display_unit": "pcs",
+   "source": "Stage 3.3 summary proposed_openings + Stage 04/05/06 builder's-work records",
+   "model_value": null,
+   "status": "DOCUMENTED",
+   "uncertain": "sum of per-stage records; openings shared between stages not checked",
+   "publish": false,
+   "publish_raw_value": false,
+   "note": "stage_03_3 28 + stage_04 18 + stage_05 2 + stage_06 19"
   }
  ],
  "discrepancies": [
@@ -745,7 +801,12 @@
    "metric": "hydronic summary categories",
    "record": 17870,
    "model": 17858,
-   "note": "category subtotals in the Stage 3.3 summary exceed its element total; model category counts used: {\"Mechanical Equipment\": 252, \"Pipe Accessory\": 2330, \"Pipe Support\": 1986, \"Pipe Fitting\": 4356, \"Pipe\": 7116, \"Support Packer Set\": 1818}"
+   "status": "EXPLAINED",
+   "double_counted_in_summary": {
+    "Air & Dirt Separator": 4,
+    "Pump (Twin-Head Inline)": 8
+   },
+   "note": "Stage 3.3 summary subtotals add up to 17870, 12 more than its own element total (= model): the types listed are Mechanical Equipment records counted both in plant_equipment and in the valves_and_accessories table; no element is missing. Model category counts: {\"Mechanical Equipment\": 252, \"Pipe Accessory\": 2330, \"Pipe Support\": 1986, \"Pipe Fitting\": 4356, \"Pipe\": 7116, \"Support Packer Set\": 1818}"
   }
  ],
  "animation": {
@@ -874,12 +935,12 @@
     "value": 388
    },
    {
-    "key": "clashes_awaiting_approval",
-    "label": "Penetrations awaiting structural approval",
-    "value": 171
+    "key": "clash_pairs_pending_approval",
+    "label": "Clash pairs pending structural approval of proposed openings",
+    "value": 112
    }
   ],
-  "open_items_line": "Open: 24 support intersections, 171 openings awaiting approval",
+  "open_items_line": "Open: 24 support-pair intersections; 112 clash pairs await structural approval of proposed openings",
   "final_overlay": [
    {
     "key": "network_total",

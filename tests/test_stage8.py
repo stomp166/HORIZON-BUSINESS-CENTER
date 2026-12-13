@@ -61,6 +61,30 @@ def test_clash_counters_balance_and_never_zero(stats):
     assert "Open:" in stats["animation"]["open_items_line"]
 
 
+def test_clash_pairs_are_not_openings(stats):
+    a = _all(stats)
+    pairs = a["clash_pairs_pending_approval"]
+    assert pairs["unit"] == "pairs" and pairs["raw_value"] == stats["physical_clashes"]["awaiting_structural_approval"]
+    op = a["proposed_openings_awaiting_approval"]
+    o = stats["carried_open_items"]
+    assert op["raw_value"] == o["stage_03_3"]["structural_openings_awaiting_approval"] + o["stage_04"] + \
+        o["stage_05"] + o["stage_06"]
+    assert not op["publish"] and op["key"] not in {k["key"] for k in stats["animation"]["clash_counters"]}
+    assert "171" not in json.dumps(stats["animation"]) and "openings awaiting" not in stats["animation"][
+        "open_items_line"]
+
+
+def test_elements_are_unique_active_records(stats):
+    tot = _all(stats)["elements_total"]
+    assert tot["unique_ids_in_model"] == tot["raw_value"] and tot["duplicate_ids_in_model"] == 0
+    chk = tot["record_files_check"]
+    assert all(v["matches_model"] for v in chk.values())
+    hvac = _all(stats)["elements_hvac"]["raw_value"]
+    assert sum(v["active_records"] for v in chk.values()) + hvac == tot["raw_value"]
+    d = next(x for x in stats["discrepancies"] if x["metric"] == "hydronic summary categories")
+    assert d["status"] == "EXPLAINED" and sum(d["double_counted_in_summary"].values()) == d["record"] - d["model"]
+
+
 def test_issues_deduplicated(stats):
     i = stats["issues"]
     assert i["unique_issues_after_dedup"] <= i["issue_records"]["total"]
