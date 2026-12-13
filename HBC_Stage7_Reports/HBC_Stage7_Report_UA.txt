@@ -1,0 +1,56 @@
+HORIZON BUSINESS CENTER - STAGE 07 - ВІЗУАЛЬНА КООРДИНАЦІЯ ТА ПІДГОТОВКА АНІМАЦІЇ - КОРОТКИЙ ЗВІТ
+==============================================================================
+Концептуальна візуалізаційна модель (ШІ). Не для будівництва, не сертифікована.
+Вхід: HORIZON_BC_STAGE_06.blend (md5 994710015767e5abd45c976626f2dcdb); вихід: HORIZON_BC_STAGE_07.blend.
+Об'єктів до/після: 33247 / 33256 (додано лише камери та лінії маршрутів); mesh до/після: 25976 / 25976.
+
+1. ПЕРЕВІРКИ
+   Фасад: 0 перетинів (30617 об'єктів мереж x 19 об'єктів фасаду; положення прихованих об'єктів - метод Stage 05; прогін 2026-12-13 08:30:47).
+   Стояки: 41 осей, розривів 0, з них видимих 0.
+   Маршрут R1_PLAN_TO_TILT: 468 точок, перешкод у межах 0.5 м: 0.
+   Маршрут R2_APPROACH_DESCEND_COLUMNS: 385 точок, перешкод у межах 0.5 м: 0.
+   Маршрут R3_EXIT_REVEAL: 179 точок, перешкод у межах 0.5 м: 0.
+   Маршрут R4_FINAL_FRAME: 423 точок, перешкод у межах 0.5 м: 0.
+   CAM_S7_01_PLAN_TOP_L03: обрізано ні, u [0.205, 0.795], v [0.04, 0.96].
+   CAM_S7_02_L03_FLYTHROUGH: перша перешкода по осі погляду 14.37 м.
+   CAM_S7_03_MEP_OVERVIEW: обрізано ні, u [0.04, 0.96], v [0.066, 0.934].
+   CAM_S7_04_ARCH_OVERVIEW: обрізано ні, u [0.148, 0.852], v [0.06, 0.94].
+   CAM_S7_05_FINAL_STATS: обрізано ні, u [0.03, 0.8], v [0.291, 0.919], точок у вільній зоні справа знизу 0.
+
+2. ВИПРАВЛЕННЯ
+   - SITE_Ground_Plane: location z -2.02 -> -0.21 (земля була нижче фундаментів; фундаменти стояли над землею, будівля виглядала на палях)
+   Геометрію інженерних систем не змінено: колізій на маршрутах камер і розривів стояків не знайдено.
+
+3. КЕРУВАННЯ ВИДИМІСТЮ (оборотне)
+   Текстовий блок HBC_Stage7_Visibility.py: preset(...) / show(...); перемикачі сцени HBC_SHOW_*.
+   Рівні: SITE, L01, L02, L03, L04, L05, L06, RF.
+   Групи: ARCH_SITE, ARCH_FOUNDATIONS, ARCH_SLABS, ARCH_COLUMNS, ARCH_BEAMS, ARCH_CORES, ARCH_EXT_WALLS, ARCH_FACADE, ARCH_ROOF, MEP_HVAC, MEP_HYDRONIC, MEP_PLUMBING, MEP_FIRE, MEP_ELECTRICAL, HELPERS.
+   Пресети: ALL - everything except helpers; ARCH_OVERVIEW - architecture with facade, no MEP (complete architectural overview); MEP_EXPOSED - structure + all MEP, facade and spandrels hidden (L03 interior flythrough, wing exit); MEP_OPEN_FRAME - as MEP_EXPOSED without beams: ceiling-zone MEP readable from outside (six-storey MEP overview, exit reveal, final frame; distant views only); CUTAWAY_L03 - L01-L03 only, facade hidden: L03 MEP exposed from above (plan view, tilt, approach).
+   Збережено з пресетом MEP_EXPOSED. Допоміжні об'єкти виключені з рендера: 96.
+
+4. КАМЕРИ ТА МАРШРУТИ
+   CAM_S7_01_PLAN_TOP_L03 - top-down orthographic plan of L03 (start of the plan-to-3D tilt) (CUTAWAY_L03)
+   CAM_S7_02_L03_FLYTHROUGH - interior ceiling-level MEP flythrough candidate, L03 SW wing (MEP_EXPOSED)
+   CAM_S7_03_MEP_OVERVIEW - full six-storey exposed MEP overview from the south courtyard side (MEP_OPEN_FRAME)
+   CAM_S7_04_ARCH_OVERVIEW - complete architectural overview without cropping (ARCH_OVERVIEW)
+   CAM_S7_05_FINAL_STATS - final open-frame presentation, lower right kept free for statistics (MEP_OPEN_FRAME)
+   R1_PLAN_TO_TILT - top-down plan of L03 tilting into the 3D engineering model (orthographic start: switch camera or use a long lens - Blender cannot blend ortho/perspective)
+   R2_APPROACH_DESCEND_COLUMNS - approach the exposed L03 MEP from above, descend outside the open south edge below the ceiling services, fly north between column lines x 0 / 8.4, turn east between column lines y 8.4 / 16.8
+   R3_EXIT_REVEAL - leave the wing through the open courtyard face, rise in the south courtyard between the H wings and pull back south revealing all six floors
+   R4_FINAL_FRAME - swing to the final open-frame presentation (CAM_S7_05_FINAL_STATS)
+
+5. BEFORE/AFTER (задокументовані у HBC_HeatingCooling_Corrections.json)
+   BA-1: L03 W: 16 x Clash / clearance - pipework vs rectangular duct (REV0 -> REV1)
+   BA-2: L03 W: 4 x Clash / clearance - fan coil units vs ceiling diffuser 4-way 600x600 (REV0 -> REV1)
+   BA-3: Stand HSUP-W-RF-12457 moved -0.21 m along W|CHWF|PRI -> HSUP-W-RF-18485 (REV7 -> REV8)
+
+6. ВІДОМІ ОБМЕЖЕННЯ ТА ВІДКРИТІ ПИТАННЯ
+   - Камери й маршрути - кандидати для Stage 09; анімацію не створено, рендер-налаштування не змінювались.
+   - Перехід план -> 3D: Blender не інтерполює ortho/perspective; потрібна зміна камери або довгий об'єктив.
+   - Під час R2 пресет змінюється з CUTAWAY_L03 на MEP_EXPOSED під стелею L03: верхні поверхи з'являються (маскувати рухом камери або розчиненням).
+   - Стояки показуються разом зі своїм поверхом за висотою об'єкта; довгі вертикальні елементи - за центром.
+   - Перевірка маршрутів - сфера 0.5 м навколо камери (вибір кадру, не критерій зазору).
+   - MEP_OPEN_FRAME ховає балки: підвіси Stage 3.1 до балок звисають без опори - лише для дальніх кадрів.
+   - Стелі, перегородки та меблі не змодельовані; простір поверхів відкритий.
+   Перенесено без змін: Stage 03.3 - 24 пари опор, 28 отворів, 96 анкерних вузлів; Stage 04 - 18 отворів; Stage 05 - 2 отвори; Stage 06 - 19 отворів.
+   Модель не готова до будівництва.

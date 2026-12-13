@@ -1,0 +1,1465 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "07 Visual coordination and animation preparation",
+ "disclaimer": "AI-assisted conceptual visualization model - NOT for construction and not certified. Stage 07 prepares visibility, cameras and routes for the animation; no engineering calculation.",
+ "generated": "2026-12-13 08:48:02",
+ "input": {
+  "file": "HORIZON_BC_STAGE_06.blend",
+  "md5": "994710015767e5abd45c976626f2dcdb"
+ },
+ "output": "HORIZON_BC_STAGE_07.blend",
+ "model": {
+  "objects_before": 33247,
+  "meshes_before": 25976,
+  "materials_before": 128,
+  "objects_after": 33256,
+  "meshes_after": 25976,
+  "materials_after": 128,
+  "added": {
+   "cameras": 5,
+   "route_curves": 4
+  },
+  "deleted": 0,
+  "system_geometry_changed": false
+ },
+ "checks": {
+  "facade": {
+   "executed": false,
+   "previous_run": {
+    "executed": true,
+    "scope": "every MEP object (Stages 02-06) against the facade glazing, mullions, spandrels and canopies; hidden objects placed from loc/rot/scale (Stage 05 method)",
+    "mep_objects": 30617,
+    "facade_objects": 19,
+    "triangles": 22776,
+    "hits": 0,
+    "hit_list": [],
+    "generated": "2026-12-13 08:30:47"
+   }
+  },
+  "risers": {
+   "scope": "vertical continuity of each riser axis in the HVAC / HYD / PLB / FP / EL riser collections (gaps > 20 mm; gaps inside a slab thickness are not visible)",
+   "objects": 721,
+   "axes": 41,
+   "gaps_total": 0,
+   "visible_gaps": [],
+   "gaps_hidden_in_slab": 0
+  },
+  "interior_lane_selection": {
+   "tests": 1,
+   "rejected": [],
+   "chosen": {
+    "x": 4.2,
+    "y": 12.6,
+    "z": 10.4
+   }
+  }
+ },
+ "fixes": [
+  {
+   "object": "SITE_Ground_Plane",
+   "change": "location z",
+   "before": -2.02,
+   "after": -0.21,
+   "reason": "ground plane lay below the pad footings (-2.0 m): footings, tie beams and the raft stood above ground and the building read as on stilts; the plane now sits just below the L01 slab soffit, foundations stay in the model (buried)"
+  }
+ ],
+ "render_exclusions": {
+  "helpers_hidden_by_object_flags": 96,
+  "helper_sources": [
+   "00_SITE_GRIDS_LEVELS grid lines / bubbles / labels (ground kept)",
+   "HYD_70_RESERVED_ZONES_FUTURE_MEP",
+   "PLB_70_RESERVED_ZONES_STAGE05",
+   "text labels in MEP collections (rooftop sign kept)"
+  ],
+  "already_excluded_collections_kept": [
+   "EL_93_BUILDERS_WORK_PROPOSED",
+   "FP_93_BUILDERS_WORK_PROPOSED",
+   "HVAC_80_SUPERSEDED_REV0",
+   "HVAC_90_CLASH_MARKERS",
+   "HVAC_91_ISSUES_OPEN_REV0",
+   "HVAC_92_ISSUES_RESOLVED_REV1",
+   "HVAC_93_BUILDERS_WORK_REV1",
+   "HYD_33_SUPERSEDED_REV7",
+   "HYD_80_SUPERSEDED_REV0",
+   "HYD_85_S32_GAPS_OPEN_REV6",
+   "HYD_86_S32_GAPS_RESOLVED_REV7",
+   "HYD_87_S32_GAPS_UNRESOLVED_REV7",
+   "HYD_88_S33_SUPPORTS_OPEN_REV7",
+   "HYD_89_S33_SUPPORTS_RESOLVED_REV8",
+   "HYD_90_S33_SUPPORTS_UNRESOLVED_REV8",
+   "HYD_91_ISSUES_OPEN_REV0",
+   "HYD_92_ISSUES_RESOLVED",
+   "HYD_93_BUILDERS_WORK_PROPOSED",
+   "HYD_94_ISSUES_UNRESOLVED",
+   "HYD_95_S31_ISSUES_OPEN_REV5",
+   "HYD_96_S31_ISSUES_RESOLVED_REV6",
+   "HYD_97_S31_ISSUES_UNRESOLVED_REV6",
+   "PLB_93_BUILDERS_WORK_PROPOSED"
+  ],
+  "envelope_collections_unexcluded": [
+   "L01_ENVELOPE",
+   "L02_ENVELOPE",
+   "L03_ENVELOPE",
+   "L04_ENVELOPE",
+   "L05_ENVELOPE",
+   "L06_ENVELOPE",
+   "RF_ENVELOPE"
+  ],
+  "route_curves": "not renderable (no bevel) and hide_render",
+  "objects_hidden_before_stage07": {
+   "count": 2,
+   "names": [
+    "RF_SLAB",
+    "RF_PARAPET"
+   ],
+   "now": "controlled by their visibility group (roof: ARCH_ROOF)"
+  }
+ },
+ "visibility_controls": {
+  "controller_text_block": "HBC_Stage7_Visibility.py",
+  "object_properties": [
+   "HBC_VIS_LEVEL",
+   "HBC_VIS_GROUP"
+  ],
+  "scene_toggles": [
+   "HBC_SHOW_SITE",
+   "HBC_SHOW_L01",
+   "HBC_SHOW_L02",
+   "HBC_SHOW_L03",
+   "HBC_SHOW_L04",
+   "HBC_SHOW_L05",
+   "HBC_SHOW_L06",
+   "HBC_SHOW_RF",
+   "HBC_SHOW_ARCH_SITE",
+   "HBC_SHOW_ARCH_FOUNDATIONS",
+   "HBC_SHOW_ARCH_SLABS",
+   "HBC_SHOW_ARCH_COLUMNS",
+   "HBC_SHOW_ARCH_BEAMS",
+   "HBC_SHOW_ARCH_CORES",
+   "HBC_SHOW_ARCH_EXT_WALLS",
+   "HBC_SHOW_ARCH_FACADE",
+   "HBC_SHOW_ARCH_ROOF",
+   "HBC_SHOW_MEP_HVAC",
+   "HBC_SHOW_MEP_HYDRONIC",
+   "HBC_SHOW_MEP_PLUMBING",
+   "HBC_SHOW_MEP_FIRE",
+   "HBC_SHOW_MEP_ELECTRICAL",
+   "HBC_SHOW_HELPERS"
+  ],
+  "levels": [
+   "SITE",
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "RF"
+  ],
+  "groups": [
+   "ARCH_SITE",
+   "ARCH_FOUNDATIONS",
+   "ARCH_SLABS",
+   "ARCH_COLUMNS",
+   "ARCH_BEAMS",
+   "ARCH_CORES",
+   "ARCH_EXT_WALLS",
+   "ARCH_FACADE",
+   "ARCH_ROOF",
+   "MEP_HVAC",
+   "MEP_HYDRONIC",
+   "MEP_PLUMBING",
+   "MEP_FIRE",
+   "MEP_ELECTRICAL",
+   "HELPERS"
+  ],
+  "presets": {
+   "ALL": {
+    "off": [
+     "HELPERS"
+    ],
+    "use": "everything except helpers",
+    "objects_shown": 31779
+   },
+   "ARCH_OVERVIEW": {
+    "off": [
+     "HELPERS",
+     "MEP_HVAC",
+     "MEP_HYDRONIC",
+     "MEP_PLUMBING",
+     "MEP_FIRE",
+     "MEP_ELECTRICAL"
+    ],
+    "use": "architecture with facade, no MEP (complete architectural overview)",
+    "objects_shown": 1162
+   },
+   "MEP_EXPOSED": {
+    "off": [
+     "HELPERS",
+     "ARCH_FACADE",
+     "ARCH_EXT_WALLS"
+    ],
+    "use": "structure + all MEP, facade and spandrels hidden (L03 interior flythrough, wing exit)",
+    "objects_shown": 31760
+   },
+   "MEP_OPEN_FRAME": {
+    "off": [
+     "HELPERS",
+     "ARCH_FACADE",
+     "ARCH_EXT_WALLS",
+     "ARCH_BEAMS"
+    ],
+    "use": "as MEP_EXPOSED without beams: ceiling-zone MEP readable from outside (six-storey MEP overview, exit reveal, final frame; distant views only)",
+    "objects_shown": 31310
+   },
+   "CUTAWAY_L03": {
+    "off": [
+     "HELPERS",
+     "ARCH_FACADE",
+     "ARCH_EXT_WALLS",
+     "L04",
+     "L05",
+     "L06",
+     "RF"
+    ],
+    "use": "L01-L03 only, facade hidden: L03 MEP exposed from above (plan view, tilt, approach)",
+    "objects_shown": 15337
+   }
+  },
+  "saved_preset": "MEP_EXPOSED",
+  "objects_classified": 31875,
+  "presets_verified_after_apply": {
+   "ALL": true,
+   "ARCH_OVERVIEW": true,
+   "MEP_EXPOSED": true,
+   "MEP_OPEN_FRAME": true,
+   "CUTAWAY_L03": true
+  },
+  "preset_apply_seconds_background": {
+   "ALL": 0.04,
+   "ARCH_OVERVIEW": 0.04,
+   "MEP_EXPOSED": 0.04,
+   "MEP_OPEN_FRAME": 0.04,
+   "CUTAWAY_L03": 0.04
+  },
+  "objects_by_group": {
+   "ARCH_SITE": 1,
+   "HELPERS": 96,
+   "ARCH_FOUNDATIONS": 149,
+   "ARCH_SLABS": 12,
+   "ARCH_COLUMNS": 324,
+   "ARCH_CORES": 96,
+   "ARCH_FACADE": 13,
+   "ARCH_EXT_WALLS": 6,
+   "ARCH_BEAMS": 450,
+   "ARCH_ROOF": 111,
+   "MEP_HVAC": 3370,
+   "MEP_HYDRONIC": 17858,
+   "MEP_PLUMBING": 2938,
+   "MEP_FIRE": 4580,
+   "MEP_ELECTRICAL": 1871
+  },
+  "objects_by_level": {
+   "SITE": 95,
+   "L01": 5271,
+   "L02": 5044,
+   "L03": 5031,
+   "L04": 5024,
+   "L05": 5038,
+   "L06": 5080,
+   "RF": 1292
+  },
+  "note": "collection visibility cannot be keyframed in Blender; object hide flags can (Stage 09)"
+ },
+ "cameras": [
+  {
+   "name": "CAM_S7_01_PLAN_TOP_L03",
+   "purpose": "top-down orthographic plan of L03 (start of the plan-to-3D tilt)",
+   "preset": "CUTAWAY_L03",
+   "type": "ORTHO",
+   "location": [
+    29.4,
+    33.6,
+    150.0
+   ],
+   "look_at": [
+    29.4,
+    33.6,
+    8.4
+   ],
+   "rotation_deg": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "ortho_scale": 115.17,
+   "framing": {
+    "points": 121496,
+    "u_range": [
+     0.205,
+     0.795
+    ],
+    "v_range": [
+     0.04,
+     0.96
+    ],
+    "frame_fill": 0.543,
+    "cropped": false
+   }
+  },
+  {
+   "name": "CAM_S7_02_L03_FLYTHROUGH",
+   "purpose": "interior ceiling-level MEP flythrough candidate, L03 SW wing",
+   "preset": "MEP_EXPOSED",
+   "type": "PERSP",
+   "location": [
+    4.2,
+    1.2,
+    10.4
+   ],
+   "look_at": [
+    5.0,
+    20.0,
+    11.5
+   ],
+   "rotation_deg": [
+    93.35,
+    -0.0,
+    -2.44
+   ],
+   "lens_mm": 18.0,
+   "shift": [
+    0.0,
+    0.0
+   ],
+   "view_axis_first_hit": {
+    "object": "FP_SprinklerBranchLine_SPR-SW-L03-01448",
+    "distance_m": 14.37
+   },
+   "camera_bubble_hit": null
+  },
+  {
+   "name": "CAM_S7_03_MEP_OVERVIEW",
+   "purpose": "full six-storey exposed MEP overview from the south courtyard side",
+   "preset": "MEP_OPEN_FRAME",
+   "type": "PERSP",
+   "location": [
+    53.43,
+    -56.1,
+    25.05
+   ],
+   "look_at": [
+    29.4,
+    33.6,
+    12.0
+   ],
+   "rotation_deg": [
+    82.0,
+    -0.0,
+    15.0
+   ],
+   "lens_mm": 35.0,
+   "shift": [
+    -0.0848,
+    -0.0673
+   ],
+   "framing": {
+    "points": 249264,
+    "u_range": [
+     0.04,
+     0.96
+    ],
+    "v_range": [
+     0.066,
+     0.934
+    ],
+    "frame_fill": 0.799,
+    "cropped": false
+   }
+  },
+  {
+   "name": "CAM_S7_04_ARCH_OVERVIEW",
+   "purpose": "complete architectural overview without cropping",
+   "preset": "ARCH_OVERVIEW",
+   "type": "PERSP",
+   "location": [
+    -37.8,
+    -62.37,
+    64.16
+   ],
+   "look_at": [
+    29.4,
+    33.6,
+    12.0
+   ],
+   "rotation_deg": [
+    66.0,
+    0.0,
+    -35.0
+   ],
+   "lens_mm": 35.0,
+   "shift": [
+    0.0283,
+    -0.0639
+   ],
+   "framing": {
+    "points": 8080,
+    "u_range": [
+     0.148,
+     0.852
+    ],
+    "v_range": [
+     0.06,
+     0.94
+    ],
+    "frame_fill": 0.62,
+    "cropped": false
+   }
+  },
+  {
+   "name": "CAM_S7_05_FINAL_STATS",
+   "purpose": "final open-frame presentation, lower right kept free for statistics",
+   "preset": "MEP_OPEN_FRAME",
+   "type": "PERSP",
+   "location": [
+    -73.78,
+    -47.01,
+    28.08
+   ],
+   "look_at": [
+    29.4,
+    33.6,
+    12.0
+   ],
+   "rotation_deg": [
+    83.0,
+    -0.0,
+    -52.0
+   ],
+   "lens_mm": 40.0,
+   "shift": [
+    0.0775,
+    -0.1001
+   ],
+   "framing": {
+    "points": 249264,
+    "u_range": [
+     0.03,
+     0.8
+    ],
+    "v_range": [
+     0.291,
+     0.919
+    ],
+    "frame_fill": 0.484,
+    "cropped": false,
+    "lower_right_free_box": [
+     0.62,
+     1.0,
+     0.0,
+     0.36
+    ],
+    "points_in_free_box": 0
+   }
+  }
+ ],
+ "active_camera_unchanged": "CAM_HYD_Building",
+ "camera_routes": [
+  {
+   "name": "R1_PLAN_TO_TILT",
+   "purpose": "top-down plan of L03 tilting into the 3D engineering model (orthographic start: switch camera or use a long lens - Blender cannot blend ortho/perspective)",
+   "waypoints": [
+    {
+     "location": [
+      29.4,
+      33.6,
+      150.0
+     ],
+     "look_at": [
+      29.4,
+      33.6,
+      8.4
+     ],
+     "preset": "CUTAWAY_L03"
+    },
+    {
+     "location": [
+      -28.0,
+      6.0,
+      52.0
+     ],
+     "look_at": [
+      20.0,
+      26.0,
+      9.5
+     ],
+     "preset": "CUTAWAY_L03"
+    }
+   ],
+   "samples_checked": 468,
+   "camera_bubble_m": 0.5,
+   "blocked_samples": 0,
+   "blocked": [],
+   "clear": true
+  },
+  {
+   "name": "R2_APPROACH_DESCEND_COLUMNS",
+   "purpose": "approach the exposed L03 MEP from above, descend outside the open south edge below the ceiling services, fly north between column lines x 0 / 8.4, turn east between column lines y 8.4 / 16.8",
+   "waypoints": [
+    {
+     "location": [
+      -28.0,
+      6.0,
+      52.0
+     ],
+     "look_at": [
+      20.0,
+      26.0,
+      9.5
+     ],
+     "preset": "CUTAWAY_L03"
+    },
+    {
+     "location": [
+      -6.0,
+      -16.0,
+      26.0
+     ],
+     "look_at": [
+      8.0,
+      10.0,
+      11.0
+     ],
+     "preset": "CUTAWAY_L03"
+    },
+    {
+     "location": [
+      4.2,
+      -9.0,
+      15.5
+     ],
+     "look_at": [
+      5.2,
+      10.0,
+      11.2
+     ],
+     "preset": "CUTAWAY_L03"
+    },
+    {
+     "location": [
+      4.2,
+      -2.5,
+      10.4
+     ],
+     "look_at": [
+      4.7,
+      12.0,
+      11.3
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      4.2,
+      9.6,
+      10.4
+     ],
+     "look_at": [
+      5.0,
+      21.6,
+      11.4
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      4.3,
+      10.38,
+      10.4
+     ],
+     "look_at": [
+      14.3,
+      14.38,
+      11.2
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      4.6,
+      11.1,
+      10.4
+     ],
+     "look_at": [
+      14.6,
+      15.1,
+      11.2
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      5.08,
+      11.72,
+      10.4
+     ],
+     "look_at": [
+      15.08,
+      15.72,
+      11.2
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      5.7,
+      12.2,
+      10.4
+     ],
+     "look_at": [
+      15.7,
+      16.2,
+      11.2
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      6.42,
+      12.5,
+      10.4
+     ],
+     "look_at": [
+      16.42,
+      16.5,
+      11.2
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      7.2,
+      12.6,
+      10.4
+     ],
+     "look_at": [
+      17.2,
+      16.6,
+      11.2
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      19.5,
+      12.6,
+      10.4
+     ],
+     "look_at": [
+      34.0,
+      10.6,
+      11.0
+     ],
+     "preset": "MEP_EXPOSED"
+    }
+   ],
+   "samples_checked": 385,
+   "camera_bubble_m": 0.5,
+   "blocked_samples": 0,
+   "blocked": [],
+   "clear": true
+  },
+  {
+   "name": "R3_EXIT_REVEAL",
+   "purpose": "leave the wing through the open courtyard face, rise in the south courtyard between the H wings and pull back south revealing all six floors",
+   "waypoints": [
+    {
+     "location": [
+      19.5,
+      12.6,
+      10.4
+     ],
+     "look_at": [
+      34.0,
+      10.6,
+      11.0
+     ],
+     "preset": "MEP_EXPOSED"
+    },
+    {
+     "location": [
+      27.0,
+      9.0,
+      12.5
+     ],
+     "look_at": [
+      29.4,
+      34.0,
+      12.0
+     ],
+     "preset": "MEP_OPEN_FRAME"
+    },
+    {
+     "location": [
+      29.4,
+      -26.0,
+      20.0
+     ],
+     "look_at": [
+      29.4,
+      34.0,
+      12.0
+     ],
+     "preset": "MEP_OPEN_FRAME"
+    }
+   ],
+   "samples_checked": 179,
+   "camera_bubble_m": 0.5,
+   "blocked_samples": 0,
+   "blocked": [],
+   "clear": true
+  },
+  {
+   "name": "R4_FINAL_FRAME",
+   "purpose": "swing to the final open-frame presentation (CAM_S7_05_FINAL_STATS)",
+   "waypoints": [
+    {
+     "location": [
+      29.4,
+      -26.0,
+      20.0
+     ],
+     "look_at": [
+      29.4,
+      34.0,
+      12.0
+     ],
+     "preset": "MEP_OPEN_FRAME"
+    },
+    {
+     "location": [
+      -73.78,
+      -47.01,
+      28.08
+     ],
+     "look_at": [
+      29.4,
+      33.6,
+      12.0
+     ],
+     "preset": "MEP_OPEN_FRAME"
+    }
+   ],
+   "samples_checked": 423,
+   "camera_bubble_m": 0.5,
+   "blocked_samples": 0,
+   "blocked": [],
+   "clear": true
+  }
+ ],
+ "before_after": [
+  {
+   "id": "BA-1",
+   "why_selected": "hydronic bundle vs rectangular ducts at L03 west wing ceiling - on the interior flythrough floor",
+   "title": "L03 W: 16 x Clash / clearance - pipework vs rectangular duct",
+   "rule": "H3 Clash / clearance",
+   "level": "L03",
+   "status": "RESOLVED",
+   "detected_in": "REV0",
+   "resolved_in": [
+    "REV1"
+   ],
+   "findings": 16,
+   "measured_before_m": 0.0,
+   "source_criterion_m": 0.025,
+   "example_pairs": [
+    {
+     "finding": "S3-F-0323",
+     "element": {
+      "object": "HYD_Pipe_HWF-W-L03-04879",
+      "exists": true,
+      "collection": "HYD_L03_HEATING"
+     },
+     "element_id": "HWF-W-L03-04879",
+     "other": {
+      "object": "HVAC_RectangularDuct_RA-W-L03-00854",
+      "exists": true,
+      "collection": "HVAC_L03_RETURN_AIR"
+     },
+     "measured_m": 0.0,
+     "point": [
+      13.6,
+      7.94,
+      11.48
+     ]
+    },
+    {
+     "finding": "S3-F-0324",
+     "element": {
+      "object": "HYD_Pipe_HWF-W-L03-04879",
+      "exists": true,
+      "collection": "HYD_L03_HEATING"
+     },
+     "element_id": "HWF-W-L03-04879",
+     "other": {
+      "object": "HVAC_RectangularDuct_SA-W-L03-00757",
+      "exists": true,
+      "collection": "HVAC_L03_SUPPLY_AIR"
+     },
+     "measured_m": 0.0,
+     "point": [
+      4.2,
+      7.94,
+      11.48
+     ]
+    },
+    {
+     "finding": "S3-F-0325",
+     "element": {
+      "object": "HYD_Pipe_HWR-W-L03-04902",
+      "exists": true,
+      "collection": "HYD_L03_HEATING"
+     },
+     "element_id": "HWR-W-L03-04902",
+     "other": {
+      "object": "HVAC_RectangularDuct_RA-W-L03-00854",
+      "exists": true,
+      "collection": "HVAC_L03_RETURN_AIR"
+     },
+     "measured_m": 0.0,
+     "point": [
+      13.6,
+      7.828,
+      11.48
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "id": "R1-A153",
+     "kind": "hop",
+     "title": "Raise bundle NW|L03|W over HVAC_RectangularDuct_RA-W-L03-00875 (hop into the beam bay, air vents at the crest)"
+    },
+    {
+     "id": "R1-A154",
+     "kind": "hop",
+     "title": "Raise bundle NW|L03|W over HVAC_RectangularDuct_SA-W-L03-00836 (hop into the beam bay, air vents at the crest)"
+    },
+    {
+     "id": "R1-A177",
+     "kind": "hop",
+     "title": "Raise bundle SW|L03|W over HVAC_RectangularDuct_RA-W-L03-00854 (hop into the beam bay, air vents at the crest)"
+    },
+    {
+     "id": "R1-A178",
+     "kind": "hop",
+     "title": "Raise bundle SW|L03|W over HVAC_RectangularDuct_SA-W-L03-00757 (hop into the beam bay, air vents at the crest)"
+    }
+   ],
+   "elements_in_findings": 8,
+   "elements_recorded_modified": 8,
+   "before_geometry": [
+    {
+     "object": "HYD_REV0_Superseded_L03_CHW",
+     "exists": true,
+     "collection": "HYD_80_SUPERSEDED_REV0"
+    },
+    {
+     "object": "HYD_REV0_Superseded_L03_HTG",
+     "exists": true,
+     "collection": "HYD_80_SUPERSEDED_REV0"
+    }
+   ],
+   "after_geometry": [
+    {
+     "object": "HYD_Pipe_CHWF-W-L03-04923",
+     "exists": true,
+     "collection": "HYD_L03_CHILLED_WATER"
+    },
+    {
+     "object": "HYD_Pipe_CHWF-W-L03-05368",
+     "exists": true,
+     "collection": "HYD_L03_CHILLED_WATER"
+    },
+    {
+     "object": "HYD_Pipe_CHWR-W-L03-04947",
+     "exists": true,
+     "collection": "HYD_L03_CHILLED_WATER"
+    },
+    {
+     "object": "HYD_Pipe_CHWR-W-L03-05392",
+     "exists": true,
+     "collection": "HYD_L03_CHILLED_WATER"
+    },
+    {
+     "object": "HYD_Pipe_HWF-W-L03-04879",
+     "exists": true,
+     "collection": "HYD_L03_HEATING"
+    },
+    {
+     "object": "HYD_Pipe_HWF-W-L03-05324",
+     "exists": true,
+     "collection": "HYD_L03_HEATING"
+    }
+   ],
+   "markers": {
+    "open": {
+     "object": "HYD_ISSUE_S3-ISS-038_OPEN",
+     "exists": true,
+     "collection": "HYD_91_ISSUES_OPEN_REV0"
+    },
+    "resolved": {
+     "object": "HYD_ISSUE_S3-ISS-038_RESOLVED",
+     "exists": true,
+     "collection": "HYD_92_ISSUES_RESOLVED"
+    }
+   },
+   "focus_point": [
+    13.6,
+    7.94,
+    11.48
+   ],
+   "distance_to_interior_route_m": 4.79,
+   "source": {
+    "file": "HBC_HeatingCooling_Corrections.json",
+    "records": [
+     "issues/S3-ISS-038",
+     "findings",
+     "actions",
+     "element_changes.modified"
+    ]
+   },
+   "animation_note": "BEFORE = REV0 network object (merged, excluded collection HYD_80_SUPERSEDED_REV0) + red marker; hide the current L03 network of the same system while it is shown. AFTER = current objects + green marker."
+  },
+  {
+   "id": "BA-2",
+   "why_selected": "fan coil units vs 4-way ceiling diffusers at L03 west wing",
+   "title": "L03 W: 4 x Clash / clearance - fan coil units vs ceiling diffuser 4-way 600x600",
+   "rule": "H3 Clash / clearance",
+   "level": "L03",
+   "status": "RESOLVED",
+   "detected_in": "REV0",
+   "resolved_in": [
+    "REV1"
+   ],
+   "findings": 4,
+   "measured_before_m": 0.0,
+   "source_criterion_m": 0.025,
+   "example_pairs": [
+    {
+     "finding": "S3-F-0331",
+     "element": {
+      "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05054",
+      "exists": true,
+      "collection": "HYD_L03_FAN_COILS"
+     },
+     "element_id": "HEQ-W-L03-05054",
+     "other": {
+      "object": "HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00661",
+      "exists": true,
+      "collection": "HVAC_L03_TERMINALS"
+     },
+     "measured_m": 0.0,
+     "point": [
+      15.852,
+      14.507,
+      11.385
+     ]
+    },
+    {
+     "finding": "S3-F-0332",
+     "element": {
+      "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05079",
+      "exists": true,
+      "collection": "HYD_L03_FAN_COILS"
+     },
+     "element_id": "HEQ-W-L03-05079",
+     "other": {
+      "object": "HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00645",
+      "exists": true,
+      "collection": "HVAC_L03_TERMINALS"
+     },
+     "measured_m": 0.0,
+     "point": [
+      15.852,
+      22.908,
+      11.385
+     ]
+    },
+    {
+     "finding": "S3-F-0345",
+     "element": {
+      "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05499",
+      "exists": true,
+      "collection": "HYD_L03_FAN_COILS"
+     },
+     "element_id": "HEQ-W-L03-05499",
+     "other": {
+      "object": "HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00722",
+      "exists": true,
+      "collection": "HVAC_L03_TERMINALS"
+     },
+     "measured_m": 0.0,
+     "point": [
+      15.852,
+      52.693,
+      11.385
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "id": "R1-A201",
+     "kind": "fcu_shift",
+     "title": "Shift NW|L03|FCU-E2 by -0.35 m along its strip to clear HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00722"
+    },
+    {
+     "id": "R1-A202",
+     "kind": "fcu_shift",
+     "title": "Shift NW|L03|FCU-E3 by -0.35 m along its strip to clear HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00706"
+    },
+    {
+     "id": "R1-A225",
+     "kind": "fcu_shift",
+     "title": "Shift SW|L03|FCU-E2 by -0.35 m along its strip to clear HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00661"
+    },
+    {
+     "id": "R1-A226",
+     "kind": "fcu_shift",
+     "title": "Shift SW|L03|FCU-E3 by -0.35 m along its strip to clear HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00645"
+    }
+   ],
+   "elements_in_findings": 4,
+   "elements_recorded_modified": 4,
+   "before_geometry": [
+    {
+     "object": "HYD_REV0_Superseded_L03_FCU",
+     "exists": true,
+     "collection": "HYD_80_SUPERSEDED_REV0"
+    }
+   ],
+   "after_geometry": [
+    {
+     "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05054",
+     "exists": true,
+     "collection": "HYD_L03_FAN_COILS"
+    },
+    {
+     "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05079",
+     "exists": true,
+     "collection": "HYD_L03_FAN_COILS"
+    },
+    {
+     "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05499",
+     "exists": true,
+     "collection": "HYD_L03_FAN_COILS"
+    },
+    {
+     "object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05524",
+     "exists": true,
+     "collection": "HYD_L03_FAN_COILS"
+    }
+   ],
+   "markers": {
+    "open": {
+     "object": "HYD_ISSUE_S3-ISS-039_OPEN",
+     "exists": true,
+     "collection": "HYD_91_ISSUES_OPEN_REV0"
+    },
+    "resolved": {
+     "object": "HYD_ISSUE_S3-ISS-039_RESOLVED",
+     "exists": true,
+     "collection": "HYD_92_ISSUES_RESOLVED"
+    }
+   },
+   "focus_point": [
+    15.852,
+    14.507,
+    11.385
+   ],
+   "distance_to_interior_route_m": 2.15,
+   "source": {
+    "file": "HBC_HeatingCooling_Corrections.json",
+    "records": [
+     "issues/S3-ISS-039",
+     "findings",
+     "actions",
+     "element_changes.modified"
+    ]
+   },
+   "animation_note": "BEFORE = REV0 network object (merged, excluded collection HYD_80_SUPERSEDED_REV0) + red marker; hide the current L03 network of the same system while it is shown. AFTER = current objects + green marker."
+  },
+  {
+   "id": "BA-3",
+   "why_selected": "single, clearly visible roof support move with kept BEFORE object",
+   "title": "Stand HSUP-W-RF-12457 moved -0.21 m along W|CHWF|PRI -> HSUP-W-RF-18485",
+   "rule": "H11 Support vs support intersection",
+   "level": "RF",
+   "status": "RESOLVED",
+   "detected_in": "REV7",
+   "resolved_in": [
+    "REV8"
+   ],
+   "findings": 1,
+   "example_pairs": [
+    {
+     "finding": "S33-F-001",
+     "element_id": "HSUP-W-RF-12457",
+     "other_id": "HSUP-W-RF-00274",
+     "point": [
+      8.0,
+      30.205,
+      24.767
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "id": "S33-A029",
+     "kind": "move",
+     "title": "Stand HSUP-W-RF-12457 moved -0.21 m along W|CHWF|PRI -> HSUP-W-RF-18485"
+    }
+   ],
+   "before_geometry": [
+    {
+     "object": "HYD_RoofPipeStandSinglePostArm_HSUP-W-RF-12457",
+     "exists": true,
+     "collection": "HYD_33_SUPERSEDED_REV7"
+    },
+    {
+     "object": "HYD_S32_PackerSet_HSUP-W-RF-16683",
+     "exists": true,
+     "collection": "HYD_33_SUPERSEDED_REV7"
+    }
+   ],
+   "after_geometry": [
+    {
+     "object": "HYD_RoofPipeStandSinglePostArm_HSUP-W-RF-18485",
+     "exists": true,
+     "collection": "HYD_33_RF_SUPPORTS_REV8"
+    },
+    {
+     "object": "HYD_S33_PackerSet_HSUP-W-RF-18491",
+     "exists": true,
+     "collection": "HYD_33_RF_SUPPORT_PACKERS"
+    }
+   ],
+   "markers": {
+    "open": [
+     {
+      "object": "HYD_S33_ISSUE_S33-F-001_OPEN_REV7",
+      "exists": true,
+      "collection": "HYD_88_S33_SUPPORTS_OPEN_REV7"
+     }
+    ],
+    "resolved": [
+     {
+      "object": "HYD_S33_ISSUE_S33-F-001_RESOLVED_REV8",
+      "exists": true,
+      "collection": "HYD_89_S33_SUPPORTS_RESOLVED_REV8"
+     }
+    ]
+   },
+   "focus_point": [
+    7.085,
+    30.29,
+    24.768
+   ],
+   "source": {
+    "file": "HBC_HeatingCooling_Corrections.json",
+    "records": [
+     "actions/S33-A029",
+     "findings/S33-F-001",
+     "animation_data.stage3_3.sequence step 29"
+    ]
+   },
+   "animation_note": "BEFORE objects are kept in the excluded collection HYD_33_SUPERSEDED_REV7."
+  }
+ ],
+ "look": {
+  "architecture": [
+   {
+    "material": "HBC_Concrete_Structure",
+    "objects": 324,
+    "rgba_linear": [
+     0.7,
+     0.7,
+     0.68,
+     1.0
+    ]
+   },
+   {
+    "material": "HBC_Concrete_Slab",
+    "objects": 12,
+    "rgba_linear": [
+     0.79,
+     0.79,
+     0.77,
+     1.0
+    ]
+   }
+  ],
+  "systems": {
+   "MEP_HVAC": [
+    {
+     "material": "HVAC_SupplyAir_Duct",
+     "objects": 1752,
+     "rgba_linear": [
+      0.045,
+      0.28,
+      0.78,
+      1.0
+     ]
+    },
+    {
+     "material": "HVAC_Diffuser_White",
+     "objects": 804,
+     "rgba_linear": [
+      0.9,
+      0.9,
+      0.88,
+      1.0
+     ]
+    },
+    {
+     "material": "HVAC_ReturnAir_Duct",
+     "objects": 424,
+     "rgba_linear": [
+      0.3,
+      0.6,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "material": "HVAC_Galvanised_Steel",
+     "objects": 374,
+     "rgba_linear": [
+      0.62,
+      0.64,
+      0.66,
+      1.0
+     ]
+    }
+   ],
+   "MEP_HYDRONIC": [
+    {
+     "material": "HYD_Support_Galvanised",
+     "objects": 3804,
+     "rgba_linear": [
+      0.305,
+      0.323,
+      0.342,
+      1.0
+     ]
+    },
+    {
+     "material": "HYD_CHW_Return_Pipe",
+     "objects": 3770,
+     "rgba_linear": [
+      0.206,
+      0.093,
+      0.408,
+      1.0
+     ]
+    },
+    {
+     "material": "HYD_LTHW_Return_Pipe",
+     "objects": 3682,
+     "rgba_linear": [
+      0.577,
+      0.218,
+      0.047,
+      1.0
+     ]
+    },
+    {
+     "material": "HYD_CHW_Flow_Pipe",
+     "objects": 3180,
+     "rgba_linear": [
+      0.086,
+      0.013,
+      0.243,
+      1.0
+     ]
+    }
+   ],
+   "MEP_PLUMBING": [
+    {
+     "material": "PLB_DCW_Insulated",
+     "objects": 988,
+     "rgba_linear": [
+      0.0,
+      0.402,
+      0.515,
+      1.0
+     ]
+    },
+    {
+     "material": "PLB_SAN_Pipe",
+     "objects": 604,
+     "rgba_linear": [
+      0.202,
+      0.084,
+      0.027,
+      1.0
+     ]
+    },
+    {
+     "material": "PLB_DHW_Insulated",
+     "objects": 464,
+     "rgba_linear": [
+      0.604,
+      0.014,
+      0.188,
+      1.0
+     ]
+    },
+    {
+     "material": "PLB_DHWR_Insulated",
+     "objects": 230,
+     "rgba_linear": [
+      0.888,
+      0.238,
+      0.527,
+      1.0
+     ]
+    }
+   ],
+   "MEP_FIRE": [
+    {
+     "material": "FP_SPR_Pipe",
+     "objects": 3060,
+     "rgba_linear": [
+      0.552,
+      0.008,
+      0.012,
+      1.0
+     ]
+    },
+    {
+     "material": "FP_Support_Clamp",
+     "objects": 1284,
+     "rgba_linear": [
+      0.061,
+      0.065,
+      0.072,
+      1.0
+     ]
+    },
+    {
+     "material": "FP_SPR_Valve",
+     "objects": 162,
+     "rgba_linear": [
+      0.304,
+      0.004,
+      0.006,
+      1.0
+     ]
+    },
+    {
+     "material": "FP_FPM_Pipe",
+     "objects": 45,
+     "rgba_linear": [
+      0.305,
+      0.004,
+      0.007,
+      1.0
+     ]
+    }
+   ],
+   "MEP_ELECTRICAL": [
+    {
+     "material": "EL_Luminaire_Housing",
+     "objects": 1260,
+     "rgba_linear": [
+      0.855,
+      0.855,
+      0.839,
+      1.0
+     ]
+    },
+    {
+     "material": "EL_Support_Galvanised",
+     "objects": 514,
+     "rgba_linear": [
+      0.305,
+      0.323,
+      0.342,
+      1.0
+     ]
+    },
+    {
+     "material": "EL_Tray_Yellow",
+     "objects": 60,
+     "rgba_linear": [
+      1.0,
+      0.552,
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "material": "EL_Tray_Fitting",
+     "objects": 18,
+     "rgba_linear": [
+      0.807,
+      0.402,
+      0.0,
+      1.0
+     ]
+    }
+   ]
+  },
+  "world": {
+   "name": "HBC_World",
+   "colour": [
+    0.8,
+    0.82,
+    0.85
+   ],
+   "changed": false,
+   "camera_background_before": {
+    "rgb": [
+     0.7,
+     0.715,
+     0.735
+    ],
+    "strength": 1.0
+   },
+   "camera_background_after": {
+    "rgb": [
+     0.7,
+     0.715,
+     0.735
+    ],
+    "strength": 1.0
+   }
+  }
+ },
+ "known_limitations": [
+  "Камери й маршрути - кандидати для Stage 09; анімацію не створено, рендер-налаштування не змінювались.",
+  "Перехід план -> 3D: Blender не інтерполює ortho/perspective; потрібна зміна камери або довгий об'єктив.",
+  "Під час R2 пресет змінюється з CUTAWAY_L03 на MEP_EXPOSED під стелею L03: верхні поверхи з'являються (маскувати рухом камери або розчиненням).",
+  "Стояки показуються разом зі своїм поверхом за висотою об'єкта; довгі вертикальні елементи - за центром.",
+  "Перевірка маршрутів - сфера 0.5 м навколо камери (вибір кадру, не критерій зазору).",
+  "MEP_OPEN_FRAME ховає балки: підвіси Stage 3.1 до балок звисають без опори - лише для дальніх кадрів.",
+  "Стелі, перегородки та меблі не змодельовані; простір поверхів відкритий."
+ ],
+ "open_items_carried": {
+  "stage_03_3": {
+   "hydraulic_trapeze_support_pairs_intersecting": 24,
+   "structural_openings_awaiting_approval": 28,
+   "anchor_details_awaiting_confirmation": 96
+  },
+  "stage_04": {
+   "proposed_openings_awaiting_approval": 18
+  },
+  "stage_05": {
+   "proposed_L01_slab_openings_awaiting_approval": 2
+  },
+  "stage_06": {
+   "proposed_core_wall_openings_awaiting_approval": 19
+  }
+ }
+}
