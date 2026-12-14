@@ -1,0 +1,779 @@
+{
+ "stage": "9.4",
+ "title": "Cinematic interior MEP flythrough",
+ "source_blend": "HORIZON_BC_STAGE_09_3_REV2.blend",
+ "output_blend": "HORIZON_BC_STAGE_09_4.blend",
+ "timeline": {
+  "fps": 60,
+  "project_frames": 2400,
+  "stage_frames": [
+   1021,
+   1320
+  ],
+  "seconds": [
+   17.0,
+   22.0
+  ],
+  "frames_1_1020": "unchanged (Stage 09.3 REV2 keys; approved renders reused)"
+ },
+ "reference_events_recording_s": {
+  "note": "phone recording runs about 1-1.5 s ahead of the animation it shows",
+  "forward_flight_under_ducts": [
+   16.2,
+   19.2
+  ],
+  "whip_turn_past_column": [
+   19.25,
+   19.75
+  ],
+  "continued_flight": [
+   19.75,
+   20.4
+  ],
+  "exit_under_upper_slab": [
+   20.5,
+   20.75
+  ],
+  "courtyard_look_up": [
+   20.75,
+   22.0
+  ]
+ },
+ "segments": [
+  {
+   "frames": [
+    1021,
+    1080
+   ],
+   "s": [
+    17.0,
+    18.0
+   ],
+   "what": "forward flight east beside the supply-air main, columns D-2 / E-2 passing"
+  },
+  {
+   "frames": [
+    1080,
+    1140
+   ],
+   "s": [
+    18.0,
+    19.0
+   ],
+   "what": "left turn under the main (heading 0 -> ~90 deg)"
+  },
+  {
+   "frames": [
+    1140,
+    1260
+   ],
+   "s": [
+    19.0,
+    21.0
+   ],
+   "what": "north along the SA branch duct x 13.4, columns E-3 / F-3 passing on the right"
+  },
+  {
+   "frames": [
+    1260,
+    1320
+   ],
+   "s": [
+    21.0,
+    22.0
+   ],
+   "what": "right turn and exit through the west-wing inner face (x 17) into the north courtyard, ending toward the east wing; rising, tilting up"
+  }
+ ],
+ "route": {
+  "knots": [
+   {
+    "frame": 1020,
+    "s": 16.983,
+    "speed_m_s": 6.48,
+    "camera": [
+     6.2,
+     27.3,
+     10.3
+    ],
+    "heading_deg": -0.3,
+    "distance_m": 0.0
+   },
+   {
+    "frame": 1051,
+    "s": 17.5,
+    "speed_m_s": 5.6,
+    "camera": [
+     9.342,
+     27.35,
+     10.3
+    ],
+    "heading_deg": 5.5,
+    "distance_m": 3.14
+   },
+   {
+    "frame": 1093,
+    "s": 18.2,
+    "speed_m_s": 5.0,
+    "camera": [
+     12.616,
+     28.8,
+     10.3
+    ],
+    "heading_deg": 44.8,
+    "distance_m": 6.8
+   },
+   {
+    "frame": 1129,
+    "s": 18.8,
+    "speed_m_s": 5.3,
+    "camera": [
+     14.115,
+     31.443,
+     10.3
+    ],
+    "heading_deg": 74.0,
+    "distance_m": 9.87
+   },
+   {
+    "frame": 1177,
+    "s": 19.6,
+    "speed_m_s": 5.8,
+    "camera": [
+     14.465,
+     35.888,
+     10.304
+    ],
+    "heading_deg": 89.2,
+    "distance_m": 14.35
+   },
+   {
+    "frame": 1231,
+    "s": 20.5,
+    "speed_m_s": 5.6,
+    "camera": [
+     14.546,
+     41.04,
+     10.344
+    ],
+    "heading_deg": 85.5,
+    "distance_m": 19.5
+   },
+   {
+    "frame": 1279,
+    "s": 21.3,
+    "speed_m_s": 5.0,
+    "camera": [
+     15.981,
+     44.958,
+     10.493
+    ],
+    "heading_deg": 49.2,
+    "distance_m": 23.75
+   },
+   {
+    "frame": 1320,
+    "s": 21.983,
+    "speed_m_s": 4.8,
+    "camera": [
+     18.871,
+     46.44,
+     10.756
+    ],
+    "heading_deg": 9.6,
+    "distance_m": 27.07
+   }
+  ],
+  "waypoints": [
+   [
+    6.2,
+    27.3,
+    10.3
+   ],
+   [
+    9.2,
+    27.3,
+    10.3
+   ],
+   [
+    11.1,
+    27.65,
+    10.3
+   ],
+   [
+    13.1,
+    29.2,
+    10.3
+   ],
+   [
+    14.3,
+    31.9,
+    10.3
+   ],
+   [
+    14.45,
+    35.0,
+    10.3
+   ],
+   [
+    14.5,
+    39.0,
+    10.32
+   ],
+   [
+    14.55,
+    41.6,
+    10.35
+   ],
+   [
+    15.2,
+    43.9,
+    10.42
+   ],
+   [
+    16.6,
+    45.7,
+    10.55
+   ],
+   [
+    18.9,
+    46.5,
+    10.75
+   ],
+   [
+    22.5,
+    46.6,
+    11.2
+   ]
+  ],
+  "flown_m": 27.07,
+  "yaw": "path heading 0.3 s ahead, Gaussian 0.12 s",
+  "tilt": "+2.4 deg over 1.2 s, then +4.5 deg from 21.15 s",
+  "why_not_R2": "09.3 REV2 entered from the west (heading +x). Straight on, the central core blocks the link and the bay x 17-25 is closed at y 38.5 by the WC duct panel; a draft of that route faced the core wall and sparse services. The west-wing bay x 8.4-16.8 runs under the SA branch ducts (along y) to the north courtyard.",
+  "timing_vs_brief": "turn 18.0-19.0 s instead of 19.5-20.5 s: the wing bay is reached 1 s after frame 1020 at the inherited speed; the second segment is longer (2.25 s)"
+ },
+ "end_state_frame_1320": {
+  "frame": 1320,
+  "location": [
+   18.871,
+   46.44,
+   10.756
+  ],
+  "rotation_deg": [
+   100.99,
+   0.0,
+   -81.97
+  ],
+  "velocity_m_s": [
+   4.705,
+   0.811,
+   0.491
+  ],
+  "tilt_rate_deg_s": 9.0
+ },
+ "checks": {
+  "start_state_f1020": {
+   "location": [
+    6.2,
+    27.3,
+    10.3
+   ],
+   "velocity_m_s": [
+    6.4829,
+    -0.0013,
+    0.0054
+   ],
+   "acceleration_m_s2": [
+    -0.3176,
+    -0.0481,
+    0.1579
+   ],
+   "rotation_deg": [
+    94.0856,
+    0.0,
+    -90.0
+   ],
+   "rotation_rate_deg_s": [
+    -0.0035,
+    0.0,
+    0.0
+   ],
+   "lens_mm": 35.0,
+   "clip_start_m": 0.05000000074505806,
+   "height_above_floor_m": 1.9
+  },
+  "keys_1_to_1020_unchanged": true,
+  "camera_motion": {
+   "boundary_f1020_f1021": {
+    "speed_m_s": [
+     6.661,
+     6.561,
+     6.509,
+     6.48,
+     6.474,
+     6.467,
+     6.458
+    ],
+    "accel_m_s2": [
+     6.245,
+     3.299,
+     2.869,
+     0.415,
+     0.489,
+     0.598
+    ],
+    "tilt_rate_deg_s": [
+     0.034,
+     0.013,
+     0.002,
+     0.004,
+     0.026,
+     0.068,
+     0.129
+    ],
+    "yaw_rate_deg_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.004,
+     0.062,
+     0.273,
+     0.741
+    ],
+    "max_step_change_speed_m_s": 0.0994,
+    "max_step_change_accel_m_s2": 2.9462,
+    "max_step_change_rate_deg_s": 0.468
+   },
+   "samples": {
+    "1021": {
+     "speed_m_s": 6.47,
+     "heading_deg": -0.4,
+     "yaw_deg": 0.0,
+     "tilt_deg": 94.1
+    },
+    "1050": {
+     "speed_m_s": 5.61,
+     "heading_deg": 5.2,
+     "yaw_deg": 18.7,
+     "tilt_deg": 94.9
+    },
+    "1080": {
+     "speed_m_s": 5.06,
+     "heading_deg": 32.8,
+     "yaw_deg": 47.8,
+     "tilt_deg": 96.4
+    },
+    "1110": {
+     "speed_m_s": 5.1,
+     "heading_deg": 60.4,
+     "yaw_deg": 71.6,
+     "tilt_deg": 96.5
+    },
+    "1140": {
+     "speed_m_s": 5.43,
+     "heading_deg": 81.8,
+     "yaw_deg": 86.7,
+     "tilt_deg": 96.5
+    },
+    "1170": {
+     "speed_m_s": 5.79,
+     "heading_deg": 89.2,
+     "yaw_deg": 87.8,
+     "tilt_deg": 96.5
+    },
+    "1185": {
+     "speed_m_s": 5.79,
+     "heading_deg": 89.3,
+     "yaw_deg": 88.0,
+     "tilt_deg": 96.5
+    },
+    "1200": {
+     "speed_m_s": 5.75,
+     "heading_deg": 89.6,
+     "yaw_deg": 87.3,
+     "tilt_deg": 96.5
+    },
+    "1230": {
+     "speed_m_s": 5.6,
+     "heading_deg": 85.7,
+     "yaw_deg": 73.6,
+     "tilt_deg": 96.5
+    },
+    "1260": {
+     "speed_m_s": 5.21,
+     "heading_deg": 66.2,
+     "yaw_deg": 48.3,
+     "tilt_deg": 96.5
+    },
+    "1290": {
+     "speed_m_s": 4.92,
+     "heading_deg": 35.8,
+     "yaw_deg": 16.8,
+     "tilt_deg": 97.1
+    },
+    "1319": {
+     "speed_m_s": 4.8,
+     "heading_deg": 9.8,
+     "yaw_deg": 8.0,
+     "tilt_deg": 100.8
+    }
+   },
+   "speed_m_s_range": [
+    4.8,
+    6.48
+   ],
+   "max_accel_m_s2": 6.22,
+   "max_accel_frame": 1288,
+   "max_jerk_m_s3": 13.4,
+   "max_yaw_rate_deg_s": 70.8,
+   "max_tilt_rate_deg_s": 9.0,
+   "max_yaw_accel_deg_s2": 345.3,
+   "max_roll_deg": 0.0,
+   "lens_mm": 35.0,
+   "frames_slower_than_3_m_s": 0
+  },
+  "camera_clearance": {
+   "frames": [
+    1021,
+    1320
+   ],
+   "triangles_tested": 468380,
+   "radius_m": 0.6,
+   "min_distance_m": 0.688,
+   "at_frame": 1279,
+   "nearest_object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05524",
+   "frames_below_radius": 0,
+   "objects_within_1_2_m": [
+    "EL_CableTrayTrapezeHanger2XM1041x41_ESUP-CORE-L03-00265",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-NW-L03-01122",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01196",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01197",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01198",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01205",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01211",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01218",
+    "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01225",
+    "FP_EndCap_SPR-SW-L03-01546",
+    "FP_SprinklerBranchLine_SPR-NW-L03-02341",
+    "FP_SprinklerBranchLine_SPR-NW-L03-02351",
+    "FP_SprinklerBranchLine_SPR-SW-L03-01488",
+    "FP_SprinklerBranchLine_SPR-W-L03-00268",
+    "FP_SprinklerBranchLine_SPR-W-L03-00283",
+    "FP_SprinklerBranchLine_SPR-W-L03-00298",
+    "FP_SprinklerBranchLine_SPR-W-L03-00313",
+    "FP_SprinklerHeadPendentK8068C_HEAD-NW-L03-02347",
+    "FP_SprinklerHeadPendentK8068C_HEAD-SW-L03-01491",
+    "FP_SprinklerHeadPendentK8068C_HEAD-SW-L03-01492",
+    "HVAC_CeilingDiffuser4-Way600x600_SA-W-L03-00706",
+    "HVAC_Cross_SA-W-L03-00628",
+    "HVAC_RectangularDuct_SA-W-L03-00629",
+    "HVAC_RectangularDuct_SA-W-L03-00663",
+    "HVAC_TrapezeHangersM10+41x41Channel_SUP-W-L03-03458",
+    "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05524",
+    "HYD_Pipe_HWF-W-L03-05245",
+    "HYD_TrapezeHanger2XM10Rod41X41Channel_HSUP-W-L03-14448"
+   ],
+   "step_ray_hits": [],
+   "n_step_ray_hits": 0,
+   "min_distance_per_10_frames": [
+    1.09,
+    1.05,
+    0.9,
+    1.17,
+    1.14,
+    0.89,
+    0.99,
+    0.94,
+    0.97,
+    0.94,
+    0.89,
+    0.9,
+    1.01,
+    0.95,
+    0.97,
+    0.96,
+    0.96,
+    0.95,
+    0.89,
+    0.96,
+    1.0,
+    0.97,
+    1.01,
+    0.92,
+    0.78,
+    0.71,
+    0.69,
+    0.8,
+    1.13,
+    1.67
+   ],
+   "near_clip_m": 0.05000000074505806,
+   "ok": true
+  },
+  "reveal": {
+   "method": "material clip in one shared node group S94_REVEAL_FRONT: shown where horizontal distance to [29.5, 52.0] + 1.5 x vertical distance from the L03 band (8.15-12.35) < R(t); objects keep their meshes, IDs and materials (one mix node added)",
+   "objects_by_level": {
+    "L01": 5118,
+    "L02": 4951,
+    "L04": 4929,
+    "L05": 4945,
+    "L06": 4987,
+    "RF": 1288
+   },
+   "objects_total": 26218,
+   "multi_storey_kept_hidden": [
+    "PLB_Pipe_MCW-E-L03-01481",
+    "PLB_Pipe_MCW-W-L03-00034",
+    "HVAC_RiserFloorBrackets_SUP-WE-L02-L06-03465 (09.3)"
+   ],
+   "front_frames": [
+    1103,
+    1285
+   ],
+   "front_R_m": [
+    9.68,
+    79.46
+   ],
+   "front_speed_max_m_s": 35.4,
+   "R_before_f1021": -10.0,
+   "fraction_complete_and_started_every_30_frames": [
+    [
+     1021,
+     0.0,
+     0.0
+    ],
+    [
+     1051,
+     0.0,
+     0.0
+    ],
+    [
+     1081,
+     0.0,
+     0.0
+    ],
+    [
+     1111,
+     0.0,
+     0.0003
+    ],
+    [
+     1141,
+     0.0315,
+     0.0431
+    ],
+    [
+     1171,
+     0.3315,
+     0.359
+    ],
+    [
+     1201,
+     0.7067,
+     0.7246
+    ],
+    [
+     1231,
+     0.9452,
+     0.9558
+    ],
+    [
+     1261,
+     0.9995,
+     1.0
+    ],
+    [
+     1291,
+     1.0,
+     1.0
+    ]
+   ],
+   "all_complete_by_frame": 1285,
+   "hide_render_actions": {
+    "1171": 2108,
+    "1166": 1915,
+    "1156": 1407,
+    "1181": 1630,
+    "1176": 1795,
+    "1206": 1257,
+    "1201": 1057,
+    "1196": 1366,
+    "1191": 1335,
+    "1186": 1354,
+    "1161": 1700,
+    "1151": 1216,
+    "1146": 1116,
+    "1221": 852,
+    "1216": 1037,
+    "1211": 1153,
+    "1131": 409,
+    "1141": 924,
+    "1226": 689,
+    "1231": 369,
+    "1136": 472,
+    "1126": 240,
+    "1106": 3,
+    "1121": 20,
+    "1116": 2,
+    "1101": 6,
+    "1236": 324,
+    "1241": 205,
+    "1246": 148,
+    "1251": 98,
+    "1256": 11
+   },
+   "sun_shadows": "revealed floors cast none (visible_shadow off): L03 lighting unchanged",
+   "skipped_issue_collections": 0
+  },
+  "materials": {
+   "materials_patched": 108,
+   "materials_skipped": [],
+   "l03_clip_copies_linked": [
+    "EL_Support_Galvanised_S93_CLIP_11.78",
+    "EL_Support_Rod_S93_CLIP_11.78",
+    "FP_Support_Clamp_S93_CLIP_11.78",
+    "FP_Support_Galvanised_S93_CLIP_11.78",
+    "HVAC_Support_Steel_S93_CLIP_11.78",
+    "HYD_Support_Galvanised_S93_CLIP_11.78",
+    "HYD_Support_Rod_Clamp_S93_CLIP_11.78",
+    "PLB_RW_Pipe_S93_CLIP_12.40"
+   ]
+  },
+  "active_camera_markers": {
+   "S92_START": "CAM_S92_DRAWING",
+   "S93_3D_HANDOVER": "CAM_S93_3D"
+  }
+ },
+ "known_limitations": [
+  "Revealed floors cast no sun shadows (keeps the approved L03 lighting); facades, beams and site stay hidden as in 09.3 (exposed-structure look).",
+  "Unlevelled riser and roof-plant support objects (shafts) are not shown; the two full-height MCW risers and the L02-L06 riser bracket object stay hidden.",
+  "The reveal front is a hard clip edge (no fade): elements are cut along a moving curved surface while the floors assemble (about 3.7 s).",
+  "No ceilings: above the services the L04 soffit appears with the front.",
+  "Columns E-3 / F-3 pass about 2 m to the right (strong parallax, intended).",
+  "No ground plane in the courtyard: the site plane (900 m) is not revealed, the bright backdrop shows below the floors (decision left to Stage 09.5)."
+ ],
+ "open_items_carried": {
+  "stage_03_3": {
+   "trapeze_support_pairs_intersecting": 24,
+   "proposed_openings": 28,
+   "anchor_details": 96
+  },
+  "stage_04_openings": 18,
+  "stage_05_openings": 2,
+  "stage_06_openings": 19,
+  "note": "Visualization model only - not for construction, not certified."
+ },
+ "build_s": 37.3,
+ "preview": {
+  "engine": "EEVEE",
+  "samples": 32,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "fps": 60,
+  "f1020_psnr_vs_0903_rev2": 67.36,
+  "frames": [
+   1021,
+   1320
+  ],
+  "render_s": 822.2,
+  "s_per_frame": 2.741,
+  "encode_s": 21.8,
+  "mp4": "HBC_S94_preview_1920x1080_60fps.mp4",
+  "mp4_frames_duration": [
+   1320,
+   22.0
+  ],
+  "interior_mp4": "HBC_S94_interior_17-22s_1920x1080_60fps.mp4",
+  "interior_frames_duration": [
+   300,
+   5.0
+  ],
+  "stills": {
+   "HBC_S94_still_17s_f1021.png": {
+    "frame": 1021,
+    "seconds": 17.0
+   },
+   "HBC_S94_still_18s_f1081.png": {
+    "frame": 1081,
+    "seconds": 18.0
+   },
+   "HBC_S94_still_19s_f1141.png": {
+    "frame": 1141,
+    "seconds": 19.0
+   },
+   "HBC_S94_still_20s_f1201.png": {
+    "frame": 1201,
+    "seconds": 20.0
+   },
+   "HBC_S94_still_21s_f1261.png": {
+    "frame": 1261,
+    "seconds": 21.0
+   },
+   "HBC_S94_still_22s_f1320.png": {
+    "frame": 1320,
+    "seconds": 21.983
+   }
+  },
+  "contact_sheet": {
+   "file": "HBC_S94_contact_sheet_17-22s.png",
+   "interval_s": 0.25,
+   "tiles": 21,
+   "note": "20 tiles 17.00-21.75 s plus the last frame 1320 (21.98 s, labelled 22.00)"
+  },
+  "clips": {
+   "B5_f1021": {
+    "frames": [
+     960,
+     1080
+    ],
+    "normal": "HBC_S94_B5_f1021_f960-1080_normal.mp4",
+    "quarter_speed": "HBC_S94_B5_f1021_f960-1080_quarter_speed.mp4",
+    "quarter_frames": 483,
+    "quarter_duration_s": 8.05,
+    "expected_duration_s": 8.067,
+    "last_frame_psnr_vs_source_last": 37.32,
+    "last_frame_psnr_vs_source_previous": 17.09,
+    "complete": true
+   },
+   "turn": {
+    "frames": [
+     1060,
+     1160
+    ],
+    "normal": "HBC_S94_turn_f1060-1160_normal.mp4",
+    "quarter_speed": "HBC_S94_turn_f1060-1160_quarter_speed.mp4",
+    "quarter_frames": 403,
+    "quarter_duration_s": 6.717,
+    "expected_duration_s": 6.733,
+    "last_frame_psnr_vs_source_last": 36.29,
+    "last_frame_psnr_vs_source_previous": 20.44,
+    "complete": true
+   },
+   "descent_0903": {
+    "frames": [
+     900,
+     1020
+    ],
+    "normal": "HBC_S94_descent_0903_f900-1020_normal.mp4",
+    "quarter_speed": "HBC_S94_descent_0903_f900-1020_quarter_speed.mp4",
+    "quarter_frames": 483,
+    "quarter_duration_s": 8.05,
+    "expected_duration_s": 8.067,
+    "last_frame_psnr_vs_source_last": 38.13,
+    "last_frame_psnr_vs_source_previous": 20.69,
+    "complete": true
+   }
+  },
+  "frame_difference": {
+   "max": 20.49,
+   "p99": 17.15,
+   "spikes": [],
+   "n_spikes": 0,
+   "metric": "mean luma difference of consecutive frames at 480x270 (0-255)"
+  },
+  "route_image": "HBC_S94_camera_route_top.png",
+  "output_dir": "previews"
+ }
+}
