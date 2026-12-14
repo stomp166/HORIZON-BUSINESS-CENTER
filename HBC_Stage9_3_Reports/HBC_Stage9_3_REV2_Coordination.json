@@ -1,0 +1,2395 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "09.3 REV2 - BIM coordination review, 2D-to-3D transition, approach and descent into L03",
+ "disclaimer": "AI-assisted conceptual BIM/MEP visualization - NOT for construction and not certified. Coordination markers show documented Stage 03 correction records of level L03; they are not a new clash check.",
+ "generated": "2026-12-13 21:44:10",
+ "input": {
+  "file": "HORIZON_BC_STAGE_09_1.blend",
+  "md5": "01e06f51bb9ff50ee226e1c1fabd86ca",
+  "opened_read_only": true
+ },
+ "output": "HORIZON_BC_STAGE_09_3_REV2.blend",
+ "baseline": "Stage 09.2 REV2 (commit edd3b95) is rebuilt from the Stage 09.1 file with the 09.3 patches; the REV2 and the first 09.3 .blend and preview files are not touched",
+ "revision": {
+  "rev": 2,
+  "reason": "09.3 not approved: camera stayed above the drawing too long, the transition had no forward momentum",
+  "changes": [
+   "drawing ends at 9 s; the pull-back turns into the push-in at 9 s without a hold",
+   "coordination review 9-11.5 s with a continuous push-in; callouts cut to two lines",
+   "handover and 2D-to-3D transformation 11.5-14 s",
+   "new 3D path: overview, approach and descent beneath the L03 services through the open west bay D-E, inside by 17 s",
+   "multi-storey riser brackets kept hidden; L03 section top for parts above the storey; saturated supply-air blue, lighter architecture, softer shadows"
+  ]
+ },
+ "reference": {
+  "file": "ScreenRecording_12-11-2026_19-26-20_1.mp4",
+  "segment_analysed_recording_s": [
+   7.5,
+   17.5
+  ],
+  "events_recording_s": {
+   "full drawing": [
+    7.5,
+    12.5
+   ],
+   "drawing tilts, 3D emerges": [
+    12.6,
+    13.2
+   ],
+   "tilted 3D overview, slow": [
+    13.4,
+    15.6
+   ],
+   "rush low toward a main duct": [
+    15.8,
+    16.0
+   ],
+   "interior under the ducts, between columns": [
+    16.2,
+    17.2
+   ]
+  },
+  "used_for": [
+   "red issue circles turning green",
+   "dark issue status box",
+   "plan tilts into a 3D floor plate",
+   "slow overview, then accelerating dive toward a main blue duct, level interior flight under the services"
+  ],
+  "not_reproduced": [
+   "AI-agent wording",
+   "'0 open issues' (not true for this model)",
+   "monitor, room and recording artefacts"
+  ]
+ },
+ "timeline": {
+  "fps": 60,
+  "frames": [
+   1,
+   1020
+  ],
+  "seconds": 17.0,
+  "project_frames": [
+   1,
+   2400
+  ],
+  "time_of_frame": "t = (frame - 1) / 60 s",
+  "segments": {
+   "drawing_09_2": [
+    1,
+    540
+   ],
+   "coordination_review": [
+    541,
+    690
+   ],
+   "transition_2d_3d": [
+    691,
+    840
+   ],
+   "approach": [
+    841,
+    930
+   ],
+   "descent_and_entry": [
+    931,
+    1020
+   ],
+   "next_stage_09_4_starts": 1021
+  },
+  "markers": {
+   "S92_START": 1,
+   "S92_PULLBACK": 427,
+   "S92_FULL_SHEET": 541,
+   "S93_COORDINATION": 541,
+   "S93_RESOLVE": 600,
+   "S93_TRANSITION": 691,
+   "S93_3D_HANDOVER": 700,
+   "S93_APPROACH": 841,
+   "S93_DESCENT": 931,
+   "S93_END": 1020,
+   "S94_START": 1021
+  },
+  "camera_bindings": {
+   "S92_START (frame 1)": "CAM_S92_DRAWING",
+   "S93_3D_HANDOVER (frame 700)": "CAM_S93_3D"
+  },
+  "for_next_stages": "09.4 starts at frame 1021 with the CAM_S93_3D state of frame 1020 (inside L03, heading +x at 6.5 m/s under the supply-air main, y 28.7, z 10.3)"
+ },
+ "part_a": {
+  "sprinkler_fix": {
+   "cause": "09.2 joined elements at their closest corner vertices; a long pipe has corners only at its ends, so heads in the middle of a pipe started when the pipe started",
+   "fix": "a piece on a run (head, fixture, fitting) is reached where the run's centre line passes it; terminals attach to the nearest run by centre-line distance, never to another terminal; run-to-run junctions unchanged",
+   "before": {
+    "heads": 272,
+    "heads_on_drawn_pipe": 272,
+    "premature_heads": 2,
+    "late_heads_over_1s": 91,
+    "max_frames_before_pipe": 47.0,
+    "head_after_pipe_frames": {
+     "p10": -0.3,
+     "p50": 33.0,
+     "p90": 144.1
+    },
+    "rule": "premature = head starts more than 3 frames before the drawn tip of a fire run (>= 2.0 m, spine faces of DWG_FIRE) within 0.8 m reaches it; late = more than 1 s after"
+   },
+   "after": {
+    "heads": 272,
+    "heads_on_drawn_pipe": 272,
+    "premature_heads": 0,
+    "late_heads_over_1s": 43,
+    "max_frames_before_pipe": 0.0,
+    "head_after_pipe_frames": {
+     "p10": -1.1,
+     "p50": 1.1,
+     "p90": 114.5
+    },
+    "rule": "premature = head starts more than 3 frames before the drawn tip of a fire run (>= 2.0 m, spine faces of DWG_FIRE) within 0.8 m reaches it; late = more than 1 s after"
+   },
+   "graph_edges_before": {
+    "parent": 2658,
+    "touch": 1594,
+    "terminal": 1,
+    "host": 233
+   },
+   "graph_edges_after": {
+    "parent": 2658,
+    "touch": 1594,
+    "terminal": 1,
+    "host": 233
+   }
+  },
+  "detail_annotations": [
+   {
+    "object": "DWG_ANNO_DETAIL",
+    "faces": 8996,
+    "tags": 18,
+    "first_frame": -90.5,
+    "last_frame": 236.2
+   },
+   {
+    "object": "DWG_S93_ANNO_DETAIL",
+    "faces": 20508,
+    "tags": 37,
+    "first_frame": -167.0,
+    "last_frame": 428.0,
+    "windows_uv": [
+     [
+      0.0,
+      -2.6
+     ],
+     [
+      12.0,
+      15.6
+     ]
+    ],
+    "labels": [
+     "HVAC-W",
+     "HVAC-E",
+     "PLB-W",
+     "PLB-E",
+     "ELEC",
+     "ICT",
+     "P1",
+     "P2",
+     "P3",
+     "P4",
+     "P5",
+     "FF6",
+     "S1",
+     "S2",
+     "LOBBY",
+     "HWF DN15",
+     "HWR DN15",
+     "CHWF DN15",
+     "CHWR DN15",
+     "DCW DN32",
+     "DHW DN25",
+     "DHWR DN15",
+     "SAN DN100",
+     "SA 1000x280",
+     "SPR DN65",
+     "FCU 4-PIPE",
+     "SA DIFFUSER 600x600",
+     "FIRE DAMPER",
+     "PICV",
+     "BALL VALVE",
+     "SPRINKLER K80 68°C",
+     "LED 1200 35W",
+     "CABLE TRAY 300x100",
+     "DB-L03",
+     "BUSBAR RISER 1600 A",
+     "HWF DN20",
+     "HWR DN20",
+     "CHWF DN32",
+     "CHWR DN32",
+     "SA 1000x280",
+     "RA 600x280",
+     "SPR DN100",
+     "FCU 4-PIPE",
+     "VAV BOX",
+     "SA DIFFUSER 600x600",
+     "RA GRILLE 600x600",
+     "PICV",
+     "BALL VALVE",
+     "SPRINKLER K80 68°C",
+     "LED 1200 35W",
+     "CABLE TRAY 300x100"
+    ]
+   }
+  ],
+  "contrast_ramp": {
+   "frames": [
+    440,
+    540
+   ],
+   "line_factor_linear": 0.72,
+   "fill_factor_linear": 0.88,
+   "materials": {
+    "DWG_CHWF": {
+     "before": "#531e87",
+     "after": "#461974"
+    },
+    "DWG_CHWR": {
+     "before": "#7d56ab",
+     "after": "#6b4993"
+    },
+    "DWG_DCW": {
+     "before": "#00aabe",
+     "after": "#0092a4"
+    },
+    "DWG_DHW": {
+     "before": "#cc2078",
+     "after": "#b01a67"
+    },
+    "DWG_DHWR": {
+     "before": "#f286c0",
+     "after": "#d173a6"
+    },
+    "DWG_ELP": {
+     "before": "#ffc400",
+     "after": "#dda900"
+    },
+    "DWG_ELP_LINE": {
+     "before": "#8c6c00",
+     "after": "#795c00"
+    },
+    "DWG_FCU_LINE": {
+     "before": "#3b3b3b",
+     "after": "#323232"
+    },
+    "DWG_FIX_LINE": {
+     "before": "#5a5a5a",
+     "after": "#4d4d4d"
+    },
+    "DWG_HWF": {
+     "before": "#c0540c",
+     "after": "#a64809"
+    },
+    "DWG_HWR": {
+     "before": "#c8813d",
+     "after": "#ac6e34"
+    },
+    "DWG_LED_LINE": {
+     "before": "#6a6a6a",
+     "after": "#5b5b5b"
+    },
+    "DWG_RA": {
+     "before": "#6fb0ea",
+     "after": "#5f98ca"
+    },
+    "DWG_RA_FILL": {
+     "before": "#d4e7f9",
+     "after": "#c8dbeb"
+    },
+    "DWG_RW": {
+     "before": "#307e3a",
+     "after": "#286c31"
+    },
+    "DWG_SA": {
+     "before": "#3c90e5",
+     "after": "#327cc6"
+    },
+    "DWG_SAN": {
+     "before": "#7c522e",
+     "after": "#6a4626"
+    },
+    "DWG_SA_FILL": {
+     "before": "#c4def7",
+     "after": "#bad2ea"
+    },
+    "DWG_SPR": {
+     "before": "#c4161c",
+     "after": "#a91117"
+    },
+    "DWG_TERM_FILL": {
+     "before": "#ffffff",
+     "after": "#f1f1f1"
+    }
+   }
+  },
+  "camera": "identical to REV2 until 7.1 s; the pull-back reaches the full sheet at 9.0 s, where the zoom turns smoothly into the push-in (zoom rate crosses zero with a finite acceleration, no hold); the 09.2 hold (9.3-10 s) is removed",
+  "labels_fade": [
+   522,
+   542
+  ],
+  "opening_growth": {
+   "finish": {
+    "HVAC": {
+     "elements": 526,
+     "speed_m_per_s": 9.6,
+     "start_frame": -300.0,
+     "finish_frame": 492.6,
+     "faces_growing": 1424,
+     "faces_scaling_in": 1380,
+     "faces_without_element": 0
+    },
+    "HEATING": {
+     "elements": 1048,
+     "speed_m_per_s": 9.6,
+     "start_frame": -147.2,
+     "finish_frame": 448.0,
+     "faces_growing": 560,
+     "faces_scaling_in": 1220,
+     "faces_without_element": 0
+    },
+    "COOLING": {
+     "elements": 1076,
+     "speed_m_per_s": 9.6,
+     "start_frame": -131.8,
+     "finish_frame": 449.0,
+     "faces_growing": 520,
+     "faces_scaling_in": 1280,
+     "faces_without_element": 0
+    },
+    "FCU": {
+     "elements": 36,
+     "speed_m_per_s": 9.6,
+     "start_frame": -46.2,
+     "finish_frame": 446.0,
+     "faces_growing": 0,
+     "faces_scaling_in": 216,
+     "faces_without_element": 0
+    },
+    "COLD_WATER": {
+     "elements": 163,
+     "speed_m_per_s": 4.8,
+     "start_frame": 220.3,
+     "finish_frame": 397.9,
+     "faces_growing": 17,
+     "faces_scaling_in": 216,
+     "faces_without_element": 0
+    },
+    "HOT_WATER": {
+     "elements": 75,
+     "speed_m_per_s": 4.8,
+     "start_frame": 252.3,
+     "finish_frame": 391.0,
+     "faces_growing": 11,
+     "faces_scaling_in": 126,
+     "faces_without_element": 0
+    },
+    "RECIRCULATION": {
+     "elements": 40,
+     "speed_m_per_s": 4.8,
+     "start_frame": 248.6,
+     "finish_frame": 398.0,
+     "faces_growing": 6,
+     "faces_scaling_in": 100,
+     "faces_without_element": 0
+    },
+    "DRAINAGE": {
+     "elements": 99,
+     "speed_m_per_s": 4.8,
+     "start_frame": 196.5,
+     "finish_frame": 405.1,
+     "faces_growing": 23,
+     "faces_scaling_in": 106,
+     "faces_without_element": 0
+    },
+    "RAINWATER": {
+     "elements": 8,
+     "speed_m_per_s": 4.8,
+     "start_frame": 90.7,
+     "finish_frame": 489.0,
+     "faces_growing": 0,
+     "faces_scaling_in": 68,
+     "faces_without_element": 0
+    },
+    "SANITARY": {
+     "elements": 23,
+     "speed_m_per_s": 4.8,
+     "start_frame": 243.0,
+     "finish_frame": 400.1,
+     "faces_growing": 0,
+     "faces_scaling_in": 480,
+     "faces_without_element": 0
+    },
+    "FIRE": {
+     "elements": 532,
+     "speed_m_per_s": 9.6,
+     "start_frame": -150.5,
+     "finish_frame": 453.0,
+     "faces_growing": 120,
+     "faces_scaling_in": 4618,
+     "faces_without_element": 0
+    },
+    "ELECTRICAL": {
+     "elements": 16,
+     "speed_m_per_s": 7.2,
+     "start_frame": -205.0,
+     "finish_frame": 429.4,
+     "faces_growing": 4274,
+     "faces_scaling_in": 71,
+     "faces_without_element": 0
+    },
+    "LIGHTING": {
+     "elements": 210,
+     "speed_m_per_s": 9.6,
+     "start_frame": 83.0,
+     "finish_frame": 462.7,
+     "faces_growing": 0,
+     "faces_scaling_in": 1050,
+     "faces_without_element": 0
+    }
+   },
+   "speeds_note": "speeds may be raised by the 09.2 deadline rule"
+  }
+ },
+ "part_b": {
+  "source": "HBC_HeatingCooling_Corrections.json (Stage 03 - 03.3 correction records), level L03, rules ['H3', 'H11']",
+  "definition": "findings = clash / clearance pairs (H3) and coinciding support pairs (H11) of L03; other L03 findings (support load path, spacing, velocity) are engineering remarks, not clashes, and are not shown",
+  "counts": {
+   "issues_identified": 84,
+   "resolved": 64,
+   "pending_review": 20,
+   "pending_structural_approval": 16,
+   "open": 4,
+   "open_issue_ids": [
+    "S33-ISS-002"
+   ]
+  },
+  "timing": {
+   "panel_in": [
+    540,
+    556
+   ],
+   "appear": [
+    548,
+    596
+   ],
+   "resolve": [
+    600,
+    646
+   ],
+   "pending_amber": 650,
+   "open_pulse": 658,
+   "panel_out": [
+    680,
+    697
+   ],
+   "fade_out": [
+    688,
+    712
+   ]
+  },
+  "markers": [
+   {
+    "object": "S93_ISSUE_00",
+    "status": "PENDING",
+    "findings": 4,
+    "issues": [
+     "S3-ISS-037"
+    ],
+    "xy": [
+     13.35,
+     0.748
+    ],
+    "finding_z_mean": 11.31,
+    "radius_m": 1.3,
+    "appear": 548,
+    "turn": 650
+   },
+   {
+    "object": "S93_ISSUE_01",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-038",
+     "S3-ISS-041"
+    ],
+    "xy": [
+     13.546,
+     7.763
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 549,
+    "turn": 600
+   },
+   {
+    "object": "S93_ISSUE_02",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-038",
+     "S3-ISS-041"
+    ],
+    "xy": [
+     4.22,
+     7.763
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 551,
+    "turn": 602
+   },
+   {
+    "object": "S93_ISSUE_03",
+    "status": "RESOLVED",
+    "findings": 2,
+    "issues": [
+     "S3-ISS-039",
+     "S3-ISS-040"
+    ],
+    "xy": [
+     15.872,
+     14.608
+    ],
+    "finding_z_mean": 11.39,
+    "radius_m": 1.3,
+    "appear": 552,
+    "turn": 604
+   },
+   {
+    "object": "S93_ISSUE_04",
+    "status": "RESOLVED",
+    "findings": 3,
+    "issues": [
+     "S3-ISS-039",
+     "S3-ISS-141",
+     "S3-ISS-142"
+    ],
+    "xy": [
+     16.033,
+     22.195
+    ],
+    "finding_z_mean": 11.51,
+    "radius_m": 2.04,
+    "appear": 554,
+    "turn": 624
+   },
+   {
+    "object": "S93_ISSUE_05",
+    "status": "PENDING",
+    "findings": 4,
+    "issues": [
+     "S3-ISS-037"
+    ],
+    "xy": [
+     13.35,
+     66.452
+    ],
+    "finding_z_mean": 11.31,
+    "radius_m": 1.3,
+    "appear": 555,
+    "turn": 653
+   },
+   {
+    "object": "S93_ISSUE_06",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-038",
+     "S3-ISS-041"
+    ],
+    "xy": [
+     13.546,
+     59.437
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 556,
+    "turn": 606
+   },
+   {
+    "object": "S93_ISSUE_07",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-038",
+     "S3-ISS-041"
+    ],
+    "xy": [
+     4.22,
+     59.437
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 558,
+    "turn": 608
+   },
+   {
+    "object": "S93_ISSUE_08",
+    "status": "RESOLVED",
+    "findings": 2,
+    "issues": [
+     "S3-ISS-039",
+     "S3-ISS-040"
+    ],
+    "xy": [
+     15.874,
+     52.591
+    ],
+    "finding_z_mean": 11.39,
+    "radius_m": 1.3,
+    "appear": 559,
+    "turn": 610
+   },
+   {
+    "object": "S93_ISSUE_09",
+    "status": "RESOLVED",
+    "findings": 3,
+    "issues": [
+     "S3-ISS-039",
+     "S3-ISS-141",
+     "S3-ISS-142"
+    ],
+    "xy": [
+     16.032,
+     45.005
+    ],
+    "finding_z_mean": 11.51,
+    "radius_m": 2.04,
+    "appear": 561,
+    "turn": 626
+   },
+   {
+    "object": "S93_ISSUE_10",
+    "status": "PENDING",
+    "findings": 4,
+    "issues": [
+     "S3-ISS-042"
+    ],
+    "xy": [
+     45.45,
+     0.748
+    ],
+    "finding_z_mean": 11.31,
+    "radius_m": 1.3,
+    "appear": 562,
+    "turn": 656
+   },
+   {
+    "object": "S93_ISSUE_11",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-043",
+     "S3-ISS-046"
+    ],
+    "xy": [
+     45.254,
+     7.763
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 563,
+    "turn": 612
+   },
+   {
+    "object": "S93_ISSUE_12",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-043",
+     "S3-ISS-046"
+    ],
+    "xy": [
+     54.58,
+     7.763
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 565,
+    "turn": 614
+   },
+   {
+    "object": "S93_ISSUE_13",
+    "status": "RESOLVED",
+    "findings": 2,
+    "issues": [
+     "S3-ISS-044",
+     "S3-ISS-045"
+    ],
+    "xy": [
+     42.928,
+     14.608
+    ],
+    "finding_z_mean": 11.39,
+    "radius_m": 1.3,
+    "appear": 566,
+    "turn": 616
+   },
+   {
+    "object": "S93_ISSUE_14",
+    "status": "RESOLVED",
+    "findings": 3,
+    "issues": [
+     "S3-ISS-044",
+     "S3-ISS-143",
+     "S3-ISS-144"
+    ],
+    "xy": [
+     42.767,
+     22.195
+    ],
+    "finding_z_mean": 11.51,
+    "radius_m": 2.04,
+    "appear": 568,
+    "turn": 628
+   },
+   {
+    "object": "S93_ISSUE_15",
+    "status": "PENDING",
+    "findings": 4,
+    "issues": [
+     "S3-ISS-042"
+    ],
+    "xy": [
+     45.45,
+     66.452
+    ],
+    "finding_z_mean": 11.31,
+    "radius_m": 1.3,
+    "appear": 569,
+    "turn": 659
+   },
+   {
+    "object": "S93_ISSUE_16",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-043",
+     "S3-ISS-046"
+    ],
+    "xy": [
+     45.254,
+     59.437
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 571,
+    "turn": 618
+   },
+   {
+    "object": "S93_ISSUE_17",
+    "status": "RESOLVED",
+    "findings": 5,
+    "issues": [
+     "S3-ISS-043",
+     "S3-ISS-046"
+    ],
+    "xy": [
+     54.58,
+     59.437
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 572,
+    "turn": 620
+   },
+   {
+    "object": "S93_ISSUE_18",
+    "status": "RESOLVED",
+    "findings": 2,
+    "issues": [
+     "S3-ISS-044",
+     "S3-ISS-045"
+    ],
+    "xy": [
+     42.926,
+     52.591
+    ],
+    "finding_z_mean": 11.39,
+    "radius_m": 1.3,
+    "appear": 573,
+    "turn": 622
+   },
+   {
+    "object": "S93_ISSUE_19",
+    "status": "RESOLVED",
+    "findings": 3,
+    "issues": [
+     "S3-ISS-044",
+     "S3-ISS-143",
+     "S3-ISS-144"
+    ],
+    "xy": [
+     42.768,
+     45.005
+    ],
+    "finding_z_mean": 11.51,
+    "radius_m": 2.04,
+    "appear": 575,
+    "turn": 630
+   },
+   {
+    "object": "S93_ISSUE_20",
+    "status": "RESOLVED",
+    "findings": 1,
+    "issues": [
+     "S3-ISS-141"
+    ],
+    "xy": [
+     0.907,
+     59.26
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 576,
+    "turn": 632
+   },
+   {
+    "object": "S93_ISSUE_21",
+    "status": "RESOLVED",
+    "findings": 1,
+    "issues": [
+     "S3-ISS-141"
+    ],
+    "xy": [
+     0.907,
+     7.94
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 578,
+    "turn": 634
+   },
+   {
+    "object": "S93_ISSUE_22",
+    "status": "RESOLVED",
+    "findings": 1,
+    "issues": [
+     "S3-ISS-143"
+    ],
+    "xy": [
+     57.893,
+     59.26
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 579,
+    "turn": 636
+   },
+   {
+    "object": "S93_ISSUE_23",
+    "status": "RESOLVED",
+    "findings": 1,
+    "issues": [
+     "S3-ISS-143"
+    ],
+    "xy": [
+     57.893,
+     7.94
+    ],
+    "finding_z_mean": 11.48,
+    "radius_m": 1.3,
+    "appear": 580,
+    "turn": 638
+   },
+   {
+    "object": "S93_ISSUE_24",
+    "status": "OPEN",
+    "findings": 1,
+    "issues": [
+     "S33-ISS-002"
+    ],
+    "xy": [
+     13.919,
+     0.08
+    ],
+    "finding_z_mean": 11.62,
+    "radius_m": 1.3,
+    "appear": 582,
+    "turn": 658
+   },
+   {
+    "object": "S93_ISSUE_25",
+    "status": "OPEN",
+    "findings": 1,
+    "issues": [
+     "S33-ISS-002"
+    ],
+    "xy": [
+     13.919,
+     67.12
+    ],
+    "finding_z_mean": 11.62,
+    "radius_m": 1.3,
+    "appear": 583,
+    "turn": 661
+   },
+   {
+    "object": "S93_ISSUE_26",
+    "status": "OPEN",
+    "findings": 1,
+    "issues": [
+     "S33-ISS-002"
+    ],
+    "xy": [
+     44.88,
+     0.08
+    ],
+    "finding_z_mean": 11.62,
+    "radius_m": 1.3,
+    "appear": 585,
+    "turn": 664
+   },
+   {
+    "object": "S93_ISSUE_27",
+    "status": "OPEN",
+    "findings": 1,
+    "issues": [
+     "S33-ISS-002"
+    ],
+    "xy": [
+     44.88,
+     67.12
+    ],
+    "finding_z_mean": 11.62,
+    "radius_m": 1.3,
+    "appear": 586,
+    "turn": 667
+   }
+  ],
+  "panel": {
+   "rect_px": [
+    32,
+    30,
+    466.7,
+    117.2
+   ],
+   "scale": 0.9,
+   "cap_px": {
+    "title": 10.8,
+    "numbers": 16.2,
+    "labels": 8.6,
+    "note": 7.2
+   },
+   "lines": [
+    "COORDINATION REVIEW  |  LEVEL 03",
+    "ISSUES IDENTIFIED / RESOLVED / PENDING REVIEW",
+    "L03 CLASH / CLEARANCE FINDINGS  ·  STAGE 03 CORRECTION RECORDS",
+    "PENDING: 16 AWAIT STRUCTURAL APPROVAL  ·  4 OPEN (S33-ISS-002)"
+   ],
+   "number_keyframes": [
+    42,
+    40,
+    81
+   ],
+   "final": {
+    "identified": 84,
+    "resolved": 64,
+    "pending_review": 20
+   },
+   "monotonic": true,
+   "per_frame": {
+    "frame": [
+     540,
+     550,
+     560,
+     570,
+     580,
+     590,
+     600,
+     610,
+     620,
+     630,
+     640,
+     650,
+     660,
+     670,
+     680,
+     690,
+     700,
+     710,
+     720,
+     730,
+     740,
+     750,
+     760,
+     770,
+     780,
+     790,
+     800,
+     810,
+     820,
+     830,
+     840,
+     850,
+     860,
+     870,
+     880,
+     890,
+     900,
+     910,
+     920,
+     930,
+     940,
+     950,
+     960,
+     970,
+     980,
+     990,
+     1000,
+     1010,
+     1020
+    ],
+    "identified": [
+     0,
+     1,
+     22,
+     49,
+     73,
+     82,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84,
+     84
+    ],
+    "resolved": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     15,
+     35,
+     52,
+     62,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64,
+     64
+    ],
+    "pending": [
+     0,
+     1,
+     22,
+     49,
+     73,
+     82,
+     84,
+     69,
+     49,
+     32,
+     22,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20,
+     20
+    ]
+   }
+  },
+  "callouts": [
+   {
+    "id": "BA-1",
+    "issue": "S3-ISS-038",
+    "object": "S93_CALLOUT_BA-1",
+    "marker": "S93_ISSUE_01",
+    "lines": [
+     "S3-ISS-038  ·  RESOLVED REV1",
+     "16 CLASHES  ·  PIPES RAISED OVER DUCTS"
+    ],
+    "frames_visible": [
+     610,
+     698
+    ],
+    "box_uv": [
+     8.28,
+     -11.0,
+     32.8,
+     -7.72
+    ],
+    "marker_xy": [
+     13.546,
+     7.763
+    ]
+   },
+   {
+    "id": "BA-2",
+    "issue": "S3-ISS-039",
+    "object": "S93_CALLOUT_BA-2",
+    "marker": "S93_ISSUE_03",
+    "lines": [
+     "S3-ISS-039  ·  RESOLVED REV1",
+     "4 CLASHES  ·  FCUs SHIFTED 0.35 m"
+    ],
+    "frames_visible": [
+     614,
+     698
+    ],
+    "box_uv": [
+     10.0,
+     -6.92,
+     31.08,
+     -3.64
+    ],
+    "marker_xy": [
+     15.872,
+     14.608
+    ]
+   }
+  ],
+  "excluded": [
+   {
+    "id": "BA-3 / S33-A029",
+    "reason": "roof support (level RF), not on L03; not projected onto the L03 plan"
+   }
+  ]
+ },
+ "part_c": {
+  "fades": {
+   "S92_HUD_PANEL": [
+    526,
+    544
+   ],
+   "S92_HUD_COUNTER": [
+    526,
+    544
+   ],
+   "DWG_ANNO_MAIN": [
+    688,
+    718
+   ],
+   "DWG_LEGEND": [
+    690,
+    720
+   ],
+   "DWG_DIMENSIONS": [
+    690,
+    720
+   ],
+   "DWG_GRID": [
+    694,
+    726
+   ],
+   "DWG_SHEET": [
+    690,
+    722
+   ],
+   "DWG_S92_SHEET_ADD": [
+    690,
+    722
+   ],
+   "DWG_ARCH": [
+    760,
+    800
+   ],
+   "DWG_HVAC": [
+    740,
+    780
+   ],
+   "DWG_HEATING": [
+    740,
+    780
+   ],
+   "DWG_COOLING": [
+    740,
+    780
+   ],
+   "DWG_FCU": [
+    740,
+    780
+   ],
+   "DWG_COLD_WATER": [
+    740,
+    780
+   ],
+   "DWG_HOT_WATER": [
+    740,
+    780
+   ],
+   "DWG_RECIRCULATION": [
+    740,
+    780
+   ],
+   "DWG_DRAINAGE": [
+    740,
+    780
+   ],
+   "DWG_RAINWATER": [
+    740,
+    780
+   ],
+   "DWG_SANITARY": [
+    740,
+    780
+   ],
+   "DWG_FIRE": [
+    740,
+    780
+   ],
+   "DWG_ELECTRICAL": [
+    740,
+    780
+   ],
+   "DWG_LIGHTING": [
+    740,
+    780
+   ],
+   "DWG_ANNO_DETAIL": [
+    430,
+    480
+   ],
+   "DWG_S93_ANNO_DETAIL": [
+    430,
+    480
+   ],
+   "S93 panel": [
+    680,
+    697
+   ],
+   "S93 markers": [
+    688,
+    712
+   ],
+   "S93 callouts": [
+    682,
+    698
+   ],
+   "paper (DWG_PAPER value)": [
+    716,
+    756
+   ]
+  },
+  "handover": {
+   "frame": 700,
+   "method": "only plan-level content (z 8.406-8.444) and no screen-fixed panel is visible at the handover; the perspective camera looks straight down at the same centre from 110.83 m (35 mm, sensor 36 mm), so its frame width at z 8.42 equals the ortho width 114.0 m; its log-distance rate and acceleration equal the ortho zoom rate and acceleration and the target continues the ortho centre (position, velocity, acceleration)"
+  },
+  "perspective_path": {
+   "frames": [
+    700,
+    1020
+   ],
+   "knots": [
+    {
+     "frame": 700,
+     "camera": [
+      28.2,
+      32.8,
+      119.253
+     ],
+     "tilt_deg": 0.0,
+     "yaw_deg": 0.0,
+     "speed_m_s": null
+    },
+    {
+     "frame": 840,
+     "camera": [
+      -20.0,
+      26.5,
+      33.0
+     ],
+     "tilt_deg": 59.83,
+     "yaw_deg": 6.42,
+     "speed_m_s": 5.0
+    },
+    {
+     "frame": 930,
+     "camera": [
+      -10.0,
+      27.6,
+      17.5
+     ],
+     "tilt_deg": 70.09,
+     "yaw_deg": -0.31,
+     "speed_m_s": 16.0
+    },
+    {
+     "frame": 980,
+     "camera": [
+      -0.8,
+      27.3,
+      10.45
+     ],
+     "tilt_deg": 93.88,
+     "yaw_deg": 0.0,
+     "speed_m_s": 13.0
+    },
+    {
+     "frame": 1020,
+     "camera": [
+      6.2,
+      27.3,
+      10.3
+     ],
+     "tilt_deg": 94.09,
+     "yaw_deg": 0.0,
+     "speed_m_s": 6.5
+    }
+   ],
+   "end": {
+    "frame": 1020,
+    "camera": [
+     6.2,
+     27.3,
+     10.3
+    ],
+    "look_at": [
+     20.2,
+     27.3,
+     11.3
+    ],
+    "forward_m_s": 6.5
+   },
+   "interpolation": "quintic Hermite per parameter (target xyz, log distance, tilt, yaw), C2 at every knot; interior slopes Fritsch-Carlson",
+   "route": "refined Stage 07 R2 idea (descend outside the open L03 edge, enter beneath the services); entry through the open west bay D-E under the supply-air main so the heading stays the plan's screen-up (+x)",
+   "clip_start_m": 0.05
+  },
+  "reveal": {
+   "frame": 712,
+   "groups": [
+    "ARCH_SLABS",
+    "ARCH_COLUMNS",
+    "ARCH_CORES",
+    "MEP_HVAC",
+    "MEP_HYDRONIC",
+    "MEP_PLUMBING",
+    "MEP_FIRE",
+    "MEP_ELECTRICAL"
+   ],
+   "objects": {
+    "ARCH_SLABS": 2,
+    "ARCH_COLUMNS": 54,
+    "ARCH_CORES": 16,
+    "MEP_HVAC": 556,
+    "MEP_HYDRONIC": 2812,
+    "MEP_PLUMBING": 440,
+    "MEP_FIRE": 746,
+    "MEP_ELECTRICAL": 311
+   },
+   "kept_hidden": {
+    "ARCH_BEAMS": 90,
+    "ARCH_FACADE": 2,
+    "ARCH_EXT_WALLS": 1
+   },
+   "multi_storey_kept_hidden": [
+    {
+     "object": "HVAC_RiserFloorBrackets_SUP-WE-L02-L06-03465",
+     "group": "MEP_HVAC",
+     "z": [
+      4.38,
+      20.09
+     ]
+    }
+   ],
+   "z_range": {
+    "ARCH_SLABS": [
+     8.15,
+     8.4
+    ],
+    "ARCH_COLUMNS": [
+     8.4,
+     12.05
+    ],
+    "ARCH_CORES": [
+     8.2,
+     12.3
+    ],
+    "MEP_HVAC": [
+     7.755,
+     12.048
+    ],
+    "MEP_HYDRONIC": [
+     7.466,
+     12.05
+    ],
+    "MEP_PLUMBING": [
+     7.648,
+     13.21
+    ],
+    "MEP_FIRE": [
+     7.487,
+     12.048
+    ],
+    "MEP_ELECTRICAL": [
+     8.4,
+     12.3
+    ]
+   },
+   "method": "one shared action keys hide_render (hidden to frame 711); geometry is collapsed into the slab by its rise parent until it rises"
+  },
+  "section_clip": {
+   "z_section_top": 12.4,
+   "z_hanger_rods": 11.78,
+   "section_top_objects": [
+    "PLB_Pipe_RW-NE-L03-02941",
+    "PLB_Pipe_RW-NW-L03-02879",
+    "PLB_Pipe_RW-SE-L03-02910",
+    "PLB_Pipe_RW-SW-L03-02848"
+   ],
+   "hanger_rod_objects": 572,
+   "materials": [
+    "HVAC_Support_Steel_S93_CLIP_11.78",
+    "HYD_Support_Galvanised_S93_CLIP_11.78",
+    "HYD_Support_Rod_Clamp_S93_CLIP_11.78",
+    "PLB_RW_Pipe_S93_CLIP_12.40",
+    "FP_Support_Clamp_S93_CLIP_11.78",
+    "FP_Support_Galvanised_S93_CLIP_11.78",
+    "EL_Support_Galvanised_S93_CLIP_11.78",
+    "EL_Support_Rod_S93_CLIP_11.78"
+   ]
+  },
+  "rise": {
+   "pivot_z": 8.38,
+   "collapsed_scale": 0.0005,
+   "rigs": {
+    "STRUCTURE": {
+     "empty": "S93_RISE_STRUCTURE",
+     "groups": [
+      "ARCH_COLUMNS",
+      "ARCH_CORES"
+     ],
+     "objects": 70,
+     "frames": [
+      722,
+      768
+     ]
+    },
+    "HVAC": {
+     "empty": "S93_RISE_HVAC",
+     "groups": [
+      "MEP_HVAC"
+     ],
+     "objects": 556,
+     "frames": [
+      728,
+      778
+     ]
+    },
+    "HYDRONIC": {
+     "empty": "S93_RISE_HYDRONIC",
+     "groups": [
+      "MEP_HYDRONIC"
+     ],
+     "objects": 2812,
+     "frames": [
+      734,
+      784
+     ]
+    },
+    "PLUMBING": {
+     "empty": "S93_RISE_PLUMBING",
+     "groups": [
+      "MEP_PLUMBING"
+     ],
+     "objects": 440,
+     "frames": [
+      740,
+      790
+     ]
+    },
+    "FIRE": {
+     "empty": "S93_RISE_FIRE",
+     "groups": [
+      "MEP_FIRE"
+     ],
+     "objects": 746,
+     "frames": [
+      746,
+      796
+     ]
+    },
+    "ELECTRICAL": {
+     "empty": "S93_RISE_ELECTRICAL",
+     "groups": [
+      "MEP_ELECTRICAL"
+     ],
+     "objects": 311,
+     "frames": [
+      752,
+      802
+     ]
+    }
+   },
+   "note": "rise parents S93_RISE_* have scale 1 at frames < 712 and >= their end frame; world matrices of the L03 objects equal their matrix_basis there"
+  },
+  "look": {
+   "materials": {
+    "HVAC_SupplyAir_Duct": {
+     "before_linear": [
+      0.045,
+      0.28,
+      0.78
+     ],
+     "after_linear": [
+      0.01,
+      0.085,
+      0.82
+     ]
+    },
+    "HVAC_SupplyAir_Flange": {
+     "before_linear": [
+      0.025,
+      0.15,
+      0.46
+     ],
+     "after_linear": [
+      0.006,
+      0.045,
+      0.5
+     ]
+    },
+    "HVAC_ReturnAir_Duct": {
+     "before_linear": [
+      0.3,
+      0.6,
+      0.9
+     ],
+     "after_linear": [
+      0.09,
+      0.32,
+      0.92
+     ]
+    },
+    "HVAC_ReturnAir_Flange": {
+     "before_linear": [
+      0.15,
+      0.36,
+      0.62
+     ],
+     "after_linear": [
+      0.05,
+      0.19,
+      0.62
+     ]
+    },
+    "HBC_Concrete_Structure": {
+     "before_linear": [
+      0.7,
+      0.7,
+      0.68
+     ],
+     "after_linear": [
+      0.8,
+      0.8,
+      0.79
+     ]
+    },
+    "HBC_Concrete_Core": {
+     "before_linear": [
+      0.61,
+      0.61,
+      0.59
+     ],
+     "after_linear": [
+      0.76,
+      0.76,
+      0.75
+     ]
+    },
+    "HBC_Concrete_Slab": {
+     "before_linear": [
+      0.79,
+      0.79,
+      0.77
+     ],
+     "after_linear": [
+      0.86,
+      0.86,
+      0.85
+     ]
+    },
+    "HBC_Concrete_Stair": {
+     "before_linear": [
+      0.66,
+      0.66,
+      0.64
+     ],
+     "after_linear": [
+      0.78,
+      0.78,
+      0.77
+     ]
+    },
+    "HBC_Blockwork_ShaftWall": {
+     "before_linear": [
+      0.77,
+      0.75,
+      0.7
+     ],
+     "after_linear": [
+      0.82,
+      0.81,
+      0.78
+     ]
+    }
+   },
+   "lights": {
+    "LIGHT_Sun_Key": {
+     "before": [
+      2.2,
+      0.026
+     ],
+     "after": [
+      1.75,
+      0.22
+     ]
+    },
+    "LIGHT_Sun_Fill": {
+     "before": [
+      0.45,
+      0.175
+     ],
+     "after": [
+      0.7,
+      0.4
+     ]
+    }
+   },
+   "world_ambient": {
+    "before": 0.4,
+    "after": 0.75
+   }
+  },
+  "backdrop": {
+   "node": "HBC_CameraBackdrop",
+   "before_linear": [
+    0.7,
+    0.715,
+    0.735
+   ],
+   "after_linear": [
+    0.8,
+    0.812,
+    0.83
+   ],
+   "visible_from": "paper fade (frame 716)"
+  }
+ },
+ "camera": {
+  "ortho": "CAM_S92_DRAWING",
+  "perspective": "CAM_S93_3D",
+  "zoom_knots_s_log": [
+   [
+    7.1,
+    3.52636,
+    0.1209,
+    0.25173
+   ],
+   [
+    9.0,
+    4.98208,
+    0.0,
+    -0.22
+   ],
+   [
+    11.65,
+    4.7362,
+    -0.2,
+    -0.3
+   ]
+  ],
+  "samples": [
+   {
+    "frame": 1,
+    "center_uv": [
+     -25.0,
+     -18.5
+    ],
+    "ortho": 29.0
+   },
+   {
+    "frame": 300,
+    "center_uv": [
+     -0.021,
+     -4.215
+    ],
+    "ortho": 28.001
+   },
+   {
+    "frame": 463,
+    "center_uv": [
+     18.0,
+     19.0
+    ],
+    "ortho": 46.945
+   },
+   {
+    "frame": 541,
+    "center_uv": [
+     0.511,
+     2.3
+    ],
+    "ortho": 145.778
+   },
+   {
+    "frame": 620,
+    "center_uv": [
+     0.693,
+     0.093
+    ],
+    "ortho": 132.379
+   },
+   {
+    "frame": 690,
+    "center_uv": [
+     0.796,
+     -1.149
+    ],
+    "ortho": 117.421
+   },
+   {
+    "frame": 699,
+    "center_uv": [
+     0.8,
+     -1.199
+    ],
+    "ortho": 114.376
+   }
+  ],
+  "building_centre_xy": [
+   29.4,
+   33.6
+  ],
+  "end_state_frame_1020": {
+   "location": [
+    6.2,
+    27.3,
+    10.3
+   ],
+   "rotation_euler_deg": [
+    94.086,
+    0.0,
+    -90.0
+   ],
+   "lens_mm": 35.0,
+   "target": [
+    20.2,
+    27.3,
+    11.3
+   ],
+   "velocity_m_s": [
+    6.509,
+    0.001,
+    -0.003
+   ]
+  }
+ },
+ "checks": {
+  "sprinklers_after_fix": {
+   "heads": 272,
+   "heads_on_drawn_pipe": 272,
+   "premature_heads": 0,
+   "late_heads_over_1s": 43,
+   "max_frames_before_pipe": 0.0,
+   "head_after_pipe_frames": {
+    "p10": -1.1,
+    "p50": 1.1,
+    "p90": 114.5
+   },
+   "rule": "premature = head starts more than 3 frames before the drawn tip of a fire run (>= 2.0 m, spine faces of DWG_FIRE) within 0.8 m reaches it; late = more than 1 s after"
+  },
+  "sprinklers_before_fix": {
+   "heads": 272,
+   "heads_on_drawn_pipe": 272,
+   "premature_heads": 2,
+   "late_heads_over_1s": 91,
+   "max_frames_before_pipe": 47.0,
+   "head_after_pipe_frames": {
+    "p10": -0.3,
+    "p50": 33.0,
+    "p90": 144.1
+   },
+   "rule": "premature = head starts more than 3 frames before the drawn tip of a fire run (>= 2.0 m, spine faces of DWG_FIRE) within 0.8 m reaches it; late = more than 1 s after"
+  },
+  "opening_counter_recount_ok": true,
+  "opening_all_elements_drawn_by_frame": 484,
+  "opening_mep_finish_frame": 492.6,
+  "opening_frames_without_drawing_in_view_1_to_8s": 16,
+  "opening_label_overlap_frames": 5,
+  "labels_faded_at_end_of_drawing": {
+   "frames": [
+    522,
+    542
+   ],
+   "labels": [
+    "S92_LABEL_0",
+    "S92_LABEL_2"
+   ]
+  },
+  "ortho_view_inside_sheet_within_1px_frames_1_to_handover": true,
+  "ortho_view_outside_sheet": {
+   "frames": [],
+   "count": 0,
+   "max_overshoot_px": 0.0
+  },
+  "opening_label_overlap_frames_09_2_method": 12,
+  "perspective_view_corners_off_paper_while_paper_visible": 0,
+  "camera_motion": {
+   "max_centre_speed_frame_widths_s": 0.899,
+   "max_zoom_rate_log_s": 1.356,
+   "max_centre_accel_frame_widths_s2": 3.582,
+   "max_zoom_accel_log_s2": 2.803,
+   "max_tilt_rate_deg_s": 48.16,
+   "max_yaw_rate_deg_s": 8.41,
+   "camera_speed_m_s": {
+    "701": 22.41,
+    "760": 72.86,
+    "800": 39.13,
+    "841": 5.0,
+    "880": 12.98,
+    "931": 16.01,
+    "960": 13.81,
+    "980": 13.02,
+    "1000": 11.34,
+    "1020": 6.51
+   },
+   "max_camera_speed_m_s": 72.87,
+   "max_camera_accel_m_s2": 78.9,
+   "around_f541": {
+    "speed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0004,
+     0.0011,
+     0.0017
+    ],
+    "zoom": [
+     0.0297,
+     0.018,
+     0.0088,
+     0.0023,
+     -0.0018,
+     -0.0054,
+     -0.0089
+    ]
+   },
+   "around_f691": {
+    "speed": [
+     0.0052,
+     0.005,
+     0.0047,
+     0.0045,
+     0.0041,
+     0.0038,
+     0.0034
+    ],
+    "zoom": [
+     -0.1484,
+     -0.1518,
+     -0.1553,
+     -0.1589,
+     -0.1627,
+     -0.1665,
+     -0.1705
+    ]
+   },
+   "around_f700": {
+    "speed": [
+     0.0021,
+     0.0015,
+     0.001,
+     0.0003,
+     0.0003,
+     0.0008,
+     0.0012
+    ],
+    "zoom": [
+     -0.1834,
+     -0.188,
+     -0.1927,
+     -0.1975,
+     -0.2025,
+     -0.2077,
+     -0.2131
+    ]
+   },
+   "around_f841": {
+    "speed": [
+     0.0234,
+     0.023,
+     0.0229,
+     0.0234,
+     0.0264,
+     0.032,
+     0.0401
+    ],
+    "zoom": [
+     -0.2013,
+     -0.2005,
+     -0.2001,
+     -0.2006,
+     -0.2038,
+     -0.21,
+     -0.2191
+    ]
+   },
+   "around_f931": {
+    "speed": [
+     0.5636,
+     0.5727,
+     0.5786,
+     0.5806,
+     0.5765,
+     0.5665,
+     0.5512
+    ],
+    "zoom": [
+     -0.011,
+     -0.0041,
+     -0.0006,
+     -0.0016,
+     -0.0106,
+     -0.0277,
+     -0.0518
+    ]
+   },
+   "frames_at_rest": 1,
+   "frames_slow_lt_0.01_widths_s_and_zoom": 7
+  },
+  "handover": {
+   "frame": 700,
+   "max_px_difference_ortho_vs_perspective": 0.155,
+   "mean_px_displacement_per_frame_f697_to_f703": [
+    1.392,
+    1.43,
+    1.471,
+    1.513,
+    1.558,
+    1.605
+   ],
+   "points": 147,
+   "plane_z": [
+    8.406,
+    8.42,
+    8.444
+   ]
+  },
+  "camera_clearance": {
+   "frames": [
+    841,
+    1020
+   ],
+   "objects_tested": 103,
+   "radius_m": 0.6,
+   "min_distance_m": 0.75,
+   "at_frame": 997,
+   "nearest_object": "EL_LEDLinearRecessedLuminaire120035W4000K_ELT-W-L03-01195",
+   "frames_below_radius": 0,
+   "step_ray_hits": [],
+   "n_step_ray_hits": 0,
+   "near_clip_m": 0.05,
+   "min_distance_per_10_frames": [
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    Infinity,
+    11.08,
+    8.69,
+    6.55,
+    4.78,
+    3.05,
+    1.37,
+    0.95,
+    1.01,
+    0.95
+   ],
+   "ok": true
+  },
+  "coordination_counts": {
+   "findings": 84,
+   "RESOLVED": 64,
+   "PENDING": 16,
+   "OPEN": 4,
+   "markers": 28,
+   "markers_by_status": {
+    "RESOLVED": 20,
+    "PENDING": 4,
+    "OPEN": 4
+   },
+   "by_rule_status": {
+    "H3 RESOLVED_PENDING_STRUCTURAL_APPROVAL": 16,
+    "H3 RESOLVED": 64,
+    "H11 UNRESOLVED": 4
+   }
+  },
+  "counters_final_match_records": true,
+  "counters_monotonic": true,
+  "markers_inside_building_footprint": true,
+  "markers_level": "L03",
+  "collapsed_geometry_top_below_paper": {
+   "paper_z": 8.406,
+   "top_z": {
+    "ARCH_COLUMNS": 8.3818,
+    "ARCH_CORES": 8.382,
+    "MEP_HVAC": 8.3818,
+    "MEP_HYDRONIC": 8.3818,
+    "MEP_PLUMBING": 8.3824,
+    "MEP_FIRE": 8.3818,
+    "MEP_ELECTRICAL": 8.382
+   },
+   "ok": true
+  },
+  "rise_scale_at_frame_1020": {
+   "S93_RISE_STRUCTURE": 1.0,
+   "S93_RISE_HVAC": 1.0,
+   "S93_RISE_HYDRONIC": 1.0,
+   "S93_RISE_PLUMBING": 1.0,
+   "S93_RISE_FIRE": 1.0,
+   "S93_RISE_ELECTRICAL": 1.0
+  },
+  "model_matrix_basis_unchanged": true,
+  "model_world_matrix_at_frame_1_equals_basis": true,
+  "l03_objects_revealed": {
+   "ARCH_SLABS": 2,
+   "ARCH_COLUMNS": 54,
+   "ARCH_CORES": 16,
+   "MEP_HVAC": 556,
+   "MEP_HYDRONIC": 2812,
+   "MEP_PLUMBING": 440,
+   "MEP_FIRE": 746,
+   "MEP_ELECTRICAL": 311
+  },
+  "l03_objects_kept_hidden": {
+   "ARCH_BEAMS": 90,
+   "ARCH_FACADE": 2,
+   "ARCH_EXT_WALLS": 1
+  },
+  "l03_objects_skipped_superseded_or_markers": 0,
+  "l03_multi_storey_objects_kept_hidden": [
+   {
+    "object": "HVAC_RiserFloorBrackets_SUP-WE-L02-L06-03465",
+    "group": "MEP_HVAC",
+    "z": [
+     4.38,
+     20.09
+    ]
+   }
+  ],
+  "section_clip": {
+   "z_section_top": 12.4,
+   "z_hanger_rods": 11.78,
+   "section_top_objects": [
+    "PLB_Pipe_RW-NE-L03-02941",
+    "PLB_Pipe_RW-NW-L03-02879",
+    "PLB_Pipe_RW-SE-L03-02910",
+    "PLB_Pipe_RW-SW-L03-02848"
+   ],
+   "hanger_rod_objects": 572,
+   "materials": [
+    "HVAC_Support_Steel_S93_CLIP_11.78",
+    "HYD_Support_Galvanised_S93_CLIP_11.78",
+    "HYD_Support_Rod_Clamp_S93_CLIP_11.78",
+    "PLB_RW_Pipe_S93_CLIP_12.40",
+    "FP_Support_Clamp_S93_CLIP_11.78",
+    "FP_Support_Galvanised_S93_CLIP_11.78",
+    "EL_Support_Galvanised_S93_CLIP_11.78",
+    "EL_Support_Rod_S93_CLIP_11.78"
+   ]
+  }
+ },
+ "model_preserved": {
+  "engineering_geometry": "unchanged (no mesh edits); L03 objects parented to rise empties, matrix_basis unchanged; section clip and look are material / light settings of the REV2 file",
+  "stage8_statistics": "unchanged (L03 counters 84 / 64 / 20 are Stage 03 record counts)",
+  "new_objects": [
+   "CAM_S93_3D",
+   "DWG_S93_ANNO_DETAIL",
+   "S93_CALLOUT_BA-1",
+   "S93_CALLOUT_BA-2",
+   "S93_ISSUE_00",
+   "S93_ISSUE_01",
+   "S93_ISSUE_02",
+   "S93_ISSUE_03",
+   "S93_ISSUE_04",
+   "S93_ISSUE_05",
+   "S93_ISSUE_06",
+   "S93_ISSUE_07",
+   "S93_ISSUE_08",
+   "S93_ISSUE_09",
+   "S93_ISSUE_10",
+   "S93_ISSUE_11",
+   "S93_ISSUE_12",
+   "S93_ISSUE_13",
+   "S93_ISSUE_14",
+   "S93_ISSUE_15",
+   "S93_ISSUE_16",
+   "S93_ISSUE_17",
+   "S93_ISSUE_18",
+   "S93_ISSUE_19",
+   "S93_ISSUE_20",
+   "S93_ISSUE_21",
+   "S93_ISSUE_22",
+   "S93_ISSUE_23",
+   "S93_ISSUE_24",
+   "S93_ISSUE_25",
+   "S93_ISSUE_26",
+   "S93_ISSUE_27",
+   "S93_PANEL",
+   "S93_PANEL_NOTE_A",
+   "S93_PANEL_NOTE_B",
+   "S93_PANEL_NUM_0",
+   "S93_PANEL_NUM_1",
+   "S93_PANEL_NUM_2",
+   "S93_RISE_ELECTRICAL",
+   "S93_RISE_FIRE",
+   "S93_RISE_HVAC",
+   "S93_RISE_HYDRONIC",
+   "S93_RISE_PLUMBING",
+   "S93_RISE_STRUCTURE"
+  ]
+ },
+ "known_limitations": [
+  "Coordination markers replay documented Stage 03 records; no new clash detection was run.",
+  "Callouts show the documented resolution; the superseded pre-correction geometry is not animated.",
+  "The 3D part shows L03 only (slab, columns, cores, MEP); beams, facade, partitions, ceilings and the other levels stay hidden, so the camera enters through the open west bay (no facade modelled there).",
+  "Rising MEP is scaled vertically about the slab during the rise (frames 722-802); final geometry is the modelled geometry.",
+  "Multi-storey riser brackets (L02-L06, one object) are not shown in the L03-only shot; MEP parts above z 12.40 (rainwater stacks in the wing shafts) and hanger rods above z 11.78 (they would end at the hidden L04 soffit) are cut in material copies; the interior has no ceiling or L04 slab above.",
+  "Panel and callout text use the Windows Arial font files (external reference).",
+  "Opening: the 09.2 discipline labels may touch on a few frames (see checks).",
+  "Opening: some sprinkler heads appear more than 1 s after their pipe; none appears before its pipe.",
+  "Coordination review is short (2.5 s): callouts are visible for about 1 s each; on mobile their text is small."
+ ],
+ "open_items_carried": {
+  "stage_03_3": {
+   "hydraulic_trapeze_support_pairs_intersecting": 24,
+   "structural_openings_awaiting_approval": 28,
+   "anchor_details_awaiting_confirmation": 96
+  },
+  "stage_04": 18,
+  "stage_05": 2,
+  "stage_06": 19
+ },
+ "preview": {
+  "engine": "EEVEE",
+  "samples": 32,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "fps": 60,
+  "frames": [
+   1,
+   1020
+  ],
+  "render_s": 608.2,
+  "s_per_frame": 0.596,
+  "encode_s": 12.4,
+  "mp4": "HBC_S93_REV2_preview_1920x1080_60fps.mp4",
+  "mp4_bytes": 32045477,
+  "stills": {
+   "HBC_S93_REV2_still_11.0s_f0661.png": {
+    "frame": 661,
+    "seconds": 11.0
+   },
+   "HBC_S93_REV2_still_12.0s_f0721.png": {
+    "frame": 721,
+    "seconds": 12.0
+   },
+   "HBC_S93_REV2_still_13.0s_f0781.png": {
+    "frame": 781,
+    "seconds": 13.0
+   },
+   "HBC_S93_REV2_still_14.0s_f0841.png": {
+    "frame": 841,
+    "seconds": 14.0
+   },
+   "HBC_S93_REV2_still_15.0s_f0901.png": {
+    "frame": 901,
+    "seconds": 15.0
+   },
+   "HBC_S93_REV2_still_15.5s_f0931.png": {
+    "frame": 931,
+    "seconds": 15.5
+   },
+   "HBC_S93_REV2_still_16.0s_f0961.png": {
+    "frame": 961,
+    "seconds": 16.0
+   },
+   "HBC_S93_REV2_still_16.5s_f0991.png": {
+    "frame": 991,
+    "seconds": 16.5
+   },
+   "HBC_S93_REV2_still_17.0s_f1020.png": {
+    "frame": 1020,
+    "seconds": 16.983
+   }
+  },
+  "contact_sheet": {
+   "file": "HBC_S93_REV2_contact_sheet_11-17s.png",
+   "interval_s": 0.25,
+   "seconds": [
+    11,
+    17
+   ],
+   "tiles": 25,
+   "note": "24 tiles 11.00-16.75 s plus the last frame 1020 (16.98 s, labelled 17.00)"
+  },
+  "boundary_clips": {
+   "B1_f541": {
+    "frames": [
+     480,
+     600
+    ],
+    "normal": "HBC_S93_REV2_boundary_B1_f541.mp4",
+    "quarter_speed": "HBC_S93_REV2_boundary_B1_f541_quarter_speed.mp4"
+   },
+   "B2_f691_handover": {
+    "frames": [
+     640,
+     760
+    ],
+    "normal": "HBC_S93_REV2_boundary_B2_f691_handover.mp4",
+    "quarter_speed": "HBC_S93_REV2_boundary_B2_f691_handover_quarter_speed.mp4"
+   },
+   "B3_f841": {
+    "frames": [
+     780,
+     900
+    ],
+    "normal": "HBC_S93_REV2_boundary_B3_f841.mp4",
+    "quarter_speed": "HBC_S93_REV2_boundary_B3_f841_quarter_speed.mp4"
+   },
+   "B4_f931": {
+    "frames": [
+     870,
+     990
+    ],
+    "normal": "HBC_S93_REV2_boundary_B4_f931.mp4",
+    "quarter_speed": "HBC_S93_REV2_boundary_B4_f931_quarter_speed.mp4"
+   },
+   "slow_motion_descent": {
+    "frames": [
+     900,
+     1020
+    ],
+    "quarter_speed": "HBC_S93_REV2_descent_f900-1020_quarter_speed.mp4"
+   }
+  },
+  "frame_difference": {
+   "max": 20.49,
+   "p99": 17.19,
+   "spikes": [],
+   "n_spikes": 0,
+   "metric": "mean luma difference of consecutive frames at 480x270 (0-255)"
+  },
+  "output_dir": "previews_rev2"
+ }
+}
