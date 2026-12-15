@@ -1,0 +1,502 @@
+{
+ "project": "HORIZON BUSINESS CENTER",
+ "stage": "09.6",
+ "title": "Final presentation: settle, polish and statistics panel",
+ "disclaimer": "Conceptual BIM/MEP visualization; not for construction; open coordination items remain.",
+ "source_blend": "HORIZON_BC_STAGE_09_5.blend",
+ "output_blend": "HORIZON_BC_STAGE_09_6.blend",
+ "timeline": {
+  "fps": 60,
+  "previous_plan_frames": 2400,
+  "final_frames": 2010,
+  "final_duration_s": 33.5,
+  "stage_frames": [
+   1681,
+   2010
+  ],
+  "reason": "reference ending: statistics card appears ~26.75 s (recording time) and the video ends ~5 s later with a near-static camera; stretching to 40 s would add an empty hold"
+ },
+ "reference": {
+  "file": "original reference (phone screen recording, 592x1280, ~1-1.5 s timing offset)",
+  "events_recording_s": {
+   "building_settled": 25.5,
+   "card_appears": 26.75,
+   "card_complete": 27.5,
+   "video_end": 33.0
+  },
+  "card_style": "white rounded card with soft shadow; bold title, small grey subtitle; label left / bold value right; thin separators; last row green; small grey footnote; rows fade in top to bottom ~0.15 s apart",
+  "not_copied": "reference title 'Designed by 6 AI agents' and its figures are not used: the panel shows this project's own verified statistics"
+ },
+ "camera": {
+  "start_state_f1680": {
+   "location": [
+    -14.186,
+    141.479,
+    45.363
+   ],
+   "velocity_m_s": [
+    -1.003,
+    2.2,
+    0.633
+   ],
+   "rotation_rate_deg_s": [
+    0.002,
+    0.0,
+    0.001
+   ]
+  },
+  "method": "same direction of travel; speed factor 1 -> 0.14 with smootherstep over 3.0 s (zero slope at 1680: speed and acceleration continuous); rotation rate eased to zero; lens 35 mm unchanged"
+ },
+ "polish": {
+  "slab_veil_alpha": {
+   "from": 0.22,
+   "to": 0.12,
+   "frames": [
+    1680,
+    1770
+   ],
+   "curve": "bezier ease"
+  },
+  "eevee_gi_distance_m": {
+   "up_to_1680": 0.0,
+   "from_1681": 40.0,
+   "to": 3.0,
+   "frames": [
+    1681,
+    1770
+   ],
+   "curve": "smootherstep",
+   "applied": "per frame by the render loop (the EEVEE property is not animatable); stored in scene['s96_gi_distance_ramp']"
+  },
+  "approved_frames": "unchanged (both ramps start after frame 1680)"
+ },
+ "statistics_panel": {
+  "rows": [
+   {
+    "key": "floors",
+    "label": "Floors",
+    "value": 6,
+    "display": "6",
+    "source": "Stage 08 building: Floors (above ground, occupied)"
+   },
+   {
+    "key": "disciplines",
+    "label": "Engineering disciplines",
+    "value": 5,
+    "display": "5",
+    "source": "Stage 08 element counters: HVAC (air), Heating and cooling (hydronic), Plumbing and drainage, Fire protection, Electrical"
+   },
+   {
+    "key": "elements",
+    "label": "MEP elements",
+    "value": 30605,
+    "display": "30,605",
+    "source": "Stage 08 element counters: MEP engineering (unique active records)"
+   },
+   {
+    "key": "network",
+    "label": "MEP network length",
+    "value": 20.17,
+    "display": "20.17 km",
+    "source": "Stage 08 network counters: Combined MEP network (centreline m); stable at 0.01 km against the 1.1 m record/model discrepancy"
+   },
+   {
+    "key": "clashes",
+    "label": "Physical clashes resolved",
+    "value": 388,
+    "display": "388",
+    "source": "Stage 08 clash counters: Physical clashes resolved (documented before/after, unique)"
+   }
+  ],
+  "title": "HORIZON BUSINESS CENTER",
+  "subtitle": "Engineering overview  ·  BIM / MEP model",
+  "footnote": [
+   "Open coordination items remain under review.",
+   "Concept-level visualization · not for construction"
+  ],
+  "timing": {
+   "panel_start_s": 27.0,
+   "card_fade_s": 0.55,
+   "card_rise_px": 24.0,
+   "rows_start_s": [
+    27.35,
+    27.49,
+    27.63,
+    27.77,
+    27.91
+   ],
+   "counter_duration_s": 1.3,
+   "counter_easing": "ease-out cubic",
+   "all_final_by_s": 29.26,
+   "end_s": 33.483,
+   "final_numbers_hold_s": 4.22
+  },
+  "layout_px_1920": {
+   "card": [
+    1430,
+    40,
+    1880,
+    454
+   ],
+   "w": 450,
+   "right": 40,
+   "bottom": 40,
+   "pad": 28,
+   "radius": 18,
+   "title_px": 28,
+   "sub_px": 16,
+   "row_h": 48,
+   "label_px": 21,
+   "value_px": 34,
+   "foot_px": 14
+  },
+  "method": "overlay scene S96_STATS_OVERLAY (orthographic, transparent film) rendered per frame and composited over the rendered shot (ffmpeg overlay, straight alpha)",
+  "fonts": "Segoe UI / Segoe UI Bold (Windows fonts, not packed)"
+ },
+ "checks": {
+  "keys_1_to_1680_unchanged": true,
+  "camera_motion": {
+   "boundary_f1680_f1681": {
+    "speed_m_s": [
+     2.5215,
+     2.5072,
+     2.5016,
+     2.4984,
+     2.4993,
+     2.4984,
+     2.4992
+    ],
+    "max_step_change_speed_m_s": 0.01433,
+    "rate_steps_across_join_deg_s": 0.002,
+    "rate_steps_before_join_deg_s": 0.0131,
+    "accel_steps_across_join_m_s2": 0.1372,
+    "accel_steps_before_join_m_s2": 0.5234
+   },
+   "samples": {
+    "1621": {
+     "s": 27.0,
+     "speed_m_s": 13.168,
+     "camera": [
+      -11.75,
+      136.14,
+      43.83
+     ],
+     "yaw_deg": -68.84,
+     "pitch_deg": -20.24
+    },
+    "1680": {
+     "s": 27.98,
+     "speed_m_s": 2.502,
+     "camera": [
+      -14.19,
+      141.48,
+      45.36
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1681": {
+     "s": 28.0,
+     "speed_m_s": 2.498,
+     "camera": [
+      -14.2,
+      141.52,
+      45.37
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1711": {
+     "s": 28.5,
+     "speed_m_s": 2.419,
+     "camera": [
+      -14.7,
+      142.61,
+      45.69
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1741": {
+     "s": 29.0,
+     "speed_m_s": 2.039,
+     "camera": [
+      -15.15,
+      143.6,
+      45.97
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1771": {
+     "s": 29.5,
+     "speed_m_s": 1.413,
+     "camera": [
+      -15.5,
+      144.36,
+      46.19
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1801": {
+     "s": 30.0,
+     "speed_m_s": 0.792,
+     "camera": [
+      -15.71,
+      144.83,
+      46.33
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1861": {
+     "s": 31.0,
+     "speed_m_s": 0.35,
+     "camera": [
+      -15.9,
+      145.25,
+      46.45
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1921": {
+     "s": 32.0,
+     "speed_m_s": 0.35,
+     "camera": [
+      -16.04,
+      145.55,
+      46.54
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "1981": {
+     "s": 33.0,
+     "speed_m_s": 0.35,
+     "camera": [
+      -16.18,
+      145.86,
+      46.62
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    },
+    "2010": {
+     "s": 33.48,
+     "speed_m_s": 0.35,
+     "camera": [
+      -16.25,
+      146.01,
+      46.67
+     ],
+     "yaw_deg": -70.24,
+     "pitch_deg": -21.32
+    }
+   },
+   "speed_m_s_range_after_1680": [
+    0.35,
+    2.499
+   ],
+   "speed_monotonic_non_increasing": true,
+   "max_accel_m_s2": 1.413,
+   "max_jerk_m_s3": 10.2,
+   "max_rotation_rate_deg_s": 0.002,
+   "max_roll_deg": 0.0,
+   "lens_mm": 35.0,
+   "clip_m": [
+    0.05000000074505806,
+    1000.0
+   ],
+   "end_speed_m_s": 0.35
+  },
+  "framing": {
+   "frames": [
+    1621,
+    2009
+   ],
+   "panel_uv": [
+    0.7448,
+    0.037,
+    0.9792,
+    0.4204
+   ],
+   "building_points_inside_panel": 0,
+   "min_gap_building_to_panel_px": 10.1,
+   "min_gap_while_card_visible_px": 31.0,
+   "cropped": false,
+   "u_range_all": [
+    0.048,
+    0.79
+   ],
+   "v_range_all": [
+    0.111,
+    0.932
+   ],
+   "final_frame": {
+    "u_range": [
+     0.069,
+     0.738
+    ],
+    "v_range": [
+     0.217,
+     0.925
+    ],
+    "width_fraction": 0.669,
+    "centre_u": 0.404
+   }
+  }
+ },
+ "known_limitations": [
+  "Panel text at 1920 px: values 34 px, labels 21 px (font size); on a 390 px-wide phone screen in portrait this is ~7 / ~4 px (as in the reference) - readable in landscape / full screen.",
+  "Polish ramps (veil, GI distance) start at 28.0 s; frames up to 1680 keep the approved look.",
+  "Ground contact shading remains the Stage 09.5 imitation (the ground receives no real shadows).",
+  "The north-face sign is the Stage 09.5 presentation copy of the real south-face sign.",
+  "Fonts are external Windows fonts."
+ ],
+ "open_items_carried": {
+  "stage_03_3": {
+   "trapeze_support_pairs_intersecting": 24,
+   "proposed_openings": 28,
+   "anchor_details": 96
+  },
+  "stage_04_openings": 18,
+  "stage_05_openings": 2,
+  "stage_06_openings": 19,
+  "note": "carried unchanged; model is not for construction; no claim of zero clashes"
+ },
+ "build_s": 0.2,
+ "preview": {
+  "engine": "EEVEE",
+  "samples": 32,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "fps": 60,
+  "draft": false,
+  "f1680_psnr_vs_0905": 65.99,
+  "frames": [
+   1681,
+   2010
+  ],
+  "render_s": 1885.4,
+  "s_per_frame": 5.713,
+  "panel_render_s": 55.0,
+  "mp4": "HBC_S96_preview_1920x1080_60fps.mp4",
+  "mp4_frames_duration": [
+   2010,
+   33.5
+  ],
+  "segment_mp4": "HBC_S96_final_26-33.5s_1920x1080_60fps.mp4",
+  "segment_frames_duration": [
+   450,
+   7.5
+  ],
+  "frame_difference": {
+   "max": 20.49,
+   "p99": 17.07,
+   "spikes": [],
+   "n_spikes": 0,
+   "metric": "mean luma difference of consecutive frames at 480x270 (0-255)"
+  },
+  "join_clip": {
+   "frames": [
+    1620,
+    1740
+   ],
+   "normal": "HBC_S96_join_f1620-1740_normal.mp4",
+   "quarter_speed": "HBC_S96_join_f1620-1740_quarter_speed.mp4",
+   "quarter_frames": 483,
+   "quarter_duration_s": 8.05,
+   "expected_duration_s": 8.067,
+   "last_frame_psnr_vs_source_last": 36.83,
+   "last_frame_psnr_vs_source_previous": 36.51,
+   "complete": true
+  },
+  "encode_s": 50.8,
+  "contact_sheet": {
+   "file": "HBC_S96_contact_sheet_26-33.5s.png",
+   "interval_s": 0.25,
+   "tiles": 31
+  },
+  "reference_comparison": [
+   {
+    "ours_s": 25.0,
+    "ours_frame": 1501,
+    "reference_recording_s": 24.75,
+    "file": "HBC_S96_vs_reference_25.00s.png"
+   },
+   {
+    "ours_s": 26.0,
+    "ours_frame": 1561,
+    "reference_recording_s": 25.75,
+    "file": "HBC_S96_vs_reference_26.00s.png"
+   },
+   {
+    "ours_s": 27.0,
+    "ours_frame": 1621,
+    "reference_recording_s": 26.75,
+    "file": "HBC_S96_vs_reference_27.00s.png"
+   },
+   {
+    "ours_s": 27.5,
+    "ours_frame": 1651,
+    "reference_recording_s": 27.25,
+    "file": "HBC_S96_vs_reference_27.50s.png"
+   },
+   {
+    "ours_s": 28.0,
+    "ours_frame": 1681,
+    "reference_recording_s": 27.75,
+    "file": "HBC_S96_vs_reference_28.00s.png"
+   },
+   {
+    "ours_s": 29.0,
+    "ours_frame": 1741,
+    "reference_recording_s": 28.75,
+    "file": "HBC_S96_vs_reference_29.00s.png"
+   },
+   {
+    "ours_s": 30.0,
+    "ours_frame": 1801,
+    "reference_recording_s": 29.75,
+    "file": "HBC_S96_vs_reference_30.00s.png"
+   },
+   {
+    "ours_s": 31.5,
+    "ours_frame": 1891,
+    "reference_recording_s": 31.25,
+    "file": "HBC_S96_vs_reference_31.50s.png"
+   },
+   {
+    "ours_s": 33.0,
+    "ours_frame": 1981,
+    "reference_recording_s": 32.25,
+    "file": "HBC_S96_vs_reference_33.00s.png"
+   }
+  ],
+  "stills": {
+   "HBC_S96_still_27.00s_f1621.png": {
+    "frame": 1621
+   },
+   "HBC_S96_still_27.50s_f1651.png": {
+    "frame": 1651
+   },
+   "HBC_S96_still_28.00s_f1681.png": {
+    "frame": 1681
+   },
+   "HBC_S96_still_29.00s_f1741.png": {
+    "frame": 1741
+   },
+   "HBC_S96_still_30.00s_f1801.png": {
+    "frame": 1801
+   },
+   "HBC_S96_still_33.50s_f2010.png": {
+    "frame": 2010
+   }
+  },
+  "output_dir": "previews"
+ }
+}
