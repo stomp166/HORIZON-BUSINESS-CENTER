@@ -1,0 +1,291 @@
+{
+ "video_source": "HBC_S96_preview_1920x1080_60fps.mp4",
+ "timeline_s": {
+  "intrigue": [
+   0,
+   9
+  ],
+  "tension": [
+   9,
+   12
+  ],
+  "to_3d": [
+   12,
+   16
+  ],
+  "impact_3d": 14.0,
+  "flythrough": [
+   16,
+   22
+  ],
+  "build": [
+   22,
+   27
+  ],
+  "climax_reveal": 27.0,
+  "ending": [
+   27,
+   33.5
+  ]
+ },
+ "sample_rate": 48000,
+ "duration_s": 33.5,
+ "license": "original compositions synthesised by horizon_bc_music_rev2.py; no samples, loops, presets or third-party recordings",
+ "variants": {
+  "A": {
+   "name": "Premium Cinematic Techno",
+   "key": "F minor",
+   "bpm": 120.0,
+   "groove": "four-on-the-floor techno",
+   "harmony": "Fm9 - Dbmaj7 - Ab/C - Eb6 - Csus (dominant pull)",
+   "seed": 1101,
+   "synth_s": 15.9,
+   "wav": "HBC_MUSIC_A_Premium_Cinematic_Techno_48k24.wav",
+   "mp4": "HORIZON_BC_FINAL_A_Premium_Cinematic_Techno.mp4",
+   "mastering": {
+    "normalization_type": "linear (single gain after peak limiter)",
+    "limiter_ceiling_dbfs": -9.4,
+    "linear_gain_db": 5.1
+   },
+   "loudness_wav": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 6.9,
+    "true_peak_dbtp": -2.2
+   },
+   "loudness_mp4_aac": {
+    "integrated_lufs": -14.1,
+    "lra_lu": 6.6,
+    "true_peak_dbtp": -2.7
+   },
+   "momentary_lufs_per_s": {
+    "0": -56.9,
+    "1": -19.6,
+    "2": -20.3,
+    "3": -21.6,
+    "4": -18.5,
+    "5": -17.3,
+    "6": -16.9,
+    "7": -16.5,
+    "8": -15.4,
+    "9": -14.8,
+    "10": -14.5,
+    "11": -14.2,
+    "12": -16.9,
+    "13": -10.1,
+    "14": -12.1,
+    "15": -13.7,
+    "16": -13.7,
+    "17": -14.1,
+    "18": -12.8,
+    "19": -12.9,
+    "20": -13.5,
+    "21": -13.4,
+    "22": -13.7,
+    "23": -13.0,
+    "24": -13.8,
+    "25": -13.5,
+    "26": -10.6,
+    "27": -11.4,
+    "28": -13.2,
+    "29": -13.4,
+    "30": -13.7,
+    "31": -14.4,
+    "32": -18.2,
+    "33": -21.0
+   },
+   "probe": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "r_frame_rate": "60/1",
+      "bit_rate": "12678985",
+      "nb_frames": "2010"
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "bit_rate": "318999",
+      "nb_frames": "1572"
+     }
+    ],
+    "format": {
+     "duration": "33.500000"
+    }
+   }
+  },
+  "B": {
+   "name": "Futuristic Luxury",
+   "key": "D major (lydian colour)",
+   "bpm": 120.0,
+   "groove": "half-time, syncopated sub, shaker",
+   "harmony": "Dmaj9 - Bm11 - Gmaj9(#11) - Asus/A",
+   "seed": 2202,
+   "synth_s": 22.1,
+   "wav": "HBC_MUSIC_B_Futuristic_Luxury_48k24.wav",
+   "mp4": "HORIZON_BC_FINAL_B_Futuristic_Luxury.mp4",
+   "mastering": {
+    "normalization_type": "linear (single gain after peak limiter)",
+    "limiter_ceiling_dbfs": -4.8,
+    "linear_gain_db": 1.1
+   },
+   "loudness_wav": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 6.7,
+    "true_peak_dbtp": -2.2
+   },
+   "loudness_mp4_aac": {
+    "integrated_lufs": -14.1,
+    "lra_lu": 6.5,
+    "true_peak_dbtp": -2.4
+   },
+   "momentary_lufs_per_s": {
+    "0": -58.7,
+    "1": -18.4,
+    "2": -17.6,
+    "3": -17.7,
+    "4": -19.1,
+    "5": -18.0,
+    "6": -18.0,
+    "7": -16.5,
+    "8": -17.2,
+    "9": -16.0,
+    "10": -15.5,
+    "11": -13.8,
+    "12": -13.3,
+    "13": -11.7,
+    "14": -12.1,
+    "15": -14.0,
+    "16": -14.8,
+    "17": -14.7,
+    "18": -14.4,
+    "19": -15.0,
+    "20": -13.7,
+    "21": -14.3,
+    "22": -13.4,
+    "23": -12.8,
+    "24": -13.6,
+    "25": -12.9,
+    "26": -10.5,
+    "27": -11.1,
+    "28": -12.9,
+    "29": -12.5,
+    "30": -12.5,
+    "31": -12.9,
+    "32": -16.4,
+    "33": -24.8
+   },
+   "probe": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "r_frame_rate": "60/1",
+      "bit_rate": "12678985",
+      "nb_frames": "2010"
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "bit_rate": "319806",
+      "nb_frames": "1572"
+     }
+    ],
+    "format": {
+     "duration": "33.500000"
+    }
+   }
+  },
+  "C": {
+   "name": "Dark Cinematic Electronic",
+   "key": "D harmonic minor",
+   "bpm": 120.0,
+   "groove": "trailer hybrid: kick 1 & 2&, snare on 3, tom fills",
+   "harmony": "Dm - Bb - Gm - A (major dominant)",
+   "seed": 3303,
+   "synth_s": 12.4,
+   "wav": "HBC_MUSIC_C_Dark_Cinematic_Electronic_48k24.wav",
+   "mp4": "HORIZON_BC_FINAL_C_Dark_Cinematic_Electronic.mp4",
+   "mastering": {
+    "normalization_type": "linear (single gain after peak limiter)",
+    "limiter_ceiling_dbfs": -6.7,
+    "linear_gain_db": 2.7
+   },
+   "loudness_wav": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 7.9,
+    "true_peak_dbtp": -2.1
+   },
+   "loudness_mp4_aac": {
+    "integrated_lufs": -14.1,
+    "lra_lu": 7.7,
+    "true_peak_dbtp": -2.3
+   },
+   "momentary_lufs_per_s": {
+    "0": -50.9,
+    "1": -20.8,
+    "2": -20.3,
+    "3": -20.1,
+    "4": -19.9,
+    "5": -18.7,
+    "6": -17.8,
+    "7": -17.0,
+    "8": -17.1,
+    "9": -16.1,
+    "10": -15.5,
+    "11": -15.1,
+    "12": -13.8,
+    "13": -11.7,
+    "14": -11.8,
+    "15": -12.6,
+    "16": -13.2,
+    "17": -12.4,
+    "18": -13.6,
+    "19": -12.9,
+    "20": -13.6,
+    "21": -12.8,
+    "22": -13.5,
+    "23": -12.9,
+    "24": -13.1,
+    "25": -12.2,
+    "26": -11.2,
+    "27": -11.1,
+    "28": -12.5,
+    "29": -12.6,
+    "30": -13.4,
+    "31": -14.7,
+    "32": -17.9,
+    "33": -26.0
+   },
+   "probe": {
+    "streams": [
+     {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "r_frame_rate": "60/1",
+      "bit_rate": "12678985",
+      "nb_frames": "2010"
+     },
+     {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "bit_rate": "319129",
+      "nb_frames": "1572"
+     }
+    ],
+    "format": {
+     "duration": "33.500000"
+    }
+   }
+  }
+ }
+}

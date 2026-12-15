@@ -144,3 +144,31 @@ def test_soundtrack_mux(snd, rep):
     assert 280000 <= int(a["bit_rate"]) <= 330000
     assert float(mx["probe"]["format"]["duration"]) == pytest.approx(rep["timeline"]["final_duration_s"], abs=0.05)
     assert mx["loudness_after_aac"]["true_peak_dbtp"] <= -1.0
+
+
+@pytest.fixture(scope="module")
+def music2(repo_root):
+    p = repo_root / "HBC_Stage9_6_Reports" / "HBC_Music_REV2.json"
+    if not p.is_file():
+        pytest.skip("music REV2 report not generated yet")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def test_music_rev2_variants(music2, rep):
+    v = music2["variants"]
+    assert sorted(v) == ["A", "B", "C"]
+    assert len({d["key"] for d in v.values()}) == 3 and len({d["groove"] for d in v.values()}) == 3
+    assert "no samples" in music2["license"]
+    assert music2["duration_s"] == pytest.approx(rep["timeline"]["final_duration_s"], abs=0.01)
+    for d in v.values():
+        assert d["mastering"]["normalization_type"].startswith("linear")
+        for k in ("loudness_wav", "loudness_mp4_aac"):
+            assert d[k]["integrated_lufs"] == pytest.approx(-14.0, abs=0.5) and d[k]["true_peak_dbtp"] <= -1.5
+        st = {s["codec_type"]: s for s in d["probe"]["streams"]}
+        assert int(st["video"]["nb_frames"]) == rep["timeline"]["final_frames"] and st["video"]["r_frame_rate"] == "60/1"
+        a = st["audio"]
+        assert a["codec_name"] == "aac" and a["sample_rate"] == "48000" and a["channels"] == 2
+        assert 280000 <= int(a["bit_rate"]) <= 330000
+        m = {int(k): x for k, x in d["momentary_lufs_per_s"].items()}
+        assert max(m[s] for s in range(1, 9)) < min(m[s] for s in range(14, 26)) - 1.0   # intro quieter than body
+        assert m[33] < m[27] - 5.0                                                       # resolved ending
