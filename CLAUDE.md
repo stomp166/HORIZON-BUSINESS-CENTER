@@ -26,7 +26,7 @@ The project exists only for a beautiful, professional 40-second BIM/MEP animatio
 - Save a new stage .blend, Python script, updated relevant JSON and concise report. Keep large .blend files, ZIPs and renders outside Git. For each task, summarize deliverables, checks actually run and open issues. Stop at the requested stage.
 
 ## CONTINUOUS CINEMATIC MOTION (permanent; Stage 09.3 through final delivery)
-The whole animation (60 fps; planned 40 s / 2400 frames, Stage 09.6 ends it at 33.5 s / 2010 frames to match the reference ending, pending approval) must read as ONE continuous cinematic shot:
+The whole animation (60 fps; planned 40 s / 2400 frames, approved final cut ends at 33.5 s / 2010 frames to match the reference ending; soundtrack A approved; released as v1.0.0) must read as ONE continuous cinematic shot:
 2D drawing generation → coordination review → 2D-to-3D transformation → approach MEP networks → descend beneath them → interior flythrough → exit between the H wings → reveal all six floors → final building presentation.
 - No visible cuts, abrupt or visible camera switches, sudden jumps in camera position/rotation, focal length or zoom, sudden acceleration/braking, artificial pauses between stages, or duplicated/interpolated frames.
 - Carry camera position, orientation, velocity, acceleration and apparent scale across every stage boundary; use interpolation with continuous first and second derivatives where practical. A camera change (e.g. ortho → perspective) is allowed only as a pixel-matched handover (long-lens perspective matched to the ortho view) that the viewer cannot see.
