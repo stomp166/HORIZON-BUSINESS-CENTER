@@ -1,0 +1,1246 @@
+{
+ "stage": "9.5",
+ "title": "Courtyard exit and full-building MEP reveal",
+ "source_blend": "HORIZON_BC_STAGE_09_4.blend",
+ "output_blend": "HORIZON_BC_STAGE_09_5.blend",
+ "timeline": {
+  "fps": 60,
+  "project_frames": 2400,
+  "stage_frames": [
+   1231,
+   1680
+  ],
+  "seconds": [
+   20.5,
+   27.983
+  ],
+  "frames_1_1230": "unchanged (approved 09.3 REV2 / 09.4 keys; approved renders reused)",
+  "frames_1231_1320": "09.4 exit re-keyed (refinement requested with Stage 09.5)"
+ },
+ "reference_events_recording_s": {
+  "note": "phone recording runs about 1-1.5 s ahead of the animation it shows; sampled every 0.25 s",
+  "exit_under_upper_slab_looking_up": [
+   20.75,
+   21.25
+  ],
+  "rise_facing_inner_corner": [
+   21.5,
+   22.75
+  ],
+  "passes_slab_white_frame": [
+   23.0,
+   23.25
+  ],
+  "high_view_down_into_corner": [
+   23.5,
+   24.25
+  ],
+  "pull_back_building_shrinks": [
+   24.75,
+   25.75
+  ],
+  "settled_three_quarter": [
+   26.0,
+   26.5
+  ],
+  "statistics_panel_appears": 26.75,
+  "look": "translucent light slabs, blue ducts dominant, dark opaque roof, glass facades"
+ },
+ "segments": [
+  {
+   "frames": [
+    1231,
+    1320
+   ],
+   "s": [
+    20.5,
+    22.0
+   ],
+   "what": "refined courtyard exit, view swings to the east wing and looks up (slab edge, services, opposite wing in frame)"
+  },
+  {
+   "frames": [
+    1321,
+    1410
+   ],
+   "s": [
+    22.0,
+    23.5
+   ],
+   "what": "rise in the north courtyard looking slightly up at the east wing"
+  },
+  {
+   "frames": [
+    1411,
+    1500
+   ],
+   "s": [
+    23.5,
+    25.0
+   ],
+   "what": "rising, turning to the link block, tipping down; starting to move back between the wings"
+  },
+  {
+   "frames": [
+    1501,
+    1620
+   ],
+   "s": [
+    25.0,
+    27.0
+   ],
+   "what": "accelerating pull-back out of the courtyard opening; slabs fade top-down, sign fades in"
+  },
+  {
+   "frames": [
+    1621,
+    1680
+   ],
+   "s": [
+    27.0,
+    28.0
+   ],
+   "what": "deceleration into the final three-quarter view, slow residual drift"
+  }
+ ],
+ "route": {
+  "waypoints": [
+   [
+    15.3,
+    44.0,
+    10.45
+   ],
+   [
+    17.0,
+    45.9,
+    10.62
+   ],
+   [
+    19.6,
+    47.3,
+    11.4
+   ],
+   [
+    21.4,
+    49.5,
+    14.0
+   ],
+   [
+    22.4,
+    53.0,
+    17.0
+   ],
+   [
+    22.6,
+    57.5,
+    20.0
+   ],
+   [
+    21.8,
+    62.5,
+    22.8
+   ],
+   [
+    9.8,
+    88.8,
+    30.3
+   ],
+   [
+    -2.2,
+    115.2,
+    37.8
+   ]
+  ],
+  "look_targets": [
+   [
+    21.56,
+    64.77,
+    13.17
+   ],
+   [
+    40.0,
+    58.0,
+    14.0
+   ],
+   [
+    42.0,
+    52.0,
+    17.0
+   ],
+   [
+    42.0,
+    48.0,
+    20.5
+   ],
+   [
+    41.0,
+    45.0,
+    21.0
+   ],
+   [
+    40.0,
+    43.0,
+    15.0
+   ],
+   [
+    36.0,
+    39.0,
+    12.0
+   ],
+   [
+    23.94,
+    35.37,
+    1.35
+   ]
+  ],
+  "speed_samples": [
+   {
+    "frame": 1230,
+    "s": 20.483,
+    "speed_m_s": 5.61,
+    "camera": [
+     14.54,
+     40.95,
+     10.34
+    ],
+    "distance_m": 0.0
+   },
+   {
+    "frame": 1273,
+    "s": 21.2,
+    "speed_m_s": 5.2,
+    "camera": [
+     15.87,
+     44.54,
+     10.5
+    ],
+    "distance_m": 3.87
+   },
+   {
+    "frame": 1321,
+    "s": 22.0,
+    "speed_m_s": 5.0,
+    "camera": [
+     18.95,
+     47.0,
+     11.27
+    ],
+    "distance_m": 7.93
+   },
+   {
+    "frame": 1369,
+    "s": 22.8,
+    "speed_m_s": 5.3,
+    "camera": [
+     21.17,
+     49.33,
+     13.74
+    ],
+    "distance_m": 12.05
+   },
+   {
+    "frame": 1399,
+    "s": 23.3,
+    "speed_m_s": 8.21,
+    "camera": [
+     21.75,
+     51.64,
+     15.77
+    ],
+    "distance_m": 15.19
+   },
+   {
+    "frame": 1429,
+    "s": 23.8,
+    "speed_m_s": 15.83,
+    "camera": [
+     21.99,
+     56.52,
+     19.01
+    ],
+    "distance_m": 21.06
+   },
+   {
+    "frame": 1459,
+    "s": 24.3,
+    "speed_m_s": 25.37,
+    "camera": [
+     20.2,
+     65.54,
+     23.48
+    ],
+    "distance_m": 31.35
+   },
+   {
+    "frame": 1489,
+    "s": 24.8,
+    "speed_m_s": 33.33,
+    "camera": [
+     14.49,
+     78.6,
+     27.44
+    ],
+    "distance_m": 46.16
+   },
+   {
+    "frame": 1519,
+    "s": 25.3,
+    "speed_m_s": 36.8,
+    "camera": [
+     7.32,
+     94.25,
+     31.84
+    ],
+    "distance_m": 63.92
+   },
+   {
+    "frame": 1549,
+    "s": 25.8,
+    "speed_m_s": 34.42,
+    "camera": [
+     0.09,
+     110.16,
+     36.36
+    ],
+    "distance_m": 81.97
+   },
+   {
+    "frame": 1579,
+    "s": 26.3,
+    "speed_m_s": 26.95,
+    "camera": [
+     -6.13,
+     123.82,
+     40.28
+    ],
+    "distance_m": 97.48
+   },
+   {
+    "frame": 1609,
+    "s": 26.8,
+    "speed_m_s": 16.95,
+    "camera": [
+     -10.55,
+     133.51,
+     43.07
+    ],
+    "distance_m": 108.5
+   },
+   {
+    "frame": 1639,
+    "s": 27.3,
+    "speed_m_s": 7.88,
+    "camera": [
+     -13.0,
+     138.87,
+     44.61
+    ],
+    "distance_m": 114.59
+   },
+   {
+    "frame": 1669,
+    "s": 27.8,
+    "speed_m_s": 2.91,
+    "camera": [
+     -13.99,
+     141.05,
+     45.24
+    ],
+    "distance_m": 117.07
+   },
+   {
+    "frame": 1680,
+    "s": 27.983,
+    "speed_m_s": 2.5,
+    "camera": [
+     -14.19,
+     141.48,
+     45.36
+    ],
+    "distance_m": 117.55
+   }
+  ],
+  "bell_amplitude_m_s": 32.906,
+  "flown_m": 117.55,
+  "final_fit": {
+   "camera": [
+    -14.185,
+    141.477,
+    45.363
+   ],
+   "yaw_deg": -70.239,
+   "tilt_deg": 68.675,
+   "distance_from_centre_m": 121.04
+  },
+  "blend": "position 0.8 s, angles 0.8 s (smootherstep from the 09.4 curves)",
+  "final_choice": "six low-res candidates (bearing 90-138 deg, elevation 12-24 deg) compared; 112 / 16 deg shows the courtyard, both wings, the core and roof plant with the lower right free"
+ },
+ "presentation": {
+  "slab_fade": {
+   "alpha_min": 0.22,
+   "crossfade_s": 0.45,
+   "fade_duration_s": 1.3,
+   "lift_m": 0.004,
+   "order": "top floor first (L06 -> L02), 0.25 s apart",
+   "slabs": [
+    {
+     "slab": "L02_CORE_Lobby_Slab",
+     "level": "L02",
+     "visible_from": 1151,
+     "duplicate": "L02_CORE_Lobby_Slab_S95_FADE",
+     "duplicate_from_frame": 1510,
+     "original_hidden_from_frame": 1537,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      25.15,
+      25.6
+     ],
+     "fade_s": [
+      25.6,
+      26.9
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L02_SLAB",
+     "level": "L02",
+     "visible_from": 1131,
+     "duplicate": "L02_SLAB_S95_FADE",
+     "duplicate_from_frame": 1510,
+     "original_hidden_from_frame": 1537,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      25.15,
+      25.6
+     ],
+     "fade_s": [
+      25.6,
+      26.9
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L03_CORE_Lobby_Slab",
+     "level": "L03",
+     "visible_from": 712,
+     "duplicate": "L03_CORE_Lobby_Slab_S95_FADE",
+     "duplicate_from_frame": 1495,
+     "original_hidden_from_frame": 1522,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.9,
+      25.35
+     ],
+     "fade_s": [
+      25.35,
+      26.65
+     ],
+     "casts_shadow": true
+    },
+    {
+     "slab": "L03_SLAB",
+     "level": "L03",
+     "visible_from": 712,
+     "duplicate": "L03_SLAB_S95_FADE",
+     "duplicate_from_frame": 1495,
+     "original_hidden_from_frame": 1522,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.9,
+      25.35
+     ],
+     "fade_s": [
+      25.35,
+      26.65
+     ],
+     "casts_shadow": true
+    },
+    {
+     "slab": "L04_CORE_Lobby_Slab",
+     "level": "L04",
+     "visible_from": 1136,
+     "duplicate": "L04_CORE_Lobby_Slab_S95_FADE",
+     "duplicate_from_frame": 1480,
+     "original_hidden_from_frame": 1507,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.65,
+      25.1
+     ],
+     "fade_s": [
+      25.1,
+      26.4
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L04_SLAB",
+     "level": "L04",
+     "visible_from": 1106,
+     "duplicate": "L04_SLAB_S95_FADE",
+     "duplicate_from_frame": 1480,
+     "original_hidden_from_frame": 1507,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.65,
+      25.1
+     ],
+     "fade_s": [
+      25.1,
+      26.4
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L05_CORE_Lobby_Slab",
+     "level": "L05",
+     "visible_from": 1151,
+     "duplicate": "L05_CORE_Lobby_Slab_S95_FADE",
+     "duplicate_from_frame": 1465,
+     "original_hidden_from_frame": 1492,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.4,
+      24.85
+     ],
+     "fade_s": [
+      24.85,
+      26.15
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L05_SLAB",
+     "level": "L05",
+     "visible_from": 1131,
+     "duplicate": "L05_SLAB_S95_FADE",
+     "duplicate_from_frame": 1465,
+     "original_hidden_from_frame": 1492,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.4,
+      24.85
+     ],
+     "fade_s": [
+      24.85,
+      26.15
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L06_CORE_Lobby_Slab",
+     "level": "L06",
+     "visible_from": 1161,
+     "duplicate": "L06_CORE_Lobby_Slab_S95_FADE",
+     "duplicate_from_frame": 1450,
+     "original_hidden_from_frame": 1477,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.15,
+      24.6
+     ],
+     "fade_s": [
+      24.6,
+      25.9
+     ],
+     "casts_shadow": false
+    },
+    {
+     "slab": "L06_SLAB",
+     "level": "L06",
+     "visible_from": 1146,
+     "duplicate": "L06_SLAB_S95_FADE",
+     "duplicate_from_frame": 1450,
+     "original_hidden_from_frame": 1477,
+     "alpha_duplicate_at_first_frame": 0.0,
+     "alpha_duplicate_when_original_hidden": 1.0,
+     "crossfade_s": [
+      24.15,
+      24.6
+     ],
+     "fade_s": [
+      24.6,
+      25.9
+     ],
+     "casts_shadow": false
+    }
+   ],
+   "materials": [
+    "HBC_Concrete_Slab_S95_FADE"
+   ],
+   "method": "linked duplicates (shared mesh data, lifted 4 mm) with object-level blended copies of the slab materials cross-fade in over the originals; originals keep their materials and are hidden once the duplicate is opaque (first draft: a direct swap showed a brightness step - blended surfaces get no screen-space AO)"
+  },
+  "ground": {
+   "object": "SITE_Ground_Plane",
+   "elevation_m": -0.21,
+   "visible_from_frame": 1231,
+   "fade_in_s": [
+    20.55,
+    21.55
+   ],
+   "material": "S95_GROUND_PRESENTATION",
+   "method": "object-level unlit material: background colour before the fade-in and beyond 170 m (no edge, no horizon line); light grey near the building with a soft contact shade (K 0.16, 2.2 m) along the H footprint; casts no shadow"
+  },
+  "signage": {
+   "north_face_copies": [
+    {
+     "object": "SIGN_Horizon_S95_NORTH",
+     "text": "HORIZON",
+     "data_shared_with": "SIGN_Horizon",
+     "bbox": [
+      25.7,
+      42.82,
+      26.24,
+      33.1,
+      42.9,
+      27.39
+     ],
+     "fade_in_s": [
+      24.9,
+      25.9
+     ]
+    },
+    {
+     "object": "SIGN_BusinessCenter_S95_NORTH",
+     "text": "BUSINESS CENTER",
+     "data_shared_with": "SIGN_BusinessCenter",
+     "bbox": [
+      26.07,
+      42.83,
+      25.3,
+      32.67,
+      42.89,
+      25.87
+     ],
+     "fade_in_s": [
+      24.9,
+      25.9
+     ]
+    }
+   ],
+   "south_originals": "unchanged (hidden, face away from the final view)"
+  },
+  "restored_risers": [
+   {
+    "object": "PLB_Pipe_MCW-E-L03-01481",
+    "z": [
+     -0.32,
+     24.85
+    ],
+    "visible_from": 1501
+   },
+   {
+    "object": "PLB_Pipe_MCW-W-L03-00034",
+    "z": [
+     -0.32,
+     24.85
+    ],
+    "visible_from": 1501
+   }
+  ],
+  "kept_hidden": [
+   "HVAC_RiserFloorBrackets_SUP-WE-L02-L06-03465"
+  ]
+ },
+ "checks": {
+  "start_state_f1230": {
+   "location": [
+    14.5391,
+    40.9467,
+    10.3421
+   ],
+   "velocity_m_s": [
+    0.397,
+    5.591,
+    0.0865
+   ],
+   "acceleration_m_s2": [
+    2.6264,
+    -0.5493,
+    0.1854
+   ],
+   "rotation_deg": [
+    96.4856,
+    0.0,
+    -16.4091
+   ],
+   "rotation_rate_deg_s": [
+    0.0,
+    0.0,
+    -40.6335
+   ]
+  },
+  "keys_1_to_1230_unchanged": true,
+  "camera_motion": {
+   "boundary_f1230_f1231": {
+    "speed_m_s": [
+     5.62,
+     5.614,
+     5.609,
+     5.603,
+     5.597,
+     5.591,
+     5.585
+    ],
+    "yaw_rate_deg_s": [
+     -39.153,
+     -39.755,
+     -40.341,
+     -40.914,
+     -41.48,
+     -42.064,
+     -42.734
+    ],
+    "tilt_rate_deg_s": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.003
+    ],
+    "max_step_change_speed_m_s": 0.0062,
+    "max_step_change_accel_m_s2": 0.1868,
+    "max_step_change_rate_deg_s": 0.6691,
+    "rate_steps_across_join_deg_s": 0.5841,
+    "rate_steps_before_join_deg_s": 0.6202,
+    "accel_steps_across_join_m_s2": 0.1868,
+    "accel_steps_before_join_m_s2": 0.1536
+   },
+   "samples": {
+    "1231": {
+     "s": 20.5,
+     "speed_m_s": 5.6,
+     "camera": [
+      14.55,
+      41.04,
+      10.34
+     ],
+     "yaw_deg": 72.9,
+     "pitch_deg": 6.5
+    },
+    "1250": {
+     "s": 20.82,
+     "speed_m_s": 5.43,
+     "camera": [
+      14.88,
+      42.75,
+      10.39
+     ],
+     "yaw_deg": 51.1,
+     "pitch_deg": 6.5
+    },
+    "1261": {
+     "s": 21.0,
+     "speed_m_s": 5.36,
+     "camera": [
+      15.29,
+      43.65,
+      10.44
+     ],
+     "yaw_deg": 33.3,
+     "pitch_deg": 7.2
+    },
+    "1280": {
+     "s": 21.32,
+     "speed_m_s": 5.16,
+     "camera": [
+      16.25,
+      45.0,
+      10.55
+     ],
+     "yaw_deg": 19.7,
+     "pitch_deg": 10.6
+    },
+    "1300": {
+     "s": 21.65,
+     "speed_m_s": 5.04,
+     "camera": [
+      17.53,
+      46.09,
+      10.78
+     ],
+     "yaw_deg": 12.9,
+     "pitch_deg": 14.4
+    },
+    "1321": {
+     "s": 22.0,
+     "speed_m_s": 5.0,
+     "camera": [
+      18.95,
+      47.0,
+      11.27
+     ],
+     "yaw_deg": 7.4,
+     "pitch_deg": 18.2
+    },
+    "1350": {
+     "s": 22.48,
+     "speed_m_s": 5.21,
+     "camera": [
+      20.51,
+      48.31,
+      12.6
+     ],
+     "yaw_deg": -0.6,
+     "pitch_deg": 20.1
+    },
+    "1381": {
+     "s": 23.0,
+     "speed_m_s": 5.82,
+     "camera": [
+      21.46,
+      50.08,
+      14.48
+     ],
+     "yaw_deg": -11.8,
+     "pitch_deg": 17.5
+    },
+    "1411": {
+     "s": 23.5,
+     "speed_m_s": 10.94,
+     "camera": [
+      21.88,
+      53.19,
+      16.85
+     ],
+     "yaw_deg": -24.5,
+     "pitch_deg": 10.8
+    },
+    "1441": {
+     "s": 24.0,
+     "speed_m_s": 19.77,
+     "camera": [
+      21.77,
+      59.56,
+      20.79
+     ],
+     "yaw_deg": -40.0,
+     "pitch_deg": -7.0
+    },
+    "1471": {
+     "s": 24.5,
+     "speed_m_s": 29.07,
+     "camera": [
+      18.25,
+      70.35,
+      25.08
+     ],
+     "yaw_deg": -51.5,
+     "pitch_deg": -16.1
+    },
+    "1501": {
+     "s": 25.0,
+     "speed_m_s": 35.44,
+     "camera": [
+      11.69,
+      84.66,
+      29.13
+     ],
+     "yaw_deg": -58.1,
+     "pitch_deg": -16.9
+    },
+    "1531": {
+     "s": 25.5,
+     "speed_m_s": 36.52,
+     "camera": [
+      4.37,
+      100.73,
+      33.68
+     ],
+     "yaw_deg": -62.5,
+     "pitch_deg": -17.1
+    },
+    "1561": {
+     "s": 26.0,
+     "speed_m_s": 31.82,
+     "camera": [
+      -2.57,
+      116.02,
+      38.04
+     ],
+     "yaw_deg": -64.8,
+     "pitch_deg": -17.7
+    },
+    "1591": {
+     "s": 26.5,
+     "speed_m_s": 22.9,
+     "camera": [
+      -8.14,
+      128.23,
+      41.54
+     ],
+     "yaw_deg": -66.9,
+     "pitch_deg": -18.9
+    },
+    "1621": {
+     "s": 27.0,
+     "speed_m_s": 12.85,
+     "camera": [
+      -11.75,
+      136.14,
+      43.83
+     ],
+     "yaw_deg": -68.8,
+     "pitch_deg": -20.2
+    },
+    "1651": {
+     "s": 27.5,
+     "speed_m_s": 5.17,
+     "camera": [
+      -13.52,
+      140.02,
+      44.94
+     ],
+     "yaw_deg": -70.0,
+     "pitch_deg": -21.1
+    },
+    "1679": {
+     "s": 27.97,
+     "speed_m_s": 2.5,
+     "camera": [
+      -14.17,
+      141.44,
+      45.35
+     ],
+     "yaw_deg": -70.2,
+     "pitch_deg": -21.3
+    }
+   },
+   "speed_m_s_range": [
+    2.5,
+    36.83
+   ],
+   "max_accel_m_s2": 26.71,
+   "max_accel_frame": 1450,
+   "accel_per_30_frames_m_s2": [
+    2.7,
+    4.0,
+    3.9,
+    4.0,
+    3.7,
+    5.5,
+    14.7,
+    24.9,
+    19.1,
+    8.6,
+    3.2,
+    14.0,
+    20.1,
+    19.1,
+    11.5
+   ],
+   "tangential_accel_per_30_frames_m_s2": [
+    -0.3,
+    -0.4,
+    -0.4,
+    -0.0,
+    0.6,
+    4.4,
+    14.5,
+    19.3,
+    17.0,
+    8.5,
+    -3.2,
+    -14.0,
+    -20.1,
+    -19.1,
+    -11.5
+   ],
+   "max_jerk_m_s3": 124.5,
+   "max_yaw_rate_deg_s": 112.2,
+   "max_tilt_rate_deg_s": 40.7,
+   "max_yaw_accel_deg_s2": 411.4,
+   "max_tilt_accel_deg_s2": 80.3,
+   "max_roll_deg": 0.0,
+   "lens_mm": 35.0,
+   "clip_m": [
+    0.05000000074505806,
+    1000.0
+   ],
+   "end_speed_m_s": 2.502,
+   "end_velocity_m_s": [
+    -1.004,
+    2.202,
+    0.634
+   ]
+  },
+  "camera_clearance": {
+   "frames": [
+    1231,
+    1680
+   ],
+   "objects_tested": 1724,
+   "triangles_tested": 369816,
+   "radius_m": 0.6,
+   "min_distance_m": 0.664,
+   "at_frame": 1276,
+   "nearest_object": "HYD_FanCoilUnit4PipeConcealedCeiling_HEQ-W-L03-05524",
+   "frames_below_radius": 0,
+   "step_ray_hits": [],
+   "n_step_ray_hits": 0,
+   "min_distance_per_15_frames": [
+    0.97,
+    1.06,
+    0.75,
+    0.66,
+    0.83,
+    1.38,
+    1.91,
+    2.64,
+    3.37,
+    4.09,
+    4.36,
+    4.53,
+    4.72,
+    4.95,
+    4.62,
+    3.45,
+    2.94,
+    9.74,
+    17.53,
+    25.8,
+    34.22,
+    42.43,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "near_clip_m": 0.05000000074505806,
+   "note": "objects farther than 8 m from every camera position are not tested (cannot be reached)",
+   "ok": true
+  },
+  "final_framing": {
+   "frame": 1680,
+   "camera": [
+    -14.19,
+    141.48,
+    45.36
+   ],
+   "u_range": [
+    0.05,
+    0.75
+   ],
+   "v_range": [
+    0.188,
+    0.932
+   ],
+   "width_fraction": 0.7,
+   "centre_u": 0.4,
+   "reserved_lower_right": {
+    "u_from": 0.75,
+    "v_below": 0.3,
+    "building_points_inside": 0
+   },
+   "cropped": false,
+   "distance_to_centre_m": 121.0
+  },
+  "hidden_mep": {
+   "not_rendered_at_end": 1,
+   "by_collection": {
+    "HVAC_01_RISERS": 1
+   },
+   "kept_hidden_on_purpose": [
+    "HVAC_RiserFloorBrackets_SUP-WE-L02-L06-03465"
+   ]
+  },
+  "active_camera_markers": {
+   "S92_START": "CAM_S92_DRAWING",
+   "S93_3D_HANDOVER": "CAM_S93_3D"
+  }
+ },
+ "known_limitations": [
+  "Translucent slabs are a presentation veil: the slab under the services is shown at 22 % opacity in the final view; roof, L01 slab, columns and cores stay opaque.",
+  "Revealed floors cast no sun shadows (approved L03 lighting kept); the ground has an unlit contact shade instead of cast shadows.",
+  "Beams, facades, spandrels and foundations stay hidden (open-frame look); hangers to beams read as free rods at close range.",
+  "The sign on the north face of the roof core is a linked copy of the south-face sign text (presentation only).",
+  "The L02-L06 riser bracket object stays hidden (stray-looking parts across the building, removed in 09.3 REV2 at the client's request)."
+ ],
+ "open_items_carried": {
+  "stage_03_3": {
+   "trapeze_support_pairs_intersecting": 24,
+   "proposed_openings": 28,
+   "anchor_details": 96
+  },
+  "stage_04_openings": 18,
+  "stage_05_openings": 2,
+  "stage_06_openings": 19,
+  "note": "Visualization model only - not for construction, not certified."
+ },
+ "build_s": 34.6,
+ "preview": {
+  "engine": "EEVEE",
+  "samples": 32,
+  "resolution": [
+   1920,
+   1080
+  ],
+  "fps": 60,
+  "f1230_psnr_vs_0904": 71.95,
+  "frames": [
+   1231,
+   1680
+  ],
+  "render_s": 2291.9,
+  "s_per_frame": 5.093,
+  "encode_s": 27.9,
+  "mp4": "HBC_S95_preview_1920x1080_60fps.mp4",
+  "mp4_frames_duration": [
+   1680,
+   28.0
+  ],
+  "reveal_mp4": "HBC_S95_reveal_20-28s_1920x1080_60fps.mp4",
+  "reveal_frames_duration": [
+   480,
+   8.0
+  ],
+  "stills": {
+   "HBC_S95_still_21s_f1261.png": {
+    "frame": 1261,
+    "seconds": 21.0
+   },
+   "HBC_S95_still_22s_f1321.png": {
+    "frame": 1321,
+    "seconds": 22.0
+   },
+   "HBC_S95_still_23s_f1381.png": {
+    "frame": 1381,
+    "seconds": 23.0
+   },
+   "HBC_S95_still_24s_f1441.png": {
+    "frame": 1441,
+    "seconds": 24.0
+   },
+   "HBC_S95_still_25s_f1501.png": {
+    "frame": 1501,
+    "seconds": 25.0
+   },
+   "HBC_S95_still_26s_f1561.png": {
+    "frame": 1561,
+    "seconds": 26.0
+   },
+   "HBC_S95_still_27s_f1621.png": {
+    "frame": 1621,
+    "seconds": 27.0
+   },
+   "HBC_S95_still_28s_f1680.png": {
+    "frame": 1680,
+    "seconds": 27.983
+   }
+  },
+  "contact_sheet": {
+   "file": "HBC_S95_contact_sheet_20-28s.png",
+   "interval_s": 0.25,
+   "tiles": 33,
+   "note": "32 tiles 20.00-27.75 s plus the last frame 1680 (27.98 s, labelled 28.00)"
+  },
+  "clips": {
+   "exit": {
+    "frames": [
+     1170,
+     1350
+    ],
+    "normal": "HBC_S95_exit_f1170-1350_normal.mp4",
+    "quarter_speed": "HBC_S95_exit_f1170-1350_quarter_speed.mp4",
+    "quarter_frames": 723,
+    "quarter_duration_s": 12.05,
+    "expected_duration_s": 12.067,
+    "last_frame_psnr_vs_source_last": 33.43,
+    "last_frame_psnr_vs_source_previous": 20.59,
+    "complete": true
+   },
+   "reveal": {
+    "frames": [
+     1440,
+     1660
+    ],
+    "normal": "HBC_S95_reveal_f1440-1660_normal.mp4",
+    "quarter_speed": "HBC_S95_reveal_f1440-1660_quarter_speed.mp4",
+    "quarter_frames": 883,
+    "quarter_duration_s": 14.717,
+    "expected_duration_s": 14.733,
+    "last_frame_psnr_vs_source_last": 36.73,
+    "last_frame_psnr_vs_source_previous": 33.25,
+    "complete": true
+   }
+  },
+  "empty_frame_share": {
+   "background_grey": 233,
+   "frames": [
+    1240,
+    1244,
+    1248,
+    1252,
+    1256,
+    1260,
+    1264,
+    1268,
+    1272,
+    1276,
+    1280,
+    1284,
+    1288,
+    1292,
+    1296
+   ],
+   "stage_09_4": [
+    0.476,
+    0.484,
+    0.476,
+    0.489,
+    0.485,
+    0.523,
+    0.542,
+    0.509,
+    0.449,
+    0.39,
+    0.331,
+    0.27,
+    0.2,
+    0.134,
+    0.106
+   ],
+   "stage_09_5": [
+    0.475,
+    0.471,
+    0.475,
+    0.495,
+    0.406,
+    0.375,
+    0.332,
+    0.293,
+    0.262,
+    0.236,
+    0.213,
+    0.188,
+    0.165,
+    0.143,
+    0.124
+   ]
+  },
+  "frame_difference": {
+   "max": 20.49,
+   "p99": 17.12,
+   "spikes": [],
+   "n_spikes": 0,
+   "metric": "mean luma difference of consecutive frames at 480x270 (0-255)"
+  },
+  "route_image": "HBC_S95_camera_route_top.png",
+  "output_dir": "previews"
+ }
+}
